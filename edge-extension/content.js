@@ -210,12 +210,68 @@
     await sleep(400);
   }
 
+  // 선형 배율: 범위(최저·최고)와 양 끝 라벨
+  async function setScale(card, s) {
+    const lo = await waitFor(visibleIn(card, '[role="listbox"][aria-label="스케일 최저 한도"]'));
+    const hi = await waitFor(visibleIn(card, '[role="listbox"][aria-label="스케일 최고 한도"]'));
+    if (!lo || !hi) throw new Error('선형 배율 범위 선택 상자를 찾지 못했어요.');
+    if (selectedOf(lo) !== String(s.min)) await pickOption(lo, String(s.min));
+    if (selectedOf(hi) !== String(s.max)) await pickOption(hi, String(s.max));
+    if (selectedOf(lo) !== String(s.min) || selectedOf(hi) !== String(s.max)) throw new Error(`선형 배율 범위를 ${s.min}~${s.max}(으)로 바꾸지 못했어요.`);
+    // 범위를 바꾸면 라벨 칸이 조금 뒤에 새로 그려지므로, 새 번호가 붙은 칸이 나올 때까지 기다림
+    const labelInput = (prefix, n) => () =>
+      [...card.querySelectorAll('input')].find((i) => (i.getAttribute('aria-label') || '').startsWith(prefix) &&
+        (i.getAttribute('aria-label') || '').trim().endsWith(': ' + n) && visible(i));
+    for (const [prefix, n, text] of [['스케일 하한 라벨', s.min, s.minLabel], ['스케일 상한 라벨', s.max, s.maxLabel]]) {
+      if (!text) continue;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const el = await waitFor(labelInput(prefix, n), 4000);
+        if (!el) throw new Error(`선형 배율 라벨(${n}) 입력칸을 찾지 못했어요.`);
+        await realClick(el);
+        setText(el, text);
+        await sleep(700);
+        if (labelInput(prefix, n)()?.value === text) break;
+      }
+      if (labelInput(prefix, n)()?.value !== text) throw new Error(`선형 배율 라벨 "${text}"을(를) 넣지 못했어요.`);
+    }
+  }
+
+  // 질문 아래 설명: ⋮ → 설명 켜기 → 두 번째 글 상자에 입력
+  async function setHelp(card, text) {
+    const boxes = () => [...card.querySelectorAll('[role="textbox"][contenteditable="true"]')].filter(visible);
+    const findItem = () =>
+      [...document.querySelectorAll('[role="menuitemcheckbox"]')].find((m) => m.textContent.trim() === '설명' && visible(m));
+    for (let attempt = 0; attempt < 3 && boxes().length < 2; attempt++) {
+      let item = findItem();
+      if (!item) {
+        await activate(card);
+        const more = await waitFor(visibleIn(card, '[aria-label="옵션 더보기"]'));
+        if (!more) throw new Error('"옵션 더보기" 버튼을 찾지 못했어요.');
+        await realClick(more);
+        item = await waitFor(findItem);
+        if (!item) continue;
+        await sleep(500);
+      }
+      if (item.getAttribute('aria-checked') !== 'true') await realClick(item);
+      await waitFor(() => boxes().length >= 2, 2000);
+    }
+    if (boxes().length < 2) throw new Error('질문 설명 칸을 열지 못했어요.');
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const box = boxes()[1];
+      await realClick(box);
+      setText(box, text);
+      await sleep(700);
+      if ((boxes()[1]?.textContent || '').trim()) return;
+    }
+    throw new Error('질문 설명을 넣지 못했어요.');
+  }
+
   async function setRequired(card) {
     const cb = await waitFor(visibleIn(card, '[role="checkbox"][aria-label="필수"]'), 2000);
     if (cb && cb.getAttribute('aria-checked') !== 'true') await realClick(cb);
   }
 
-  const TYPE_LABEL = { single: '객관식 질문', multi: '체크박스', short: '단답형', text: '장문형' };
+  const TYPE_LABEL = { single: '객관식 질문', multi: '체크박스', short: '단답형', text: '장문형', scale: '선형 배율' };
   const typeLabel = (q) => TYPE_LABEL[q.type] || '객관식 질문';
   const hasOptions = (q) => q.type === 'single' || q.type === 'multi';
 
@@ -258,6 +314,8 @@
       setText(titleBox(card), q.title);
       await sleep(1600); // 구글 폼이 제목을 보고 유형을 자동으로 바꾸는 것(약 1초 뒤)을 기다림
       await ensureType(card, typeLabel(q));
+      if (q.type === 'scale' && q.scale) await setScale(card, q.scale);
+      if (q.help) await setHelp(card, q.help);
 
       if (hasOptions(q)) {
         const first = await waitFor(() => optionInputs(card).find(visible));

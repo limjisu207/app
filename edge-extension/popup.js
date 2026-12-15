@@ -6,7 +6,7 @@ $('ver').textContent = 'v' + VERSION;
 
 function msg(text, cls) { const m = $('msg'); m.textContent = text; m.className = cls || ''; }
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const TYPE_NAME = { single: '객관식', multi: '체크박스', short: '단답형', text: '장문형' };
+const TYPE_NAME = { single: '객관식', multi: '체크박스', short: '단답형', text: '장문형', scale: '선형 배율' };
 
 function showPreview(s, errors, warnings) {
   const p = $('preview');
@@ -17,9 +17,17 @@ function showPreview(s, errors, warnings) {
   if (s && s.questions.length) {
     html += `<b>${esc(s.title || '(제목 없음)')}</b> · 질문 ${s.questions.length}개<ul style="margin:6px 0 0;padding-left:18px">` +
       s.questions.map((q) => `<li>${esc(q.title)} <i>[${TYPE_NAME[q.type]}${q.max ? ' 최대' + q.max : ''}` +
-        `${q.options.length ? ', 보기 ' + q.options.length : ''}${q.required ? ', 필수' : ''}]</i></li>`).join('') + '</ul>';
+        `${q.scale ? ' ' + q.scale.min + '~' + q.scale.max : ''}` +
+        `${q.options.length ? ', 보기 ' + q.options.length : ''}${q.required ? ', 필수' : ''}${q.help ? ', 설명' : ''}]</i></li>`).join('') + '</ul>';
   }
   p.innerHTML = html;
+}
+
+// 메모장에서 'ANSI'로 저장한 한글 텍스트(EUC-KR)도 읽을 수 있게 합니다.
+async function readText(f) {
+  const buf = await f.arrayBuffer();
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch { return new TextDecoder('euc-kr').decode(buf); }
 }
 
 async function loadFile(f) {
@@ -34,10 +42,9 @@ async function loadFile(f) {
       const sheets = await MiniXlsx.read(await f.arrayBuffer());
       result = SurveyTemplate.fromSheets(sheets);
     } else if (/\.(md|markdown|txt)$/i.test(f.name)) {
-      const s = parseSurveyMd(await f.text());
-      result = { survey: s, errors: s.questions.length ? [] : ['질문을 찾지 못했어요. 질문이 **Q1. 내용** 형식인지 확인해 주세요.'], warnings: [] };
+      result = parseSurveyText(await readText(f));
     } else {
-      return msg('엑셀(.xlsx) 또는 .md 파일만 올릴 수 있어요. (.xls, .csv는 엑셀에서 .xlsx로 저장해 주세요)', 'err');
+      return msg('엑셀(.xlsx), .md, .txt 파일만 올릴 수 있어요. (.xls, .csv는 엑셀에서 .xlsx로 저장해 주세요)', 'err');
     }
     showPreview(result.survey, result.errors, result.warnings);
     if (result.errors.length) return msg('위 문제를 고친 뒤 다시 올려 주세요.', 'err');
