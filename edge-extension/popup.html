@@ -3,35 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  body{width:340px;margin:0;padding:16px;font:14px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#2b2f33}
-  h1{font-size:16px;margin:0 0 4px}
-  p.sub{margin:0 0 12px;color:#6b6b6b;font-size:12px}
-  .drop{display:block;border:2px dashed #0e7c86;border-radius:10px;padding:16px;text-align:center;cursor:pointer;background:#f1fafa}
+  body{width:350px;margin:0;padding:16px;font:14px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#2b2f33}
+  header{display:flex;align-items:baseline;gap:8px}
+  h1{font-size:16px;margin:0}
+  #ver{font-size:11px;color:#fff;background:#0e7c86;border-radius:99px;padding:1px 8px}
+  p.sub{margin:2px 0 12px;color:#6b6b6b;font-size:12px}
+  .step{font-size:12px;font-weight:700;color:#e06f06;margin:12px 0 6px}
+  .dl{width:100%;height:36px;border:2px solid #0e7c86;border-radius:10px;background:#fff;color:#0e7c86;font:inherit;font-weight:700;cursor:pointer}
+  .dl:hover{background:#f1fafa}
+  .drop{display:block;border:2px dashed #0e7c86;border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:#f1fafa;font-size:13px}
   .drop.on{background:#d9f0f0}
   input[type=file]{display:none}
-  #preview{margin:12px 0;max-height:170px;overflow:auto;font-size:12px;border:1px solid #e6dfd0;border-radius:8px;padding:8px;display:none}
+  #preview{margin:10px 0 0;max-height:170px;overflow:auto;font-size:12px;border:1px solid #e6dfd0;border-radius:8px;padding:8px;display:none}
   #preview b{color:#0e7c86}
   #preview li{margin:1px 0}
-  label.chk{display:flex;gap:6px;align-items:center;font-size:12px;margin:8px 0}
-  button{width:100%;height:40px;border:0;border-radius:10px;background:#ff8a1f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-  button:disabled{background:#d9d3c3;cursor:not-allowed}
+  #preview .warn{color:#b26a00}
+  #preview .err{color:#c62828}
+  label.chk{display:flex;gap:6px;align-items:center;font-size:12px;margin:6px 0}
+  .go{width:100%;height:40px;border:0;border-radius:10px;background:#ff8a1f;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+  .go:disabled{background:#d9d3c3;cursor:not-allowed}
   #msg{margin-top:10px;font-size:12px;min-height:18px}
   #msg.err{color:#c62828}
   #msg.ok{color:#0e7c86}
 </style>
 </head>
 <body>
-  <h1>설문지 MD → 구글 폼</h1>
+  <header><h1>설문지 → 구글 폼</h1><span id="ver"></span></header>
   <p class="sub">구글 폼 <b>편집 화면</b>을 연 상태에서 사용하세요.</p>
+
+  <div class="step">① 엑셀 양식 받기 (처음 한 번)</div>
+  <button class="dl" id="template">엑셀 양식 다운로드 (.xlsx)</button>
+
+  <div class="step">② 작성한 파일 올리기</div>
   <label class="drop" id="drop">
-    <span id="fname">여기를 눌러 .md 파일 선택<br>(또는 파일을 끌어다 놓기)</span>
-    <input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+    <span id="fname">여기를 눌러 엑셀(.xlsx) 파일 선택<br>(또는 끌어다 놓기 · .md 파일도 가능)</span>
+    <input type="file" id="file" accept=".xlsx,.md,.markdown,.txt">
   </label>
   <div id="preview"></div>
+
+  <div class="step">③ 폼에 입력</div>
   <label class="chk"><input type="checkbox" id="required"> 모든 질문을 필수 응답으로 설정</label>
   <label class="chk"><input type="checkbox" id="setHeader" checked> 폼 제목·설명도 입력</label>
-  <button id="go" disabled>폼에 입력하기</button>
+  <button class="go" id="go" disabled>폼에 입력하기</button>
   <div id="msg"></div>
+
+  <script src="xlsx.js"></script>
+  <script src="template.js"></script>
   <script src="parser.js"></script>
   <script src="popup.js"></script>
 </body>

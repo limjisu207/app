@@ -188,7 +188,9 @@
     if (cb && cb.getAttribute('aria-checked') !== 'true') await realClick(cb);
   }
 
-  const typeLabel = (q) => (q.type === 'multi' ? '체크박스' : q.type === 'text' ? '장문형' : '객관식 질문');
+  const TYPE_LABEL = { single: '객관식 질문', multi: '체크박스', short: '단답형', text: '장문형' };
+  const typeLabel = (q) => TYPE_LABEL[q.type] || '객관식 질문';
+  const hasOptions = (q) => q.type === 'single' || q.type === 'multi';
 
   // ---------- 메인 ----------
   async function fill(survey, opts) {
@@ -230,7 +232,7 @@
       await sleep(1200); // 구글 폼이 제목을 보고 유형을 자동으로 바꾸는 것을 기다림
       await ensureType(card, typeLabel(q));
 
-      if (q.type !== 'text') {
+      if (hasOptions(q)) {
         const first = await waitFor(() => optionInputs(card).find(visible));
         if (!first) throw new Error(`Q${i + 1}: 보기 입력칸을 찾지 못했어요.`);
         pasteLines(first, q.options);
@@ -239,7 +241,7 @@
         if (got < q.options.length) throw new Error(`Q${i + 1}: 보기가 ${got}/${q.options.length}개만 입력됐어요.`);
         if (q.type === 'multi' && q.max) await setCheckboxMax(card, q.max);
       }
-      if (opts.required) await setRequired(card);
+      if (opts.required || q.required) await setRequired(card);
       await sleep(250);
     }
 
