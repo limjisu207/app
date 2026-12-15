@@ -30,19 +30,28 @@
 
   // ---------- 저수준 도우미 ----------
   // 구글 폼의 메뉴·드롭다운은 '마우스를 올린 뒤 누르기'까지 흉내 내야 반응합니다.
+  // 실제 마우스처럼 '그 위치에서 가장 위에 있는 요소'에 이벤트를 보냅니다.
+  // (드롭다운은 바깥 요소에 보낸 클릭에는 반응하지 않을 때가 있음)
   async function realClick(el) {
-    const r = el.getBoundingClientRect();
+    let r = el.getBoundingClientRect();
+    if (r.height > 0 && (r.top < 0 || r.bottom > innerHeight)) {
+      el.scrollIntoView({ block: 'center' });
+      await sleep(200);
+      r = el.getBoundingClientRect();
+    }
     const o = { bubbles: true, cancelable: true, view: window, button: 0,
                 clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
-    el.dispatchEvent(new MouseEvent('mouseover', o));
-    el.dispatchEvent(new MouseEvent('mouseenter', { ...o, bubbles: false }));
+    const hit = document.elementFromPoint(o.clientX, o.clientY);
+    const t = hit && el.contains(hit) ? hit : el;
+    t.dispatchEvent(new MouseEvent('mouseover', o));
+    t.dispatchEvent(new MouseEvent('mouseenter', { ...o, bubbles: false }));
     await sleep(120);
-    el.dispatchEvent(new PointerEvent('pointerdown', o));
-    el.dispatchEvent(new MouseEvent('mousedown', o));
+    t.dispatchEvent(new PointerEvent('pointerdown', o));
+    t.dispatchEvent(new MouseEvent('mousedown', o));
     await sleep(60);
-    el.dispatchEvent(new PointerEvent('pointerup', o));
-    el.dispatchEvent(new MouseEvent('mouseup', o));
-    el.dispatchEvent(new MouseEvent('click', o));
+    t.dispatchEvent(new PointerEvent('pointerup', o));
+    t.dispatchEvent(new MouseEvent('mouseup', o));
+    t.dispatchEvent(new MouseEvent('click', o));
   }
 
   function setText(el, text) {
@@ -118,14 +127,31 @@
   }
 
   // 드롭다운(listbox)을 열고, 그 안에서 라벨이 같은 항목을 고릅니다.
+  // 드롭다운은 천천히 펼쳐지므로, 펼쳐지는 중(높이 0)인 항목을 누르면 아무 일도 일어나지 않습니다.
+  // → 완전히 펼쳐질 때까지 기다린 뒤 누르고, 선택이 실제로 바뀔 때까지 확인합니다.
+  const hasSize = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const optionIn = (lb, label) => [...lb.querySelectorAll('[role="option"]')].find((o) => o.textContent.trim() === label);
+  const isOpen = (lb, label) => {
+    const o = optionIn(lb, label);
+    return lb.getAttribute('aria-expanded') === 'true' && o && hasSize(o) ? o : null;
+  };
+  function closeDropdown(lb) {
+    lb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+  }
   async function pickOption(lb, label) {
-    await realClick(lb);
-    const opt = await waitFor(() =>
-      [...lb.querySelectorAll('[role="option"]')].find((o) => o.textContent.trim() === label && visible(o)));
-    if (!opt) throw new Error(`"${label}" 항목을 찾지 못했어요.`);
-    await sleep(150);
-    await realClick(opt);
-    await sleep(600);
+    if (!optionIn(lb, label)) throw new Error(`"${label}" 항목을 찾지 못했어요.`);
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (selectedOf(lb) === label) { if (lb.getAttribute('aria-expanded') === 'true') closeDropdown(lb); return; }
+      // 이미 펼쳐지는 중이면 다시 누르지 않음 (다시 누르면 닫힘)
+      if (lb.getAttribute('aria-expanded') !== 'true') await realClick(lb);
+      const opt = await waitFor(() => isOpen(lb, label), 3000);
+      if (!opt) { closeDropdown(lb); await sleep(400); continue; }
+      await sleep(250); // 펼침 애니메이션이 끝날 때까지
+      await realClick(opt);
+      if (await waitFor(() => selectedOf(lb) === label, 3000)) { await sleep(300); return; }
+      if (lb.getAttribute('aria-expanded') === 'true') closeDropdown(lb);
+      await sleep(400);
+    }
   }
   const selectedOf = (lb) => {
     const sel = lb && [...lb.querySelectorAll('[role="option"]')].find((o) => o.getAttribute('aria-selected') === 'true');
@@ -143,6 +169,7 @@
       const lb = await waitFor(visibleIn(card, '[role="listbox"][aria-label="질문 유형"]'));
       if (!lb) throw new Error('질문 유형 선택 상자를 찾지 못했어요.');
       await pickOption(lb, label);
+      await sleep(800); // 구글 폼이 유형을 다시 바꾸지 않는지 잠시 지켜봄
     }
     if (currentType(card) !== label) throw new Error(`질문 유형을 "${label}"(으)로 바꾸지 못했어요.`);
   }
@@ -229,7 +256,7 @@
       made.push(card);
 
       setText(titleBox(card), q.title);
-      await sleep(1200); // 구글 폼이 제목을 보고 유형을 자동으로 바꾸는 것을 기다림
+      await sleep(1600); // 구글 폼이 제목을 보고 유형을 자동으로 바꾸는 것(약 1초 뒤)을 기다림
       await ensureType(card, typeLabel(q));
 
       if (hasOptions(q)) {
