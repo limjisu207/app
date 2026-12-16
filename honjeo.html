@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼저 먹읍서 | 제주 맛집 추천</title>
+<style>
+  :root {
+    --stone: #2f3136;      /* 현무암 */
+    --tangerine: #f28a1e;  /* 감귤 */
+    --tangerine-soft: #fff1e0;
+    --sea: #1f8a8a;        /* 제주 바다 */
+    --sea-soft: #e3f4f2;
+    --sand: #faf7f2;
+    --line: #e6e1d8;
+    --text: #23252a;
+    --muted: #6b6f78;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    background: #e9e5dd;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--sand);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 상단 헤더 */
+  header {
+    background: var(--stone);
+    color: #fff;
+    padding: 28px 24px 30px;
+    border-radius: 0 0 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after { /* 현무암 구멍 무늬 */
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 30%, rgba(255,255,255,.06) 0 6px, transparent 7px),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,.05) 0 10px, transparent 11px),
+      radial-gradient(circle at 65% 75%, rgba(255,255,255,.06) 0 5px, transparent 6px),
+      radial-gradient(circle at 30% 85%, rgba(255,255,255,.04) 0 8px, transparent 9px);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    background: var(--tangerine);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+  header h1 span { color: var(--tangerine); }
+  header .sub { margin-top: 4px; font-size: 13px; color: #a9acb4; }
+  header p { margin-top: 12px; color: #d4d6db; font-size: 14px; line-height: 1.55; }
+  .halmang {
+    margin-top: 16px;
+    background: rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .halmang .face { font-size: 26px; line-height: 1; }
+  .halmang small { display: block; color: #a9acb4; margin-top: 2px; font-size: 12px; }
+
+  main { flex: 1; padding: 22px 20px 180px; }
+
+  /* 선택 영역 */
+  .group { margin-bottom: 22px; }
+  .group h2 {
+    font-size: 15px; font-weight: 700; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .group h2 .num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--sea); color: #fff; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .chip {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    display: flex; align-items: center; gap: 8px;
+    transition: all .15s;
+  }
+  .chip .ico { font-size: 20px; }
+  /* 체크 형식: 오른쪽에 동그란 체크 표시 */
+  .chip::after {
+    content: ""; margin-left: auto; flex: none;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1.5px solid #cfc9bf; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #fff;
+  }
+  .chip.on::after { content: "✓"; background: var(--tangerine); border-color: var(--tangerine); }
+  /* 랜덤 추천 아래 TOP 10 표 */
+  .top10 { margin-top: 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 14px 12px; }
+  .top10 h4 { font-size: 15px; margin-bottom: 10px; }
+  .top10 table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .top10 th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 700; padding: 6px 6px; border-bottom: 1.5px solid var(--line); }
+  .top10 td { padding: 8px 6px; border-bottom: 1px solid #f0ebe3; vertical-align: middle; line-height: 1.45; }
+  .top10 tr:last-child td { border-bottom: none; }
+  .top10 th { white-space: nowrap; }
+  .top10 td.rk { width: 40px; text-align: center; font-weight: 800; color: var(--sea); }
+  .top10 tr:nth-child(-n+3) td.rk { color: var(--tangerine); }
+  .top10 td.nm { width: 40%; }
+  .top10 td.nm button, .top10 td.nm span { font: inherit; font-weight: 700; color: var(--text); background: none; border: none; padding: 0; cursor: pointer; text-align: left; }
+  .top10 td.nm button:hover { color: var(--tangerine); text-decoration: underline; }
+  .top10 td.nm span { cursor: default; }
+  .top10 small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .top10 small.g7 { color: var(--sea); }
+  .top10 tr.now td { background: var(--tangerine-soft); }
+  .top10 .src { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .chip.none-chip { grid-column: 1 / -1; background: #f6f3ee; border-style: dashed; color: var(--muted); }
+  .chip.none-chip.on { background: #ece7df; border-style: solid; border-color: var(--stone); color: var(--text); }
+  .chip.none-chip.on::after { background: var(--stone); border-color: var(--stone); }
+  .jeju-map + .chips, .jeju-map .chips { margin-top: 8px; }
+  .group h2 .hint { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+
+  /* 제주도 지도 위치 선택 */
+  .jeju-map { background: #d8eff2; border: 1.5px solid var(--line); border-radius: 16px; padding: 8px 8px 10px; }
+  .jeju-map svg { width: 100%; height: auto; display: block; }
+  .jeju-map .region { cursor: pointer; outline: none; }
+  /* 캐리커처 느낌: 파스텔 색, 굵은 테두리, 그림자, 웃는 한라산 */
+  .jeju-map .region .area { transition: fill .15s; }
+  .jeju-map .region[data-v="jeju"] .area { fill: #fde9a6; }
+  .jeju-map .region[data-v="east"] .area { fill: #c8e6b4; }
+  .jeju-map .region[data-v="seogwipo"] .area { fill: #ffd6ad; }
+  .jeju-map .region[data-v="west"] .area { fill: #cfe5f3; }
+  .jeju-map .region .peak, .jeju-map .region .isle { stroke: #3b3e45; stroke-width: 2; stroke-linejoin: round; }
+  .jeju-map .region .crater { fill: none; stroke: #3b3e45; stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+  .jeju-map .region:hover .area, .jeju-map .region:focus-visible .area { fill: #ffe3c2; }
+  .jeju-map .region.on .area { fill: var(--tangerine); }
+  .jeju-map .region:focus-visible .area { stroke: var(--stone); stroke-width: 1.5; }
+  .jeju-map .island-shadow { fill: rgba(47,49,54,.16); pointer-events: none; }
+  .jeju-map .island-line { fill: none; stroke: #3b3e45; stroke-width: 2.6; stroke-linejoin: round; pointer-events: none; }
+  .jeju-map .dividers path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; pointer-events: none; }
+  .jeju-map .sea-deco path { fill: none; stroke: #8fcbd5; stroke-width: 2; stroke-linecap: round; }
+  .jeju-map .deco-emoji { font-size: 13px; }
+  .jeju-map text { text-anchor: middle; pointer-events: none; font-family: inherit; }
+  .jeju-map .r-dir { font-size: 14px; font-weight: 800; fill: var(--stone); }
+  .jeju-map .r-name { font-size: 10.5px; font-weight: 700; fill: #3b3e45; }
+  .jeju-map .region.on text { fill: #fff; }
+  .jeju-map .halla { pointer-events: none; }
+  .jeju-map .halla-body { fill: #7fb069; stroke: #3b3e45; stroke-width: 2; stroke-linejoin: round; }
+  .jeju-map .halla-snow { fill: #fff; stroke: #3b3e45; stroke-width: 1.2; stroke-linejoin: round; }
+  .jeju-map .halla circle { fill: #3b3e45; }
+  .jeju-map .halla-smile { fill: none; stroke: #3b3e45; stroke-width: 1.3; stroke-linecap: round; }
+  .jeju-map .cheek { fill: #ff9a8a; opacity: .7; }
+  @media (prefers-reduced-motion: no-preference) {
+    .jeju-map .halla { animation: hallaBob 3s ease-in-out infinite; transform-origin: 180px 112px; }
+    .jeju-map .sea-deco { animation: seaBob 4s ease-in-out infinite; }
+  }
+  @keyframes hallaBob { 50% { transform: translateY(-1.5px) scale(1.02); } }
+  @keyframes seaBob { 50% { transform: translateX(3px); } }
+  .jeju-map .compass { font-size: 11px; font-weight: 700; fill: var(--sea); text-anchor: start; }
+  .map-pick { text-align: center; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .map-pick b { color: var(--tangerine); }
+  .chip:hover { border-color: var(--tangerine); }
+  .chip.on {
+    border-color: var(--tangerine);
+    background: var(--tangerine-soft);
+    font-weight: 700;
+  }
+
+  /* 하단 버튼 */
+  .cta-wrap {
+    position: fixed; bottom: 0;
+    width: 100%; max-width: 440px;
+    padding: 14px 20px 20px;
+    background: linear-gradient(to top, var(--sand) 70%, rgba(250,247,242,0));
+  }
+  .cta {
+    width: 100%;
+    border: none;
+    background: var(--tangerine);
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px; font-weight: 800;
+    padding: 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(242,138,30,.35);
+  }
+  .cta:disabled { background: #cfc9bf; box-shadow: none; cursor: default; }
+  .cta.ghost {
+    background: #fff; color: var(--stone);
+    border: 1.5px solid var(--line); box-shadow: none;
+    margin-top: 8px;
+  }
+
+  /* 결과 카드 */
+  #result { display: none; }
+  .loading { text-align: center; padding: 60px 0; color: var(--muted); }
+  .loading .spin { font-size: 40px; display: inline-block; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(47,49,54,.08);
+  }
+  .card-top {
+    background: var(--sea-soft);
+    text-align: center;
+    padding: 28px 20px 22px;
+  }
+  .card-top .emoji { font-size: 64px; }
+  .card-top .label { font-size: 13px; color: var(--sea); font-weight: 700; margin-top: 6px; }
+  .card-top h3 { font-size: 30px; font-weight: 800; margin-top: 4px; }
+  .card-top .one { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .tags { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .tag {
+    font-size: 12px; background: #fff; color: var(--sea);
+    padding: 4px 10px; border-radius: 999px; font-weight: 600;
+  }
+  .card-body { padding: 20px; }
+  .sec { margin-bottom: 20px; }
+  .sec h4 { font-size: 14px; color: var(--tangerine); margin-bottom: 6px; }
+  .sec p { font-size: 15px; line-height: 1.65; }
+  /* 음식 역사: 옛날 → 지금 세로 타임라인 */
+  .history { position: relative; padding-left: 4px; }
+  .history::before { content: ""; position: absolute; left: 25px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+  .h-step { position: relative; display: flex; gap: 12px; align-items: flex-start; }
+  .h-step + .h-step { margin-top: 12px; }
+  .h-when {
+    flex: none; width: 44px; text-align: center; position: relative; z-index: 1;
+    font-size: 12px; font-weight: 700; color: #8a6a3a; background: #f4ead8;
+    border: 1px solid #e6d6b8; border-radius: 999px; padding: 4px 0;
+  }
+  .h-when.now { color: #fff; background: var(--sea); border-color: var(--sea); }
+  .h-step p { font-size: 14px; line-height: 1.6; }
+  .why {
+    background: var(--tangerine-soft);
+    border-radius: 14px; padding: 12px 14px;
+    font-size: 14px; line-height: 1.55; margin-bottom: 18px;
+  }
+  .jeju-word {
+    border-left: 4px solid var(--sea);
+    padding: 8px 12px; background: var(--sand); border-radius: 0 10px 10px 0;
+    font-size: 14px;
+  }
+  .jeju-word b { color: var(--sea); }
+  .similar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .similar button {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 8px 12px; font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+  .similar button:hover { border-color: var(--sea); }
+
+  /* 리뷰 좋은 가게 찾기 */
+  .shops {
+    background: var(--stone);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .shops h4 { color: var(--tangerine); font-size: 16px; margin-bottom: 4px; }
+  .shops .desc { font-size: 13px; color: #c9cbd1; margin-bottom: 12px; line-height: 1.5; }
+  .spots { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .spot {
+    border: 1.5px solid #5a5d66; background: transparent; color: #fff;
+    border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 13px; cursor: pointer;
+  }
+  .spot.on { background: var(--tangerine); border-color: var(--tangerine); font-weight: 700; }
+  .top5 { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .shop {
+    background: #fff; color: var(--text);
+    border-radius: 14px; padding: 12px;
+    display: flex; gap: 12px; align-items: center;
+    text-decoration: none;
+  }
+  .shop:hover { outline: 2px solid var(--tangerine); }
+  .shop .rank {
+    flex: none; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--sea-soft); color: var(--sea);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+  }
+  .shop:first-child .rank { background: var(--tangerine); color: #fff; }
+  .shop .info { flex: 1; min-width: 0; }
+  .shop .nm { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shop .meta { font-size: 13px; margin-top: 2px; }
+  .shop .star { color: #e8a200; font-weight: 800; }
+  .shop .cnt { color: var(--muted); }
+  .shop .addr { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shop .go { flex: none; font-size: 12px; color: var(--sea); font-weight: 700; }
+  .state { background: #3b3e45; border-radius: 14px; padding: 16px; font-size: 13px; line-height: 1.6; color: #d4d6db; text-align: center; }
+  .state b { color: #fff; }
+  .criteria { font-size: 11px; color: #a9acb4; margin-top: 10px; text-align: right; }
+  .more { margin-top: 12px; border-top: 1px solid #4a4d55; padding-top: 10px; font-size: 12px; color: #c9cbd1; }
+  .more a { color: #fff; font-weight: 700; margin-left: 8px; text-decoration: underline; }
+  .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  /* ===== 제주 배경 (하늘 · 한라산 · 유채꽃 · 바다) ===== */
+  body { background: linear-gradient(180deg, #9fd8ea 0%, #cfeef3 38%, #fdf1dc 70%); overflow-x: hidden; }
+  .app { position: relative; z-index: 1; box-shadow: 0 0 40px rgba(47,49,54,.18); }
+  .jeju-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .jeju-bg .sun {
+    position: absolute; top: 9%; right: 12%; width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle, #ffd27a 0 55%, rgba(255,210,122,0) 72%);
+    animation: sunGlow 5s ease-in-out infinite;
+  }
+  .jeju-bg .cloud {
+    position: absolute; height: 34px; border-radius: 999px; background: rgba(255,255,255,.9);
+    animation: cloudMove linear infinite;
+  }
+  .jeju-bg .cloud::before, .jeju-bg .cloud::after {
+    content: ""; position: absolute; background: inherit; border-radius: 50%;
+  }
+  .jeju-bg .cloud::before { width: 46px; height: 46px; left: 18%; top: -22px; }
+  .jeju-bg .cloud::after  { width: 60px; height: 60px; left: 42%; top: -32px; }
+  .jeju-bg .c1 { width: 140px; top: 14%; animation-duration: 60s; animation-delay: -10s; }
+  .jeju-bg .c2 { width: 100px; top: 26%; animation-duration: 80s; animation-delay: -45s; opacity: .8; }
+  .jeju-bg .c3 { width: 120px; top: 7%;  animation-duration: 70s; animation-delay: -30s; opacity: .7; }
+  .jeju-bg .mountain { position: absolute; left: 0; right: 0; bottom: 120px; width: 100%; height: 42vh; }
+  .jeju-bg .canola {
+    position: absolute; left: 0; right: 0; bottom: 96px; height: 46px;
+    background:
+      radial-gradient(circle at 10px 12px, #ffd93b 0 5px, transparent 6px) 0 0 / 24px 22px,
+      radial-gradient(circle at 4px 4px, #f6c400 0 4px, transparent 5px) 0 0 / 18px 16px,
+      #8fbf5a;
+    border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  }
+  .jeju-bg .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; }
+  .jeju-bg .wave {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 110px;
+    background-repeat: repeat-x; background-size: 600px 110px;
+    animation: waveMove linear infinite;
+  }
+  .jeju-bg .w1 { animation-duration: 14s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='110'%3E%3Cpath d='M0 30 Q75 5 150 30 T300 30 T450 30 T600 30 V110 H0Z' fill='%234fb3b3'/%3E%3C/svg%3E"); }
+  .jeju-bg .w2 { animation-duration: 9s; animation-direction: reverse; bottom: -12px; opacity: .95; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='110'%3E%3Cpath d='M0 45 Q75 22 150 45 T300 45 T450 45 T600 45 V110 H0Z' fill='%231f8a8a'/%3E%3C/svg%3E"); }
+  .jeju-bg .float { position: absolute; font-size: 28px; animation: floatUp ease-in-out infinite; opacity: .9; }
+  @keyframes sunGlow { 50% { transform: scale(1.08); } }
+  @keyframes cloudMove { from { transform: translateX(-200px); } to { transform: translateX(110vw); } }
+  @keyframes waveMove { from { background-position-x: 0; } to { background-position-x: 600px; } }
+  @keyframes floatUp { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-18px) rotate(6deg); } }
+
+  /* ===== 시작 애니메이션 ===== */
+  #intro {
+    position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer;
+    background: linear-gradient(180deg, #ffb36b 0%, #ffd9a0 35%, #bfe6f0 70%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  #intro.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+  /* 안전장치: 스크립트가 아예 실행되지 않아도 5초 뒤에는 시작 화면이 사라짐 */
+  #intro { animation: introAutoHide .7s 5s forwards; }
+  @keyframes introAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+  #intro .i-sun {
+    position: absolute; left: 50%; bottom: 30%; width: 180px; height: 180px; margin-left: -90px; border-radius: 50%;
+    background: radial-gradient(circle, #fff3c4 0 40%, #ffc65a 60%, rgba(255,198,90,0) 72%);
+    animation: introSun 2s ease-out both;
+  }
+  #intro .i-mountain { position: absolute; left: 0; bottom: 70px; width: 100%; height: 38vh; animation: introRise 1.2s .2s cubic-bezier(.2,.8,.2,1) both; }
+  #intro .i-sea { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; animation: introRise 1s .4s ease-out both; }
+  #intro .i-title { position: relative; z-index: 2; text-align: center; margin-bottom: 18vh; }
+  #intro .i-title h1 { font-size: 52px; font-weight: 800; color: #2f3136; letter-spacing: -1px; line-height: 1.15; }
+  #intro .i-title h1 span { display: inline-block; animation: popIn .5s cubic-bezier(.3,1.6,.5,1) both; }
+  #intro .i-title h1 .o { color: #f28a1e; }
+  #intro .i-title p { margin-top: 10px; font-size: 15px; color: #4a4d55; animation: fadeUp .6s 2s both; }
+  #intro .i-drop { position: absolute; top: -60px; font-size: 40px; animation: dropBounce 1.4s cubic-bezier(.4,0,.6,1) both; }
+  #intro .skip { position: absolute; bottom: 20px; right: 20px; z-index: 3; font-size: 12px; color: #fff; background: rgba(47,49,54,.45); padding: 6px 12px; border-radius: 999px; animation: fadeUp .5s 1s both; }
+  @keyframes introSun { from { transform: translateY(160px) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes introRise { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes popIn { from { transform: translateY(30px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes fadeUp { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes dropBounce {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    10% { opacity: 1; }
+    60% { transform: translateY(calc(100vh - 150px)) rotate(240deg); }
+    75% { transform: translateY(calc(100vh - 210px)) rotate(300deg); }
+    90%,100% { transform: translateY(calc(100vh - 150px)) rotate(360deg); opacity: 1; }
+  }
+
+  /* 메인 화면 등장 */
+  body.ready header { animation: slideDown .7s cubic-bezier(.2,.8,.2,1) both; }
+  body.ready .group { animation: fadeUp .5s both; }
+  body.ready .group:nth-child(1) { animation-delay: .25s; }
+  body.ready .group:nth-child(2) { animation-delay: .35s; }
+  body.ready .group:nth-child(3) { animation-delay: .45s; }
+  body.ready .group:nth-child(4) { animation-delay: .55s; }
+  body.ready .halmang .face { display: inline-block; animation: wave 1.2s .8s ease-in-out 2; }
+  @keyframes slideDown { from { transform: translateY(-100%); } to { transform: none; } }
+  @keyframes wave { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
+  /* 휴대폰처럼 좁은 화면: 앱 바탕을 반투명하게 해서 제주 배경이 비쳐 보이게 */
+  @media (max-width: 480px) {
+    .app { background: rgba(250,247,242,.45); box-shadow: none; }
+    .jeju-bg .sun { top: 22%; right: 6%; width: 80px; height: 80px; }
+    .jeju-bg .mountain { height: 32vh; }
+  }
+
+  /* ===== 보기 도구: 글자 크기 · 음성 안내 ===== */
+  .a11y { position: relative; z-index: 2; display: flex; justify-content: flex-end; gap: 6px; margin: -12px -8px 10px; }
+  .a11y button {
+    font-family: inherit; font-size: 13px; font-weight: 700; color: #fff;
+    background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.35);
+    border-radius: 999px; padding: 7px 11px; cursor: pointer; min-height: 36px;
+  }
+  .a11y button b { font-size: 11px; vertical-align: super; }
+  .a11y button.on { background: var(--tangerine); border-color: var(--tangerine); }
+  .a11y button:focus-visible, .chip:focus-visible, .cta:focus-visible, .read-btn:focus-visible {
+    outline: 3px solid var(--tangerine); outline-offset: 2px;
+  }
+  /* 글자 확대: 내용 부분만 키우고 화면 폭은 그대로 */
+  body.z1 header > :not(.a11y), body.z1 main { zoom: 1.2; }
+  body.z2 header > :not(.a11y), body.z2 main { zoom: 1.4; }
+  body.z1 .cta { font-size: 20px; padding: 18px; }
+  body.z2 .cta { font-size: 23px; padding: 20px; }
+  body.z1 .app { padding-bottom: 30px; }
+  body.z2 .app { padding-bottom: 60px; }
+  /* 결과 카드 읽어주기 버튼 */
+  .read-btn {
+    margin-top: 12px; font-family: inherit; font-size: 14px; font-weight: 700;
+    background: var(--stone); color: #fff; border: none; border-radius: 999px;
+    padding: 10px 18px; cursor: pointer; min-height: 44px;
+  }
+  .read-btn.on { background: var(--tangerine); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- 시작 애니메이션: 해 뜨는 한라산, 떨어지는 감귤, 제목 -->
+<div id="intro" aria-label="혼저 먹읍서 시작 화면">
+  <div class="i-sun"></div>
+  <svg class="i-mountain" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 300 L0 230 Q120 200 220 215 Q300 170 380 190 Q520 60 600 50 Q680 60 820 190 Q900 170 980 210 Q1090 195 1200 225 L1200 300Z" fill="#6f8f6a"/>
+    <path d="M560 62 Q600 40 640 62 Q620 80 600 74 Q580 80 560 62Z" fill="#e9f1f0"/>
+    <path d="M0 300 L0 260 Q200 235 400 255 Q600 240 800 258 Q1000 240 1200 262 L1200 300Z" fill="#8fbf5a"/>
+  </svg>
+  <svg class="i-sea" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30 Q75 5 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V110 H0Z" fill="#4fb3b3"/>
+    <path d="M0 50 Q75 28 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V110 H0Z" fill="#1f8a8a"/>
+  </svg>
+  <span class="i-drop" style="left:18%; animation-delay:.6s">🍊</span>
+  <span class="i-drop" style="left:46%; animation-delay:.9s">🍊</span>
+  <span class="i-drop" style="left:74%; animation-delay:.75s">🍊</span>
+  <div class="i-title">
+    <h1><span style="animation-delay:1s">혼</span><span style="animation-delay:1.1s">저</span><br><span class="o" style="animation-delay:1.3s">먹</span><span class="o" style="animation-delay:1.4s">읍</span><span class="o" style="animation-delay:1.5s">서</span></h1>
+    <p>제주에 오신 걸 환영햄수다 🌼</p>
+  </div>
+  <span class="skip">눌러서 건너뛰기</span>
+</div>
+<script>
+// 시작 애니메이션: 3.2초 뒤 또는 누르면 사라지고 메인 화면 등장
+// (아래 큰 코드에 문제가 생겨도 시작 화면은 꼭 넘어가도록 따로 둠)
+(function () {
+  const intro = document.getElementById("intro");
+  let done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    intro.classList.add("hide");
+    document.body.classList.add("ready");
+    setTimeout(() => intro.remove(), 800);
+  }
+  intro.addEventListener("click", finish);
+  intro.addEventListener("keydown", finish);
+  setTimeout(finish, 3200);
+})();
+</script>
+
+<!-- 제주 배경: 하늘, 구름, 해, 한라산, 유채꽃, 바다 -->
+<div class="jeju-bg" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <svg class="mountain" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path d="M0 300 L0 240 Q140 210 250 222 Q330 180 400 196 Q530 70 600 58 Q670 70 800 196 Q880 176 960 214 Q1080 196 1200 232 L1200 300Z" fill="#86a77f"/>
+    <path d="M565 68 Q600 48 635 68 Q618 86 600 80 Q582 86 565 68Z" fill="#f4f8f7"/>
+    <path d="M60 300 Q130 230 200 300Z M980 300 Q1060 220 1140 300Z" fill="#6f8f6a"/>
+  </svg>
+  <div class="canola"></div>
+  <div class="sea"><div class="wave w1"></div><div class="wave w2"></div></div>
+  <span class="float" style="left:6%; top:44%; animation-duration:5s">🍊</span>
+  <span class="float" style="left:12%; bottom:150px; animation-duration:6s; font-size:22px">🌼</span>
+  <span class="float" style="right:7%; top:52%; animation-duration:5.5s; animation-delay:-2s">🍊</span>
+  <span class="float" style="right:14%; bottom:155px; animation-duration:4.5s; font-size:22px">🌼</span>
+  <span class="float" style="left:20%; top:30%; animation-duration:7s; font-size:22px; animation-delay:-3s">🐟</span>
+</div>
+
+<div class="app">
+  <header>
+    <!-- 눈이 불편한 분을 위한 도구: 글자 크기, 음성 안내 -->
+    <div class="a11y" role="toolbar" aria-label="보기 도구">
+      <button type="button" id="zoomBtn" aria-label="글자 크기 바꾸기, 지금 보통">가<b>+</b> <span>보통</span></button>
+      <button type="button" id="voiceBtn" aria-pressed="false" aria-label="음성 안내 켜기">🔈 <span>음성 끔</span></button>
+    </div>
+    <span class="badge">🍊 제주 맛집 AI 추천</span>
+    <h1>혼저<br><span>먹읍서</span></h1>
+    <div class="sub">제주어로 "어서 드세요"</div>
+    <p>지금 기분과 날씨만 알려주세요.<br>제주에서 먹을 음식과 리뷰 좋은 가게를 찾아드릴게요.</p>
+    <div class="halmang">
+      <span class="face">👵</span>
+      <div>"뭐 먹을지 고민되멘? 할망이 골라주쿠다."
+        <small>뭐 먹을지 고민돼요? 할머니가 골라줄게요.</small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 선택 화면 -->
+    <section id="pick">
+      <div class="group" data-key="area">
+        <h2><span class="num">1</span>지금 어디 계세요? <small class="hint">지도에서 눌러 주세요</small></h2>
+        <div class="jeju-map">
+          <svg viewBox="0 26 360 160" role="radiogroup" aria-label="제주도 지도에서 지역 고르기">
+            <defs>
+              <clipPath id="islandClip">
+                <path d="M20 116 C14 98 36 80 66 68 C92 57 118 50 148 46 C172 42 198 39 222 43 C252 46 282 52 306 62 C328 71 344 84 345 99 C346 113 336 125 322 135 C302 149 276 157 248 163 C218 169 184 172 150 170 C118 168 86 166 60 158 C36 150 24 136 20 116 Z"/>
+              </clipPath>
+            </defs>
+            <!-- 바다 물결과 소품 -->
+            <g class="sea-deco" aria-hidden="true">
+              <path d="M28 168 q6 -5 12 0 t12 0"/><path d="M296 176 q6 -5 12 0 t12 0"/>
+              <path d="M268 38 q6 -5 12 0 t12 0"/><path d="M60 40 q5 -4 10 0 t10 0"/>
+              <text x="332" y="170" class="deco-emoji">⛵</text>
+              <text x="96" y="182" class="deco-emoji">🐟</text>
+            </g>
+            <text class="compass" x="14" y="46">N ↑</text>
+            <!-- 섬 그림자 -->
+            <path class="island-shadow" transform="translate(3 5)" d="M20 116 C14 98 36 80 66 68 C92 57 118 50 148 46 C172 42 198 39 222 43 C252 46 282 52 306 62 C328 71 344 84 345 99 C346 113 336 125 322 135 C302 149 276 157 248 163 C218 169 184 172 150 170 C118 168 86 166 60 158 C36 150 24 136 20 116 Z"/>
+            <g class="region" data-v="jeju" role="radio" tabindex="0" aria-checked="false" aria-label="북쪽, 제주시">
+              <path class="area" d="M180 104 Q140 60 66 0 L294 0 Q220 60 180 104 Z" clip-path="url(#islandClip)"/>
+              <text x="180" y="62" class="r-dir">✈️ 북</text><text x="180" y="77" class="r-name">제주시</text>
+            </g>
+            <g class="region" data-v="east" role="radio" tabindex="0" aria-checked="false" aria-label="동쪽, 성산·구좌·우도">
+              <path class="area" d="M180 104 Q220 60 294 0 L360 0 L360 210 L294 210 Q230 150 180 104 Z" clip-path="url(#islandClip)"/>
+              <!-- 성산일출봉 -->
+              <path class="area peak" d="M326 104 Q329 86 340 85 Q351 86 354 104 Q340 108 326 104 Z"/>
+              <path class="crater" d="M333 90 Q340 94 347 90"/>
+              <!-- 우도 -->
+              <ellipse class="area isle" cx="350" cy="66" rx="8" ry="5"/>
+              <text x="290" y="100" class="r-dir">🌅 동</text><text x="290" y="115" class="r-name">성산·구좌</text>
+            </g>
+            <g class="region" data-v="seogwipo" role="radio" tabindex="0" aria-checked="false" aria-label="남쪽, 서귀포·중문">
+              <path class="area" d="M180 104 Q230 150 294 210 L66 210 Q130 150 180 104 Z" clip-path="url(#islandClip)"/>
+              <text x="180" y="144" class="r-dir">🍊 남</text><text x="180" y="159" class="r-name">서귀포·중문</text>
+            </g>
+            <g class="region" data-v="west" role="radio" tabindex="0" aria-checked="false" aria-label="서쪽, 애월·모슬포">
+              <path class="area" d="M180 104 Q130 150 66 210 L0 210 L0 0 L66 0 Q140 60 180 104 Z" clip-path="url(#islandClip)"/>
+              <text x="70" y="108" class="r-dir">☕ 서</text><text x="70" y="123" class="r-name">애월·모슬포</text>
+            </g>
+            <!-- 구역 나누는 점선, 섬 테두리 -->
+            <g class="dividers" clip-path="url(#islandClip)" aria-hidden="true">
+              <path d="M180 104 Q140 60 66 0"/><path d="M180 104 Q220 60 294 0"/>
+              <path d="M180 104 Q230 150 294 210"/><path d="M180 104 Q130 150 66 210"/>
+            </g>
+            <path class="island-line" d="M20 116 C14 98 36 80 66 68 C92 57 118 50 148 46 C172 42 198 39 222 43 C252 46 282 52 306 62 C328 71 344 84 345 99 C346 113 336 125 322 135 C302 149 276 157 248 163 C218 169 184 172 150 170 C118 168 86 166 60 158 C36 150 24 136 20 116 Z"/>
+            <!-- 웃는 한라산 -->
+            <g class="halla" aria-hidden="true">
+              <path class="halla-body" d="M157 112 Q168 86 180 85 Q192 86 203 112 Q180 116 157 112 Z"/>
+              <path class="halla-snow" d="M170 93 Q180 82 190 93 Q186 96 183 93 Q180 97 177 93 Q174 96 170 93 Z"/>
+              <circle cx="175.5" cy="101" r="1.4"/><circle cx="184.5" cy="101" r="1.4"/>
+              <path class="halla-smile" d="M177 104.5 Q180 107.5 183 104.5"/>
+              <ellipse class="cheek" cx="172" cy="104" rx="2" ry="1.2"/><ellipse class="cheek" cx="188" cy="104" rx="2" ry="1.2"/>
+            </g>
+          </svg>
+          <div class="map-pick" id="mapPick">아직 고르지 않았어요</div>
+          <div class="chips"><button class="chip none-chip" data-v="none"><span class="ico">🤷</span>해당 없음 (제주 어디든 괜찮아요)</button></div>
+        </div>
+      </div>
+
+      <div class="group" data-key="mood">
+        <h2><span class="num">2</span>지금 기분은?</h2>
+        <div class="chips">
+          <button class="chip" data-v="tired"><span class="ico">😮‍💨</span>피곤해요</button>
+          <button class="chip" data-v="happy"><span class="ico">😆</span>신나요</button>
+          <button class="chip" data-v="hungry"><span class="ico">🤤</span>엄청 배고파요</button>
+          <button class="chip" data-v="light"><span class="ico">🍃</span>가볍게 먹고 싶어요</button>
+          <button class="chip none-chip" data-v="none"><span class="ico">🤷</span>해당 없음</button>
+        </div>
+      </div>
+
+      <div class="group" data-key="weather">
+        <h2><span class="num">3</span>오늘 날씨는?</h2>
+        <div class="chips">
+          <button class="chip" data-v="sunny"><span class="ico">☀️</span>맑아요</button>
+          <button class="chip" data-v="rain"><span class="ico">🌧️</span>비·바람</button>
+          <button class="chip" data-v="cold"><span class="ico">🥶</span>추워요</button>
+          <button class="chip" data-v="hot"><span class="ico">🥵</span>더워요</button>
+          <button class="chip none-chip" data-v="none"><span class="ico">🤷</span>해당 없음</button>
+        </div>
+      </div>
+
+      <div class="group" data-key="taste">
+        <h2><span class="num">4</span>끌리는 메뉴는?</h2>
+        <div class="chips">
+          <button class="chip" data-v="soup"><span class="ico">🍲</span>뜨끈한 국물</button>
+          <button class="chip" data-v="sea"><span class="ico">🐟</span>회·해산물</button>
+          <button class="chip" data-v="meat"><span class="ico">🐷</span>흑돼지·고기</button>
+          <button class="chip" data-v="noodle"><span class="ico">🍜</span>면 요리</button>
+          <button class="chip" data-v="snack"><span class="ico">🍙</span>간단한 한 끼</button>
+          <button class="chip" data-v="dessert"><span class="ico">🍰</span>카페·디저트</button>
+          <button class="chip none-chip" data-v="none"><span class="ico">🤷</span>해당 없음</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 결과 화면 -->
+    <section id="result"></section>
+  </main>
+
+  <div class="cta-wrap">
+    <button class="cta" id="go" disabled>4가지를 골라주세요 (0/4)</button>
+    <div id="after" style="display:none">
+      <button class="cta" id="again">다른 음식 추천받기</button>
+      <button class="cta ghost" id="reset">처음부터 다시 고르기</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* ───────────────────────────────────────────
+   제주 음식 데이터 (시안용 샘플)
+   type: 향토음식 / 인기 음식 / 디저트
+   나중에 이 부분을 AI 응답으로 바꿀 예정
+   ─────────────────────────────────────────── */
+const FOODS = [
+  /* ── 인기 음식 ── */
+  { name: "흑돼지구이", type: "인기 음식", emoji: "🐷", one: "두툼하게 썬 제주 흑돼지를 숯불에 구운 고기",
+    story: "제주 여행에서 가장 많이 찾는 음식이에요. 흑돼지는 털이 검은 제주 토종 돼지 품종으로, 쫄깃한 껍질과 고소한 지방이 특징이에요.",
+    tip: "끓는 멜젓(멸치젓)에 콕 찍어 먹는 게 제주식이에요. 마지막엔 김치찌개나 볶음밥으로 마무리하세요.",
+    season: "사계절", word: ["멜젓", "멸치젓"],
+    tags: { mood:["happy","hungry"], weather:["sunny","cold","rain"], area:["jeju","seogwipo","east","west"], taste:["meat"] },
+    similar: ["돔베고기", "고기국수"] },
+  { name: "해물뚝배기", type: "인기 음식", emoji: "🦀", one: "된장 국물에 전복·게·조개를 듬뿍 넣은 뚝배기",
+    story: "제주 바다에서 나는 해산물을 한 그릇에 담은 음식이에요. 된장을 풀어 국물이 구수하고 시원해서 아침이나 점심 한 끼로 인기가 많아요.",
+    tip: "전복과 게는 먼저 건져 드시고, 남은 국물에 밥을 말아 드세요.",
+    season: "사계절", word: ["하영 드십서", "많이 드세요"],
+    tags: { mood:["tired","hungry"], weather:["rain","cold"], area:["seogwipo","east","jeju"], taste:["soup","sea"] },
+    similar: ["성게미역국", "전복죽"] },
+  { name: "갈치조림", type: "인기 음식", emoji: "🍛", one: "통통한 은갈치를 무·감자와 함께 매콤하게 졸인 요리",
+    story: "제주 앞바다에서 잡히는 은갈치는 살이 두툼하고 부드러워요. 큰 냄비에 통째로 나오는 갈치조림은 여럿이 나눠 먹기 좋아요.",
+    tip: "양념이 밴 무와 감자가 별미예요. 갈치구이를 함께 시켜 두 가지 맛을 비교해 보세요.",
+    season: "가을~겨울", word: ["맨도롱 또똣", "알맞게 따뜻한"],
+    tags: { mood:["happy","hungry"], weather:["cold","rain","sunny"], area:["seogwipo","jeju"], taste:["sea"] },
+    similar: ["갈치국", "고등어회"] },
+  { name: "고등어회", type: "인기 음식", emoji: "🐠", one: "갓 잡은 고등어를 바로 썰어 낸 회",
+    story: "고등어는 금방 상해서 육지에서는 회로 먹기 어렵지만, 바다와 가까운 제주에서는 싱싱한 고등어회를 맛볼 수 있어요.",
+    tip: "김에 밥과 양념장, 채소를 올려 싸 드세요. 기름진 맛이 살아나요.",
+    season: "가을~겨울", word: ["바당", "바다"],
+    tags: { mood:["happy"], weather:["sunny","cold"], area:["west","jeju","seogwipo"], taste:["sea"] },
+    similar: ["방어회", "딱새우회"] },
+  { name: "딱새우회", type: "인기 음식", emoji: "🦐", one: "껍질이 단단한 제주 딱새우를 회로 즐기는 음식",
+    story: "껍질이 딱딱해서 '딱새우'라고 불러요. 껍질을 까면 살이 쫀득하고 단맛이 나요.",
+    tip: "회로 먹고 남은 머리는 튀기거나 라면에 넣어 달라고 하면 한 번 더 즐길 수 있어요.",
+    season: "사계절", word: ["딱새우", "껍질이 딱딱해서 붙은 이름"],
+    tags: { mood:["happy","light"], weather:["sunny","hot"], area:["jeju","west","seogwipo"], taste:["sea"] },
+    similar: ["고등어회", "방어회"] },
+  { name: "전복김밥", type: "인기 음식", emoji: "🍙", one: "전복 내장으로 지은 밥에 전복을 넣어 만 김밥",
+    story: "전복 내장으로 밥을 지어 초록빛이 돌고 고소해요. 오름이나 올레길에 가기 전에 포장해 가는 여행객이 많아요.",
+    tip: "식어도 맛있어서 들고 다니며 먹기 좋아요. 주말엔 줄이 길 수 있으니 미리 포장 주문을 해 두세요.",
+    season: "사계절", word: ["올레", "큰길에서 집까지 이어지는 좁은 골목길"],
+    tags: { mood:["light","happy"], weather:["sunny","hot"], area:["seogwipo","jeju","east"], taste:["snack","sea"] },
+    similar: ["전복죽", "빙떡"] },
+
+  /* ── 향토음식 ── */
+  { name: "몸국", type: "향토음식", emoji: "🍲", one: "돼지고기 육수에 모자반을 넣고 끓인 걸쭉한 국",
+    story: "'몸'은 제주어로 바다 해초인 모자반을 말해요. 돼지고기 국물에 모자반을 넣고 메밀가루를 풀어 걸쭉하게 끓여, 바다 향과 고기 맛이 함께 나요.",
+    tip: "메밀가루를 풀어 걸쭉하게 끓여요. 김치나 깍두기를 곁들여 드세요.",
+    season: "사계절", word: ["몸", "모자반(해초)"],
+    tags: { mood:["tired","hungry"], weather:["rain","cold"], area:["jeju","west"], taste:["soup","meat"] },
+    similar: ["고기국수", "고사리육개장"] },
+  { name: "고기국수", type: "향토음식", emoji: "🍜", one: "돼지뼈 육수에 도톰한 돼지고기를 올린 국수",
+    story: "돼지뼈를 오래 고아 뽀얗게 우린 국물에 굵은 중면을 말고, 두툼하게 썬 돼지고기를 듬뿍 올려요. 멸치 국물을 쓰는 육지 잔치국수보다 진하고 든든해요.",
+    tip: "처음엔 국물 맛을 그대로 보고, 반쯤 먹은 뒤 다진 양념이나 고춧가루를 넣어 맛을 바꿔 보세요.",
+    season: "사계절", word: ["돔베", "도마"],
+    tags: { mood:["hungry","happy","tired"], weather:["rain","cold","sunny"], area:["jeju"], taste:["noodle","meat","soup"] },
+    similar: ["몸국", "보말칼국수"] },
+  { name: "돔베고기", type: "향토음식", emoji: "🥩", one: "삶은 돼지고기를 도마째 썰어 내는 수육",
+    story: "'돔베'는 제주어로 도마예요. 갓 삶은 돼지고기를 도마 위에서 바로 썰어 따뜻할 때 먹는 데서 이름이 붙었어요.",
+    tip: "멜젓에 찍거나 김치에 싸 먹으면 잘 어울려요.",
+    season: "사계절", word: ["돔베", "도마"],
+    tags: { mood:["happy","hungry"], weather:["sunny","cold"], area:["jeju","east"], taste:["meat"] },
+    similar: ["흑돼지구이", "고기국수"] },
+  { name: "고사리육개장", type: "향토음식", emoji: "🥣", one: "돼지고기와 고사리를 푹 끓여 죽처럼 걸쭉한 국",
+    story: "봄에 한라산 자락에서 꺾은 고사리를 말려 두었다가, 돼지고기와 함께 오래 끓여 만들어요. 소고기로 끓이는 육지의 육개장과는 모양도 맛도 달라요.",
+    tip: "고사리가 결대로 풀어질 만큼 부드러워요. 밥을 말아 든든하게 드세요.",
+    season: "사계절 (고사리 수확은 봄)", word: ["고사리장마", "고사리를 꺾는 봄철에 내리는 비"],
+    tags: { mood:["tired","hungry"], weather:["rain","cold"], area:["jeju","west"], taste:["soup","meat"] },
+    similar: ["몸국", "해물뚝배기"] },
+  { name: "자리물회", type: "향토음식", emoji: "🥗", one: "자리돔을 뼈째 썰어 된장으로 맛을 낸 시원한 물회",
+    story: "자리돔은 제주 바다에 사는 손바닥만 한 물고기예요. 서귀포 보목포구는 자리돔으로 유명해서 초여름에 자리돔 축제가 열리기도 해요.",
+    tip: "고추장 대신 된장을 풀어 구수하고 시원해요. 식초와 제피(산초) 잎을 넣으면 제주 맛이 살아나요.",
+    season: "초여름 (5~7월)", word: ["자리", "자리돔"],
+    tags: { mood:["light","happy"], weather:["hot","sunny"], area:["seogwipo"], taste:["sea"] },
+    similar: ["한치물회", "딱새우회"] },
+  { name: "한치물회", type: "향토음식", emoji: "🦑", one: "쫄깃한 한치를 채 썰어 넣은 여름 물회",
+    story: "여름밤 제주 바다에 불을 밝힌 한치잡이 배가 떠 있는 모습은 제주의 여름 풍경이에요. 갓 잡은 한치는 달고 부드러워요.",
+    tip: "얼음 띄운 국물에 소면이나 밥을 말아 먹으면 더위가 싹 가셔요.",
+    season: "여름 (6~8월)", word: ["한치", "다리가 '한 치'밖에 안 될 만큼 짧은 오징어"],
+    tags: { mood:["light","happy"], weather:["hot","sunny"], area:["west","east"], taste:["sea","noodle"] },
+    similar: ["자리물회", "딱새우회"] },
+  { name: "갈치국", type: "향토음식", emoji: "🐟", one: "싱싱한 갈치에 늙은 호박과 배추를 넣은 맑은 국",
+    story: "비린내가 날 것 같지만, 갓 잡은 싱싱한 갈치로 끓여서 국물이 맑고 달큰해요. 제주에 가면 꼭 먹어 보라는 음식 중 하나예요.",
+    tip: "청양고추를 조금 넣으면 칼칼해져요. 갈치 살을 발라 국물과 함께 떠 드세요.",
+    season: "가을~겨울", word: ["맨도롱 또똣", "알맞게 따뜻한"],
+    tags: { mood:["tired","light"], weather:["cold","rain"], area:["seogwipo","jeju"], taste:["soup","sea"] },
+    similar: ["갈치조림", "각재기국"] },
+  { name: "각재기국", type: "향토음식", emoji: "🥬", one: "전갱이와 배추를 된장에 풀어 끓인 국",
+    story: "'각재기'는 제주어로 전갱이예요. 흔하게 잡히던 생선으로 끓인 서민 음식이라 제주 사람들에겐 익숙한 집밥 맛이에요.",
+    tip: "된장 국물에 배추가 듬뿍 들어가 시원해요. 다진 청양고추를 넣어 드셔 보세요.",
+    season: "사계절", word: ["각재기", "전갱이"],
+    tags: { mood:["tired","light"], weather:["rain","cold"], area:["jeju"], taste:["soup","sea"] },
+    similar: ["갈치국", "몸국"] },
+  { name: "성게미역국", type: "향토음식", emoji: "🌊", one: "해녀가 딴 성게알을 듬뿍 넣은 미역국",
+    story: "제주 해녀들이 물질로 따온 성게알을 넣어 끓여요. 소고기 대신 성게로 맛을 내 바다 향이 진해요.",
+    tip: "성게알은 오래 끓이지 않아야 향이 살아 있어요. 국물부터 한 숟갈 맛보세요.",
+    season: "늦봄~초여름 (성게 제철)", word: ["물질", "해녀가 바다에 들어가 해산물을 따는 일"],
+    tags: { mood:["light","tired"], weather:["sunny","rain"], area:["east","seogwipo"], taste:["sea","soup"] },
+    similar: ["해물뚝배기", "전복죽"] },
+  { name: "보말칼국수", type: "향토음식", emoji: "🐚", one: "바닷가 고둥 '보말'로 국물을 낸 칼국수",
+    story: "'보말'은 제주 바닷가 바위에 붙어 사는 작은 고둥이에요. 보말 내장까지 넣어 끓여서 국물이 초록빛을 띠고 진해요.",
+    tip: "국물이 걸쭉하고 고소해요. 김가루를 얹어 함께 드시면 좋아요.",
+    season: "사계절", word: ["보말", "바다 고둥"],
+    tags: { mood:["hungry","tired"], weather:["rain","cold"], area:["east","west"], taste:["noodle","sea","soup"] },
+    similar: ["고기국수", "꿩메밀칼국수"] },
+  { name: "꿩메밀칼국수", type: "향토음식", emoji: "🥢", one: "꿩고기 육수에 메밀 면을 넣은 담백한 칼국수",
+    story: "제주는 메밀을 많이 기르는 곳이고, 예전엔 중산간에서 꿩도 흔히 잡았어요. 그래서 꿩 육수에 메밀 면을 넣은 국수가 제주 음식이 되었어요.",
+    tip: "메밀 면은 뚝뚝 끊기는 게 정상이에요. 숟가락으로 국물과 함께 떠 드세요.",
+    season: "사계절 (메밀은 가을 수확)", word: ["중산간", "해안과 한라산 사이의 들판 지역"],
+    tags: { mood:["light","tired"], weather:["cold","rain"], area:["jeju","east"], taste:["noodle","soup"] },
+    similar: ["보말칼국수", "빙떡"] },
+  { name: "전복죽", type: "향토음식", emoji: "🥄", one: "전복 내장까지 넣어 초록빛이 도는 고소한 죽",
+    story: "해녀들이 따온 전복으로 끓이는 죽이에요. 내장을 함께 넣어야 고소한 맛과 초록빛이 나요. 아침 식사로 많이 먹어요.",
+    tip: "속이 편해서 여행 첫날 아침이나 피곤한 날 먹기 좋아요.",
+    season: "사계절", word: ["해녀", "바다에서 물질하는 여성"],
+    tags: { mood:["tired","light"], weather:["cold","rain","sunny"], area:["east","seogwipo"], taste:["sea","snack"] },
+    similar: ["전복김밥", "해물뚝배기"] },
+  { name: "방어회", type: "향토음식", emoji: "🍣", one: "겨울 모슬포에서 잡히는 기름진 대방어 회",
+    story: "겨울이 되면 서귀포 모슬포 앞바다로 방어가 몰려와요. 11월 즈음 모슬포에서는 방어축제가 열려요.",
+    tip: "기름진 뱃살은 김에 밥, 묵은지와 함께 싸 드세요. 큰 방어일수록 부위별 맛이 달라요.",
+    season: "겨울 (11~2월)", word: ["모슬포", "방어로 유명한 제주 서남쪽 항구"],
+    tags: { mood:["happy","hungry"], weather:["cold","sunny"], area:["west","seogwipo"], taste:["sea"] },
+    similar: ["고등어회", "딱새우회"] },
+  { name: "빙떡", type: "향토음식", emoji: "🌯", one: "얇은 메밀전에 무채를 넣고 돌돌 만 떡",
+    story: "메밀 반죽을 얇게 부쳐 양념한 무채를 넣고 말아요. 잔치나 제사 때 빠지지 않던 음식이고, 오일장에서도 쉽게 볼 수 있어요.",
+    tip: "심심하고 담백한 맛이 매력이에요. 출출할 때 간식으로 가볍게 드세요.",
+    season: "사계절", word: ["오일장", "닷새마다 서는 시장"],
+    tags: { mood:["light"], weather:["sunny","hot","cold"], area:["jeju","seogwipo"], taste:["snack"] },
+    similar: ["오메기떡", "전복김밥"] },
+
+  /* ── 디저트 ── */
+  { name: "오메기떡", type: "디저트", emoji: "🍡", one: "차조 반죽을 빚어 팥고물을 묻힌 쫀득한 떡",
+    story: "논이 적은 제주에서는 쌀 대신 차조 같은 잡곡을 많이 길렀어요. 오메기떡은 그 차조로 만든 제주 대표 떡이에요.",
+    tip: "쫀득해서 커피나 차와 잘 어울려요. 시장 떡집에서 사서 여행 간식이나 선물로 챙기기 좋아요.",
+    season: "사계절", word: ["오메기", "차조"],
+    tags: { mood:["happy","light"], weather:["sunny","hot","cold"], area:["seogwipo","jeju","east"], taste:["dessert","snack"] },
+    similar: ["빙떡", "감귤 디저트"] },
+  { name: "감귤 디저트", type: "디저트", emoji: "🍊", one: "제주 감귤·한라봉으로 만든 타르트, 에이드, 케이크",
+    story: "제주 카페에서는 감귤과 한라봉을 넣은 디저트를 쉽게 만날 수 있어요. 귤이 한창인 겨울엔 귤밭 옆 카페에서 직접 귤을 따는 체험도 할 수 있어요.",
+    tip: "겨울(11~1월)엔 갓 딴 감귤, 늦겨울~봄엔 한라봉이 제철이에요. 제철 과일을 쓴 메뉴를 골라 보세요.",
+    season: "겨울~봄", word: ["혼저 옵서예", "어서 오세요"],
+    tags: { mood:["happy","light"], weather:["sunny","cold","hot"], area:["seogwipo","jeju","west","east"], taste:["dessert"] },
+    similar: ["땅콩아이스크림", "오메기떡"] },
+  { name: "땅콩아이스크림", type: "디저트", emoji: "🍦", one: "우도 땅콩을 듬뿍 올린 고소한 아이스크림",
+    story: "제주 동쪽 섬 우도는 작고 고소한 땅콩으로 유명해요. 배를 타고 우도에 들어가면 땅콩아이스크림을 파는 가게를 쉽게 볼 수 있어요.",
+    tip: "우도는 성산포항이나 종달항에서 배를 타고 들어가요. 바람이 세면 배가 안 뜰 수 있으니 출발 전에 운항 여부를 확인하세요.",
+    season: "사계절", word: ["소섬", "우도의 다른 이름 (소가 누운 모양의 섬)"],
+    tags: { mood:["happy","light"], weather:["hot","sunny"], area:["east"], taste:["dessert"] },
+    similar: ["감귤 디저트", "오메기떡"] },
+];
+
+/* 음식 역사: [옛날 모습, 지금 모습] 두 단계로 보여줌 */
+const HISTORY = {
+  "흑돼지구이": ["제주 흑돼지는 오래전부터 제주 집집마다 기르던 토종 돼지예요. 2015년에는 천연기념물로 지정될 만큼 귀하게 지켜 온 품종이에요.",
+                "관광객이 늘면서 두툼하게 썰어 숯불에 굽는 방식이 인기를 얻었고, 제주시에는 흑돼지 가게가 모인 거리도 생겼어요."],
+  "해물뚝배기": ["해녀가 따 온 해산물을 된장 국물에 끓여 먹던 바닷가 집밥에서 시작됐어요.",
+                "지금은 전복, 게, 조개를 푸짐하게 넣어 관광지 식당의 대표 아침·점심 메뉴가 되었어요."],
+  "갈치조림": ["제주 은갈치는 그물 대신 낚시로 한 마리씩 잡아 은빛 비늘이 그대로 살아 있어요. 예전엔 집에서 국이나 구이로 많이 먹었어요.",
+              "큰 냄비에 통갈치를 졸여 여럿이 나눠 먹는 조림이 여행객에게 인기를 얻으면서 식당 대표 메뉴가 되었어요."],
+  "고등어회": ["고등어는 잡히자마자 쉽게 상해서 예전에는 회로 먹기 어려운 생선이었어요.",
+              "살아 있는 고등어를 수조에 두는 방법이 생기면서, 바다와 가까운 제주에서 싱싱한 고등어회를 즐기게 되었어요."],
+  "딱새우회": ["원래 이름은 '가시발새우'예요. 껍질이 단단해 예전에는 그물에 걸려도 잘 먹지 않던 새우였다고 해요.",
+              "껍질을 까 보니 살이 달고 쫀득하다는 게 알려지면서, 요즘은 제주에서 꼭 먹어야 할 별미가 되었어요."],
+  "전복김밥": ["제주에서 많이 나는 전복을 여행 간식으로 즐기려고 만든, 비교적 최근에 생긴 음식이에요.",
+              "올레길과 오름 여행이 인기를 얻으면서 포장해 가는 사람이 늘었고, 지금은 제주 대표 김밥이 되었어요."],
+  "몸국": ["예전 제주에서는 결혼이나 장례 같은 큰일이 있으면 돼지를 잡아 마을 사람들이 며칠 동안 함께 일하고 나눠 먹었어요.",
+          "고기를 삶고 남은 국물에 모자반을 넣어 끓인 몸국은 모두가 한 그릇씩 나누던 '함께 먹는 음식'이었고, 지금은 식당에서도 맛볼 수 있어요."],
+  "고기국수": ["잔치 때 돼지고기를 삶은 국물에 국수를 말아 손님을 대접하던 것에서 시작됐다고 해요.",
+              "밀가루가 흔해진 뒤 국수 가게가 늘었고, 제주시에는 국수 가게가 모인 '국수문화거리'도 생겼어요."],
+  "돔베고기": ["잔치나 제사 때 삶은 돼지고기를 접시에 옮겨 담지 않고 도마(돔베) 위에서 바로 썰어 나눠 주던 데서 이름이 붙었어요.",
+              "지금도 식당에서 나무 도마째 내어 주며 그 옛날 방식을 이어 가고 있어요."],
+  "고사리육개장": ["한라산 자락의 고사리는 제사상에 꼭 오르는 귀한 나물이었어요. 잔치와 제사 때 돼지고기와 함께 끓여 손님을 대접했어요.",
+                "메밀가루를 풀어 걸쭉하게 끓이는 제주만의 방식이 지금까지 이어져, 육지 육개장과는 전혀 다른 맛을 내요."],
+  "자리물회": ["여름철 바다와 밭에서 일하던 제주 사람들이 더위를 식히려고 갓 잡은 자리돔으로 만들어 먹던 음식이에요.",
+              "고추장 대신 된장과 식초로 맛을 내는 옛 방식이 그대로 남아 있고, 보목포구와 모슬포가 특히 유명해요."],
+  "한치물회": ["여름밤 제주 바다에서는 불을 밝혀 한치를 모으는 한치잡이가 이어져 왔어요.",
+              "갓 잡은 한치를 시원한 국물에 말아 먹던 어부들의 여름 음식이 지금은 여행객의 여름 별미가 되었어요."],
+  "갈치국": ["갈치를 잡던 어촌에서 갓 잡은 싱싱한 갈치로만 끓일 수 있던 음식이에요.",
+            "늙은 호박과 배추를 넣어 비린 맛 없이 맑게 끓이는 방식이 이어져, 지금은 제주를 대표하는 국이 되었어요."],
+  "각재기국": ["전갱이(각재기)는 제주 바다에서 흔히 잡히던 생선이라 서민들이 쉽게 끓여 먹던 집밥이었어요.",
+              "지금도 제주 사람들이 즐겨 찾는 식당 메뉴로 남아, '현지인 맛집' 음식으로 알려졌어요."],
+  "성게미역국": ["해녀들이 물질로 딴 성게알을 미역국에 넣어 먹던 바닷가 집밥이에요. 소고기가 귀하던 시절 바다에서 맛을 낸 것이에요.",
+                "지금은 성게가 귀해져 특별한 날이나 식당에서 즐기는 별미가 되었어요."],
+  "보말칼국수": ["썰물 때 바닷가 바위에서 보말을 주워 국을 끓여 먹던 바닷가 마을의 음식에서 시작됐어요.",
+                "보말 국물에 칼국수를 넣은 메뉴가 식당에서 인기를 얻으며 지금은 제주 대표 칼국수가 되었어요."],
+  "꿩메밀칼국수": ["제주는 메밀이 많이 나는 곳이고, 예전엔 겨울에 중산간 들판에서 꿩을 잡아 귀한 국물을 냈어요.",
+                "꿩 국물과 메밀 면을 함께 먹던 겨울 음식이 지금은 사계절 즐기는 향토 칼국수가 되었어요."],
+  "전복죽": ["조선시대 제주 전복은 임금님께 올리는 귀한 특산물이었어요. 해녀가 깊은 바다에 들어가 하나하나 따 왔어요.",
+            "전복 양식이 늘어난 뒤 더 쉽게 맛볼 수 있게 되었고, 지금은 제주 여행 아침 식사의 대표 메뉴예요."],
+  "방어회": ["겨울이면 차가운 바닷물을 따라 모슬포 앞바다로 방어 떼가 몰려와 어부들이 잡아 왔어요.",
+            "2000년대 초부터 모슬포에서 방어축제가 열리며 겨울 제주를 대표하는 음식으로 알려졌어요."],
+  "빙떡": ["쌀이 귀했던 제주에서는 메밀을 많이 길렀고, 메밀 반죽을 얇게 부쳐 무채를 넣고 말아 잔치와 제사 때 나눠 먹었어요.",
+          "이웃 집 잔치에 빙떡을 부쳐 들고 가던 정겨운 풍습은 줄었지만, 지금도 오일장에서 쉽게 볼 수 있어요."],
+  "오메기떡": ["원래는 차조로 '오메기술'을 빚을 때 쓰던 떡이었어요. 논이 적은 제주에서 쌀 대신 차조를 많이 길렀기 때문이에요.",
+              "팥고물을 묻힌 간식용 떡으로 바뀌면서 지금은 제주 대표 기념품이자 디저트가 되었어요."],
+  "감귤 디저트": ["감귤은 조선시대 임금님께 올리던 귀한 과일이었고, 1960~70년대에는 귤나무 몇 그루로 자식을 대학에 보낸다고 '대학나무'라고 불렀어요.",
+                "제주 카페 문화가 커지면서 감귤과 한라봉을 넣은 타르트, 에이드, 케이크가 제주 여행의 대표 디저트가 되었어요."],
+  "땅콩아이스크림": ["우도는 모래가 많은 땅이라 땅콩이 잘 자라서, 작고 고소한 '우도 땅콩'을 오래전부터 길러 왔어요.",
+                  "우도를 찾는 여행객이 늘면서 땅콩을 듬뿍 올린 아이스크림이 우도의 명물 간식이 되었어요."],
+};
+
+/* 조건 라벨 (추천 이유 문장용) */
+const LABEL = {
+  tired:"피곤한 날", happy:"신나는 날", hungry:"배고픈 날", light:"가볍게 먹고 싶은 날",
+  sunny:"맑은 날씨", rain:"비바람 부는 날씨", cold:"추운 날씨", hot:"더운 날씨",
+  jeju:"제주시", seogwipo:"서귀포", east:"동쪽", west:"서쪽",
+  soup:"뜨끈한 국물", sea:"회·해산물", meat:"흑돼지·고기", noodle:"면 요리", snack:"간단한 한 끼", dessert:"카페·디저트",
+};
+
+/* 가게를 찾을 세부 동네 (중심 좌표: 이 근처 가게를 우선 검색) */
+const SPOTS = {
+  jeju:     [ { n:"제주시", lat:33.4996, lng:126.5312 }, { n:"노형", lat:33.4840, lng:126.4800 }, { n:"함덕", lat:33.5430, lng:126.6690 } ],
+  seogwipo: [ { n:"서귀포", lat:33.2490, lng:126.5600 }, { n:"중문", lat:33.2500, lng:126.4120 }, { n:"표선", lat:33.3260, lng:126.8300 } ],
+  east:     [ { n:"성산", lat:33.4500, lng:126.9200 }, { n:"구좌", lat:33.5250, lng:126.8600 }, { n:"우도", lat:33.5060, lng:126.9530 } ],
+  west:     [ { n:"애월", lat:33.4630, lng:126.3110 }, { n:"한림", lat:33.4140, lng:126.2690 }, { n:"모슬포", lat:33.2170, lng:126.2510 } ],
+};
+
+/* TOP 5 순위 기준 */
+const MIN_REVIEWS = 30;   // 리뷰가 이보다 적은 곳은 순위에서 뒤로
+const MAX_KM = 12;        // 동네 중심에서 이보다 먼 곳은 제외
+const SEARCH_RADIUS = 5000; // 이 반경(m) 안의 가게를 우선 검색
+
+const picked = {};
+let ranked = [], idx = 0, spot = "";
+const KEYS = ["mood","weather","area","taste"];
+const $ = s => document.querySelector(s);
+
+/* 칩 선택 */
+document.querySelectorAll(".group").forEach(g => {
+  g.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    g.querySelectorAll(".chip").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+    c.classList.add("on");
+    c.setAttribute("aria-pressed", "true");
+    picked[g.dataset.key] = c.dataset.v;
+    if (g.dataset.key === "area") {   // 지역 '해당 없음'을 누르면 지도 선택은 지움
+      document.querySelectorAll(".jeju-map .region.on").forEach(r => { r.classList.remove("on"); r.setAttribute("aria-checked", "false"); });
+      $("#mapPick").textContent = "지역 상관없이 추천할게요";
+    }
+    updateCta();
+    if (voiceOn) {
+      const left = 4 - Object.keys(picked).length;
+      say(`${labelOf(c)}, 골랐어요. ` + (left ? `${left}개 더 골라 주세요.` : "4가지를 다 골랐어요. 맨 아래 추천 버튼을 눌러 주세요."));
+    }
+  }));
+});
+
+/* ───────────────────────────────────────────
+   보기 도구: 글자 크기 · 음성 안내 (설정은 이 기기에 저장)
+   ─────────────────────────────────────────── */
+const ZOOMS = ["보통", "크게", "아주 크게"];
+// 일부 브라우저(개인정보 보호 설정, 파일로 직접 열기 등)는 저장 기능을 막아서 오류가 날 수 있음 → 막혀도 앱은 계속 동작
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let zoomLv = (Number(store.get("honjeo-zoom")) || 0) % 3;
+let voiceOn = store.get("honjeo-voice") === "1";
+const canSpeak = "speechSynthesis" in window;
+
+const labelOf = el => el.textContent.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "").trim();
+const plain = html => String(html).replace(/<[^>]+>/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "").replace(/\s+/g, " ").trim();
+
+function koVoice() {
+  return speechSynthesis.getVoices().find(v => /^ko/i.test(v.lang)) || null;
+}
+function say(text, onEnd) {
+  if (!canSpeak) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR"; u.rate = 0.95;
+  const v = koVoice(); if (v) u.voice = v;
+  if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
+  speechSynthesis.speak(u);
+}
+function stopSpeak() { if (canSpeak) speechSynthesis.cancel(); }
+if (canSpeak) speechSynthesis.onvoiceschanged = () => {};   // 일부 브라우저는 목소리 목록을 늦게 불러옴
+
+function applyZoom() {
+  document.body.classList.remove("z1", "z2");
+  if (zoomLv) document.body.classList.add("z" + zoomLv);
+  const b = $("#zoomBtn");
+  b.querySelector("span").textContent = ZOOMS[zoomLv];
+  b.classList.toggle("on", zoomLv > 0);
+  b.setAttribute("aria-label", `글자 크기 바꾸기, 지금 ${ZOOMS[zoomLv]}`);
+}
+function applyVoice() {
+  const b = $("#voiceBtn");
+  b.firstChild.textContent = voiceOn ? "🔊 " : "🔈 ";
+  b.querySelector("span").textContent = voiceOn ? "음성 켬" : "음성 끔";
+  b.classList.toggle("on", voiceOn);
+  b.setAttribute("aria-pressed", voiceOn);
+  b.setAttribute("aria-label", voiceOn ? "음성 안내 끄기" : "음성 안내 켜기");
+}
+
+$("#zoomBtn").addEventListener("click", () => {
+  zoomLv = (zoomLv + 1) % 3;
+  store.set("honjeo-zoom", zoomLv);
+  applyZoom();
+  if (voiceOn) say(`글자 크기, ${ZOOMS[zoomLv]}`);
+});
+$("#voiceBtn").addEventListener("click", () => {
+  if (!canSpeak) { alert("이 브라우저는 음성 기능을 지원하지 않아요. 크롬이나 엣지에서 열어 주세요."); return; }
+  voiceOn = !voiceOn;
+  store.set("honjeo-voice", voiceOn ? "1" : "0");
+  applyVoice();
+  if (voiceOn) {
+    const onResult = $("#result").style.display === "block";
+    say(onResult ? "음성 안내를 켰어요. 소리로 듣기 버튼을 누르면 음식 설명을 읽어 드려요."
+                 : "음성 안내를 켰어요. 버튼을 누를 때마다 읽어 드릴게요. 지역, 기분, 날씨, 메뉴를 하나씩 골라 주세요.");
+  } else stopSpeak();
+});
+applyZoom(); applyVoice();
+// 화면 읽기 프로그램이 이모지 이름까지 읽지 않도록 숨김
+document.querySelectorAll(".chip .ico, .halmang .face").forEach(e => e.setAttribute("aria-hidden", "true"));
+document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+
+/* 결과 카드 전체를 읽을 문장으로 만들기 */
+function cardSpeech(f) {
+  const parts = [
+    `오늘의 제주 ${f.type}, ${f.name}.`, `${f.one}.`,
+    `추천 이유. ${plain(whyText(f))}`,
+    `어떤 음식인가요? ${f.story}`,
+  ];
+  if (HISTORY[f.name]) parts.push(`이 음식의 역사. 옛날에는, ${HISTORY[f.name][0]} 지금은, ${HISTORY[f.name][1]}`);
+  parts.push(`이렇게 먹으면 더 맛있어요. ${f.tip}`, `제주어 한마디. ${f.word[0]}, 뜻은 ${f.word[1]}.`);
+  const shops = [...document.querySelectorAll("#top5 .shop")];
+  if (shops.length) {
+    parts.push(`${spot.n} 근처 리뷰 좋은 가게 ${shops.length}곳.`);
+    shops.forEach((s, i) => parts.push(`${i + 1}위, ${s.querySelector(".nm").textContent}, 별점 ${s.querySelector(".star").textContent.replace("★", "").trim()}점.`));
+  }
+  return parts.join(" ");
+}
+
+function wireRead(f) {
+  const b = $("#readBtn");
+  if (!b) return;
+  if (!canSpeak) { b.style.display = "none"; return; }
+  const idle = () => { b.classList.remove("on"); b.textContent = "🔊 소리로 듣기"; b.setAttribute("aria-label", "이 음식 설명을 소리로 듣기"); };
+  b.addEventListener("click", () => {
+    if (b.classList.contains("on")) { stopSpeak(); idle(); return; }
+    b.classList.add("on"); b.textContent = "⏹ 그만 듣기"; b.setAttribute("aria-label", "읽기 멈추기");
+    say(cardSpeech(f), idle);
+  });
+}
+
+/* 제주도 지도에서 지역 고르기 (북=제주시, 남=서귀포·중문, 동=성산·구좌, 서=애월·모슬포) */
+const AREA_NAME = { jeju: "북쪽 · 제주시", seogwipo: "남쪽 · 서귀포·중문", east: "동쪽 · 성산·구좌·우도", west: "서쪽 · 애월·모슬포" };
+document.querySelectorAll(".jeju-map .region").forEach(r => {
+  const pick = () => {
+    document.querySelectorAll(".jeju-map .region").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+    r.classList.add("on");
+    r.setAttribute("aria-checked", "true");
+    document.querySelectorAll('.group[data-key="area"] .chip').forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+    picked.area = r.dataset.v;
+    $("#mapPick").innerHTML = `선택: <b>${AREA_NAME[r.dataset.v]}</b>`;
+    updateCta();
+    if (voiceOn) {
+      const left = 4 - Object.keys(picked).length;
+      say(`${AREA_NAME[r.dataset.v].replace(/·/g, ", ")}, 골랐어요. ` + (left ? `${left}개 더 골라 주세요.` : "4가지를 다 골랐어요. 맨 아래 추천 버튼을 눌러 주세요."));
+    }
+  };
+  r.addEventListener("click", pick);
+  r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+});
+
+function updateCta() {
+  const n = Object.keys(picked).length;
+  const btn = $("#go");
+  btn.disabled = n < 4;
+  btn.textContent = n < 4 ? `4가지를 골라주세요 (${n}/4)`
+    : allNone() ? "🎲 할망, 향토음식 아무거나 골라 주세요!" : "🍊 할망, 추천해 주세요!";
+}
+
+/* 네 가지 모두 '해당 없음'이면 랜덤 모드 */
+const allNone = () => KEYS.every(k => picked[k] === "none");
+let randomMode = false;
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+/* 관광객이 많이 찾는 제주 향토음식 TOP 10 (참고용)
+   1~7: 제주도가 2014년 도민·관광객·전문가 투표로 뽑은 '제주 7대 향토음식' (1위 자리물회)
+   8~10: 관광객이 많이 찾는 향토음식. 공식 통계 순위는 아님 */
+const TOP10 = [
+  { n: "자리물회",   g: "7대 향토음식" },
+  { n: "고기국수",   g: "7대 향토음식" },
+  { n: "갈치국",     g: "7대 향토음식" },
+  { n: "성게미역국", g: "7대 향토음식" },
+  { n: "한치물회",   g: "7대 향토음식" },
+  { n: "옥돔구이",   g: "7대 향토음식", one: "제주 바다의 귀한 생선 옥돔을 반쯤 말려 구운 것", emoji: "🐠" },
+  { n: "빙떡",       g: "7대 향토음식" },
+  { n: "몸국",       g: "관광객 인기" },
+  { n: "전복죽",     g: "관광객 인기" },
+  { n: "돔베고기",   g: "관광객 인기" },
+];
+let fromTop10 = false;   // TOP 10 표에서 눌러서 본 음식인지
+
+function top10Html(cur) {
+  return `<div class="top10">
+    <h4>🏆 관광객이 많이 찾는 제주 향토음식 TOP 10</h4>
+    <table>
+      <thead><tr><th>순위</th><th>음식</th><th>한 줄 소개</th></tr></thead>
+      <tbody>${TOP10.map((t, i) => {
+        const f = FOODS.find(x => x.name === t.n);
+        const one = f ? f.one : t.one;
+        const name = f ? `<button type="button" data-n="${t.n}">${f.emoji} ${t.n}</button>` : `<span>${t.emoji || ""} ${t.n}</span>`;
+        return `<tr class="${t.n === cur ? "now" : ""}"><td class="rk">${i + 1}</td>
+          <td class="nm">${name}<small class="${t.g === "7대 향토음식" ? "g7" : ""}">${t.g}</small></td><td>${one}</td></tr>`;
+      }).join("")}</tbody>
+    </table>
+    <p class="src">참고용 순위예요. 1~7위는 제주도가 2014년 도민·관광객·전문가 투표로 뽑은 '제주 7대 향토음식'(1위 자리물회)이고, 8~10위는 관광객이 많이 찾는 향토음식이에요. 음식 이름을 누르면 자세히 볼 수 있어요.</p>
+  </div>`;
+}
+
+/* 지역이 '해당 없음'이면 제주 곳곳의 대표 동네에서 가게를 찾음 */
+const spotsFor = () => picked.area && picked.area !== "none" ? SPOTS[picked.area] : Object.values(SPOTS).map(a => a[0]);
+
+/* 점수 계산 (지금은 규칙 기반, 나중에 AI로 교체) */
+function rank() {
+  if (randomMode) {   // 향토음식 중에서 무작위 순서로
+    const local = FOODS.filter(f => f.type === "향토음식");
+    return shuffle(local.length ? local : FOODS);
+  }
+  const weight = { taste:3, weather:2, mood:2, area:1 };
+  return FOODS.map(f => {
+    let s = 0;
+    KEYS.forEach(k => { if (f.tags[k].includes(picked[k])) s += weight[k]; });
+    return { f, s: s + Math.random() * 0.5 };
+  }).sort((a,b) => b.s - a.s).map(x => x.f);
+}
+
+function whyText(f) {
+  if (fromTop10) return "<b>많이 찾는 향토음식 TOP 10</b> 표에서 고른 음식이에요. 🏆";
+  if (randomMode) return "모두 '해당 없음'이라 할망이 <b>제주 향토음식 중에서 랜덤</b>으로 골랐어요! 🎲 마음에 안 들면 아래 버튼으로 다시 돌려 보세요.";
+  const hit = KEYS.filter(k => f.tags[k].includes(picked[k])).map(k => LABEL[picked[k]]);
+  if (!hit.length) return "이번엔 할망이 색다른 걸로 골라봤어요!";
+  return `<b>${hit.join(", ")}</b>에 잘 어울려서 골랐어요.`;
+}
+
+/* ───────────────────────────────────────────
+   리뷰 좋은 가게 TOP 5 (구글 장소 API)
+   API 키는 config.js 에 넣어요
+   ─────────────────────────────────────────── */
+const API_KEY = (typeof GOOGLE_MAPS_API_KEY === "string") ? GOOGLE_MAPS_API_KEY.trim() : "";
+const cache = {};          // 같은 검색은 다시 요청하지 않음 (API 사용량 절약)
+let mapsLoading = null;
+let authFailed = false;    // 구글이 "키를 쓸 수 없음"이라고 알려오면 true
+
+/* 구글 오류를 초보자도 알 수 있는 말로 바꿔서, 고치는 방법까지 보여줌 */
+function keyErrorHtml(e) {
+  const m = String(e?.message || e || "");
+  let why, fix;
+  if (authFailed || m === "AUTH" || /RefererNotAllowed|InvalidKey|API key|not authorized|API_KEY/i.test(m)) {
+    why = "API 키를 쓸 수 없어요.";
+    fix = `키를 잘못 붙여 넣었거나, 키 제한에 <code>http://localhost:5500/*</code>가 없을 수 있어요.<br>
+      (안내서 4단계) 그리고 <b>honjeo.html을 더블클릭하지 말고 http://localhost:5500/honjeo.html 로 열어야</b> 해요.`;
+  } else if (/ApiNotActivated|not been used|is disabled|SERVICE_DISABLED|Places API/i.test(m)) {
+    why = "필요한 구글 API가 아직 켜져 있지 않아요.";
+    fix = "구글 클라우드에서 <b>Maps JavaScript API</b>와 <b>Places API (New)</b>를 둘 다 <b>사용</b>으로 켜 주세요. (안내서 2단계)<br>켠 뒤 몇 분 지나야 적용될 수 있어요.";
+  } else if (/Billing|billing|BILLING/.test(m)) {
+    why = "구글 클라우드에 결제 계정이 연결되지 않았어요.";
+    fix = "결제 계정을 프로젝트에 연결해 주세요. (안내서 1단계) 수업 실습 정도는 보통 무료 사용량 안에서 끝나요.";
+  } else if (/quota|OVER_QUERY_LIMIT|RESOURCE_EXHAUSTED|429/i.test(m)) {
+    why = "오늘 정해 둔 사용량을 다 썼어요.";
+    fix = "내일 다시 해 보거나, 할당량을 조금 늘려 주세요. (안내서 5단계)";
+  } else if (/불러오지 못했어요|network|Failed to fetch/i.test(m)) {
+    why = "구글에 연결하지 못했어요.";
+    fix = "인터넷 연결을 확인한 뒤 새로고침해 주세요.";
+  } else {
+    why = "가게 정보를 불러오지 못했어요.";
+    fix = `새로고침 후 다시 해 보세요. 계속되면 아래 내용을 알려 주세요.<br><small>${esc(m)}</small>`;
+  }
+  return `<div class="state">⚠️ <b>${why}</b><br>${fix}</div>`;
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+function loadGoogleMaps() {
+  if (window.google?.maps?.importLibrary) return Promise.resolve();
+  if (mapsLoading) return mapsLoading;
+  mapsLoading = new Promise((resolve, reject) => {
+    window.__mapsReady = () => resolve();
+    // 키 문제는 스크립트가 다 불러와진 뒤에 알려지는 경우가 많아서, 표시해 두었다가 화면에 다시 알려줌
+    window.gm_authFailure = () => {
+      authFailed = true;
+      reject(new Error("AUTH"));
+      const out = document.getElementById("top5");
+      if (out) out.innerHTML = keyErrorHtml(new Error("AUTH"));
+    };
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(API_KEY)}&v=weekly&language=ko&region=KR&loading=async&callback=__mapsReady`;
+    s.async = true;
+    s.onerror = () => { mapsLoading = null; reject(new Error("구글 지도 스크립트를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.")); };
+    document.head.append(s);
+  });
+  return mapsLoading;
+}
+
+function km(a, b) { // 두 좌표 사이 거리 (km)
+  const R = 6371, r = x => x * Math.PI / 180;
+  const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+  const h = Math.sin(dLat/2)**2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+async function fetchTop5(food, sp) {
+  const key = `${sp.n}|${food}`;
+  if (cache[key]) return cache[key];
+
+  await loadGoogleMaps();
+  if (authFailed) throw new Error("AUTH");
+  const { Place } = await google.maps.importLibrary("places");
+  const { places } = await Place.searchByText({
+    textQuery: `제주 ${sp.n} ${food}`,
+    fields: ["displayName", "rating", "userRatingCount", "formattedAddress", "googleMapsURI", "location"],
+    locationBias: { center: { lat: sp.lat, lng: sp.lng }, radius: SEARCH_RADIUS },
+    language: "ko",
+    region: "kr",
+    maxResultCount: 20,
+  });
+
+  const list = (places || [])
+    .filter(p => p.rating && p.location)
+    .map(p => ({
+      name: p.displayName,
+      rating: p.rating,
+      count: p.userRatingCount || 0,
+      addr: (p.formattedAddress || "").replace(/^대한민국\s*/, "").replace(/^제주특별자치도\s*/, ""),
+      url: p.googleMapsURI,
+      dist: km(sp, { lat: p.location.lat(), lng: p.location.lng() }),
+    }))
+    .filter(p => p.dist <= MAX_KM);
+
+  // 리뷰가 충분한 곳 먼저 → 그 안에서 별점 높은 순 → 같으면 리뷰 많은 순
+  const enough = p => p.count >= MIN_REVIEWS ? 1 : 0;
+  list.sort((a, b) => enough(b) - enough(a) || b.rating - a.rating || b.count - a.count);
+
+  return (cache[key] = list.slice(0, 5));
+}
+
+function fallbackLinks(food) {
+  const q = encodeURIComponent(`${spot.n} ${food}`);
+  return `<div class="more">지도 앱에서 더 보기
+    <a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버</a>
+    <a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오</a>
+    <a href="https://www.google.com/maps/search/${q}" target="_blank" rel="noopener">구글</a></div>`;
+}
+
+async function renderShops(f) {
+  const box = $("#shops");
+  box.innerHTML = `
+    <h4>⭐ ${spot.n} ${f.name} 리뷰 좋은 곳 TOP 5</h4>
+    <div class="desc">동네를 바꾸면 그 근처 가게로 다시 찾아드려요.</div>
+    <div class="spots">${spotsFor().map(s =>
+      `<button class="spot ${s.n === spot.n ? "on" : ""}" data-s="${s.n}">${s.n}</button>`).join("")}</div>
+    <div id="top5"></div>
+    ${fallbackLinks(f.name)}`;
+  box.querySelectorAll(".spot").forEach(b => b.addEventListener("click", () => {
+    spot = spotsFor().find(s => s.n === b.dataset.s);
+    renderShops(f);
+  }));
+
+  const out = $("#top5");
+  if (!API_KEY) {
+    out.innerHTML = `<div class="state">🔑 <b>구글 API 키를 넣으면 실제 가게 TOP 5가 나와요.</b><br>
+      <code>config.js</code> 파일에 키를 넣어 주세요.<br>방법은 <b>API키_설정방법.md</b>에 정리해 뒀어요.</div>`;
+    return;
+  }
+
+  if (location.protocol === "file:") {
+    out.innerHTML = `<div class="state">⚠️ <b>파일을 더블클릭해서 열면 가게를 찾을 수 없어요.</b><br>
+      서버를 켜고 <b>http://localhost:5500</b> 으로 열어 주세요. (안내서 7단계)</div>`;
+    return;
+  }
+
+  out.innerHTML = `<div class="state">🍊 ${esc(spot.n)} 근처 ${esc(f.name)} 가게를 찾는 중이에요...</div>`;
+  const want = `${spot.n}|${f.name}`;
+  try {
+    const top = await fetchTop5(f.name, spot);
+    if (`${spot.n}|${f.name}` !== want || !document.body.contains(out)) return; // 그 사이 다른 걸 눌렀으면 무시
+    if (!top.length) {
+      out.innerHTML = `<div class="state">😢 ${esc(spot.n)} 근처에서 별점 있는 가게를 찾지 못했어요.<br>다른 동네를 눌러 보거나 아래 지도 앱에서 찾아보세요.</div>`;
+      return;
+    }
+    out.innerHTML = `<div class="top5">${top.map((p, i) => `
+      <a class="shop" href="${esc(p.url)}" target="_blank" rel="noopener">
+        <span class="rank">${i + 1}</span>
+        <span class="info">
+          <div class="nm">${esc(p.name)}</div>
+          <div class="meta"><span class="star">★ ${p.rating.toFixed(1)}</span>
+            <span class="cnt">리뷰 ${p.count.toLocaleString()}개 · ${p.dist < 1 ? Math.round(p.dist * 1000) + "m" : p.dist.toFixed(1) + "km"}</span></div>
+          <div class="addr">${esc(p.addr)}</div>
+        </span>
+        <span class="go">지도 ›</span>
+      </a>`).join("")}</div>
+      <div class="criteria">구글 리뷰 기준 · 리뷰 ${MIN_REVIEWS}개 이상 중 별점 높은 순 · 거리는 ${esc(spot.n)} 중심 기준</div>`;
+  } catch (e) {
+    console.error(e);
+    if (document.body.contains(out)) out.innerHTML = keyErrorHtml(e);
+  }
+}
+
+function show(f) {
+  $("#result").innerHTML = `
+    <div class="card">
+      <div class="card-top">
+        <div class="emoji">${f.emoji}</div>
+        <div class="label">오늘의 제주 ${f.type}</div>
+        <h3>${f.name}</h3>
+        <div class="one">${f.one}</div>
+        <div class="tags"><span class="tag">🗓️ ${f.season}</span></div>
+        <button type="button" class="read-btn" id="readBtn" aria-label="이 음식 설명을 소리로 듣기">🔊 소리로 듣기</button>
+      </div>
+      <div class="card-body">
+        <div class="why">👵 ${whyText(f)}</div>
+        <div class="shops" id="shops"></div>
+        <div class="sec"><h4>어떤 음식인가요?</h4><p>${f.story}</p></div>
+        ${HISTORY[f.name] ? `<div class="sec"><h4>📜 이 음식의 역사</h4>
+          <div class="history">
+            <div class="h-step"><span class="h-when">옛날</span><p>${HISTORY[f.name][0]}</p></div>
+            <div class="h-step"><span class="h-when now">지금</span><p>${HISTORY[f.name][1]}</p></div>
+          </div></div>` : ""}
+        <div class="sec"><h4>이렇게 먹으면 더 맛있어요</h4><p>${f.tip}</p></div>
+        <div class="sec"><h4>제주어 한마디</h4>
+          <div class="jeju-word"><b>${f.word[0]}</b> = ${f.word[1]}</div></div>
+        <div class="sec"><h4>비슷한 음식도 있어요</h4>
+          <div class="similar">${f.similar.map(n => `<button data-n="${n}">${n}</button>`).join("")}</div></div>
+      </div>
+    </div>
+    ${top10Html(f.name)}
+    <p class="note">시안 버전: 음식은 미리 정리한 데이터로 추천하고, 가게는 구글 리뷰로 골라요.<br>다음 단계에서 AI를 연결할 예정이에요.</p>`;
+  renderShops(f);
+  stopSpeak();
+  wireRead(f);
+  if (voiceOn) setTimeout(() => $("#readBtn")?.click(), 300);   // 음성 안내가 켜져 있으면 결과를 바로 읽어줌
+  $("#result").querySelectorAll(".similar button").forEach(b => b.addEventListener("click", () => {
+    const t = FOODS.find(x => x.name === b.dataset.n);
+    if (t) { show(t); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  }));
+  $("#result").querySelectorAll(".top10 button").forEach(b => b.addEventListener("click", () => {
+    const t = FOODS.find(x => x.name === b.dataset.n);
+    if (t) { fromTop10 = true; show(t); fromTop10 = false; window.scrollTo({ top: 0, behavior: "smooth" }); }
+  }));
+}
+
+$("#go").addEventListener("click", () => {
+  randomMode = allNone();
+  ranked = rank(); idx = 0;
+  spot = spotsFor()[0];
+  $("#again").textContent = randomMode ? "🎲 다시 랜덤 추천받기" : "다른 음식 추천받기";
+  $("#pick").style.display = "none";
+  $("#result").style.display = "block";
+  $("#go").style.display = "none";
+  $("#after").style.display = "block";
+  $("#result").innerHTML = `<div class="loading"><div class="spin">🍊</div><p>할망이 고민 중이에요...</p></div>`;
+  if (voiceOn) say("할망이 고민 중이에요.");
+  window.scrollTo({ top: 0 });
+  setTimeout(() => show(ranked[0]), 900);
+});
+
+$("#again").addEventListener("click", () => {
+  idx = (idx + 1) % ranked.length;
+  if (randomMode && idx === 0) { const last = ranked[ranked.length - 1]; ranked = rank(); if (ranked[0] === last) ranked.push(ranked.shift()); }   // 한 바퀴 돌면 새로 섞음
+  show(ranked[idx]);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+$("#reset").addEventListener("click", () => {
+  KEYS.forEach(k => delete picked[k]);
+  randomMode = false;
+  document.querySelectorAll(".chip.on").forEach(c => { c.classList.remove("on"); c.setAttribute("aria-pressed", "false"); });
+  document.querySelectorAll(".jeju-map .region.on").forEach(r => { r.classList.remove("on"); r.setAttribute("aria-checked", "false"); });
+  $("#mapPick").textContent = "아직 고르지 않았어요";
+  $("#pick").style.display = "block";
+  $("#result").style.display = "none";
+  $("#go").style.display = "block";
+  $("#after").style.display = "none";
+  updateCta();
+  window.scrollTo({ top: 0 });
+  if (voiceOn) say("처음부터 다시 골라요. 지역, 기분, 날씨, 메뉴를 하나씩 골라 주세요."); else stopSpeak();
+});
+
+</script>
+</body>
+</html>

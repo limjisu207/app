@@ -43,7 +43,7 @@ powershell -ExecutionPolicy Bypass -File server.ps1
 ```
 브라우저에서 **http://localhost:5500** 에 들어가면 돼요. 끌 때는 PowerShell 창에서 `Ctrl + C`를 눌러요.
 
-> `index.html`을 더블클릭해서 열면 4단계의 localhost 제한 때문에 가게 목록이 나오지 않아요. 꼭 서버를 켜고 localhost 주소로 열어 주세요.
+> `honjeo.html`을 더블클릭해서 열면 4단계의 localhost 제한 때문에 가게 목록이 나오지 않아요. 꼭 서버를 켜고 localhost 주소로 열어 주세요.
 
 ## 8. 잘 되는지 확인하기
 1. 조건 4가지를 고르고 결과 카드를 열어요.
@@ -66,4 +66,4 @@ config.js를 고친 뒤에는 브라우저를 **새로고침**해야 바뀐 키�
 ## TOP 5를 고르는 기준
 - 고른 동네 중심에서 반경 5km 안의 가게를 먼저 검색하고, 12km보다 먼 곳은 빼요.
 - **리뷰 30개 이상**인 가게를 먼저 놓고, 그 안에서 **별점 높은 순**으로 정렬해요.
-- 기준 숫자는 `index.html`의 `MIN_REVIEWS`, `MAX_KM`, `SEARCH_RADIUS`에서 바꿀 수 있어요.
+- 기준 숫자는 `honjeo.html`의 `MIN_REVIEWS`, `MAX_KM`, `SEARCH_RADIUS`에서 바꿀 수 있어요.

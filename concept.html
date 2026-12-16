@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 · 오름 이야기 길 — 콘셉트 보드</title>
+<style>
+  :root {
+    color-scheme: light;
+    --citrus: #E8731A;        /* 감귤 주황 : 큰 면·장식 */
+    --citrus-deep: #B9500A;   /* 감귤(진) : 글씨·선 (크림 위 접근성용 파생색) */
+    --oreum: #2F6B4F;         /* 오름 초록 : 주 버튼·강조 */
+    --cream: #FBF5E9;         /* 크림 : 바탕 */
+    --ink: #3B2F26;           /* 먹갈색 : 글씨 */
+    --cream-2: #F3E9D2;
+    --oreum-tint: #E3EFE8;
+    --citrus-tint: #FCE6D2;
+    --line: #E3D7BD;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", "Apple SD Gothic Neo", serif;
+    --sans: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 22px 56px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; }
+
+  /* 머리 */
+  .hero { padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--citrus-deep); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .hero h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.25; margin: 6px 0 10px; }
+  .hero .promise { font-family: var(--serif); font-size: clamp(17px, 2.2vw, 22px); color: var(--oreum); margin: 0 0 16px; }
+  .kw { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .kw li { padding: 4px 14px; border-radius: 999px; border: 1.5px solid var(--oreum); color: var(--oreum); font-weight: 700; font-size: 14px; }
+
+  section { margin-top: 40px; }
+  section > h2 { font-size: 21px; margin-bottom: 4px; }
+  .lead { margin: 0 0 16px; color: #6c5d50; font-size: 14px; }
+
+  /* 색 */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .sw .chipc { height: 92px; }
+  .sw .meta { padding: 10px 12px 12px; font-size: 13px; }
+  .sw b { display: block; font-size: 15px; font-family: var(--serif); }
+  .sw code { font-size: 12.5px; background: var(--cream-2); padding: 1px 6px; border-radius: 6px; }
+  .sw span.role { display: block; margin-top: 4px; color: #6c5d50; }
+  .ratio { display: flex; height: 18px; border-radius: 9px; overflow: hidden; margin-top: 18px; border: 1px solid var(--line); }
+  .ratio i { display: block; height: 100%; }
+  .ratio-lab { display: flex; font-size: 12px; color: #6c5d50; margin-top: 4px; }
+  .contrast { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ct { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .ct .sample { display: block; border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; font-weight: 700; }
+  .ct .num { font-weight: 700; }
+  .ok { color: var(--oreum); } .no { color: #a8321f; }
+
+  /* 버튼 */
+  .btnrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    font: inherit; font-weight: 700; font-size: 16px; min-height: 48px; padding: 0 22px;
+    border-radius: 12px; border: 2px solid transparent; cursor: pointer;
+    transition: transform .08s, background .15s, box-shadow .15s;
+  }
+  .btn:focus-visible { outline: 3px solid var(--citrus); outline-offset: 3px; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--oreum); color: var(--cream); }
+  .btn.primary:hover { background: #265a42; }
+  .btn.accent { background: transparent; color: var(--citrus-deep); border-color: var(--citrus); }
+  .btn.accent:hover { background: var(--citrus-tint); }
+  .btn.quiet { background: transparent; color: var(--oreum); text-decoration: underline; text-underline-offset: 4px; padding: 0 8px; }
+  .btn.disabled, .btn[disabled] { background: var(--cream-2); color: #7d6e60; border-color: var(--line); cursor: not-allowed; }
+  .btn.done { background: var(--oreum-tint); color: var(--oreum); border-color: var(--oreum); }
+  .lang { display: inline-flex; border: 1.5px solid var(--oreum); border-radius: 999px; overflow: hidden; }
+  .lang button { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; border: 0; background: transparent; color: var(--oreum); cursor: pointer; min-height: 40px; }
+  .lang button[aria-pressed="true"] { background: var(--oreum); color: var(--cream); }
+  .lang button:focus-visible { outline: 3px solid var(--citrus); outline-offset: -3px; }
+  .cap { font-size: 12.5px; color: #6c5d50; margin-top: 8px; }
+
+  /* 카드 */
+  .cards { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 2px 0 rgba(59,47,38,.04); }
+  .photo {
+    height: 168px; position: relative; display: flex; align-items: flex-end; padding: 10px 12px;
+    background: linear-gradient(180deg, #cfe3d6 0%, #9cc4ad 46%, #5f9a7c 46.5%, #3f7d5f 100%);
+    color: #fff; font-size: 12px;
+  }
+  .photo::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 70px; background: radial-gradient(120px 46px at 30% 100%, #2f6b4f 98%, transparent 100%), radial-gradient(150px 60px at 72% 100%, #265a42 98%, transparent 100%); }
+  .photo span { position: relative; background: rgba(59,47,38,.62); padding: 2px 8px; border-radius: 6px; }
+  .card .body { padding: 14px 16px 16px; }
+  .card h3 { font-size: 19px; }
+  .card .en { color: #6c5d50; font-size: 13px; margin: 0 0 8px; }
+  .card p.txt { margin: 8px 0 12px; font-size: 14.5px; }
+  .card .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--oreum-tint); color: var(--oreum); }
+  .tag.c { background: var(--citrus-tint); color: var(--citrus-deep); }
+  .tag.s { background: var(--cream-2); color: var(--ink); }
+  .meta2 { font-size: 13px; color: #6c5d50; margin-top: 4px; }
+  .label {
+    margin-top: 12px; border: 1.5px dashed var(--citrus); border-radius: 12px; padding: 10px 12px; background: var(--citrus-tint);
+    display: flex; gap: 10px; align-items: center; font-size: 13.5px;
+  }
+  .label .lb { width: 44px; height: 58px; border-radius: 6px; background: var(--cream); border: 1.5px solid var(--citrus); display: grid; place-items: center; font-family: var(--serif); font-size: 11px; text-align: center; line-height: 1.2; color: var(--citrus-deep); flex: none; }
+  .bar { height: 8px; border-radius: 4px; background: var(--cream-2); margin: 10px 0 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 50%; background: var(--oreum); }
+
+  /* 안내 문구 */
+  .voices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .voice { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--oreum); border-radius: 12px; padding: 12px 16px; }
+  .voice small { display: block; color: var(--citrus-deep); font-weight: 700; font-size: 12px; margin-bottom: 2px; }
+  .voice p { margin: 0; font-family: var(--serif); font-size: 16.5px; }
+  .banner { grid-column: 1 / -1; background: var(--oreum-tint); border: 1px solid #bcd7c8; border-left: 5px solid var(--oreum); border-radius: 12px; padding: 14px 18px; }
+  .banner small { display: block; color: var(--oreum); font-weight: 700; font-size: 12px; }
+  .banner p { margin: 2px 0 10px; font-family: var(--serif); font-size: 18px; }
+  .langbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13.5px; color: #6c5d50; }
+
+  /* 피할 것 */
+  .avoid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .av { background: #fff; border: 1px solid #e6c9c2; border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+  .av .bad { display: block; font-size: 15px; text-decoration: line-through; text-decoration-color: #a8321f; color: #7d6e60; }
+  .av .good { display: block; margin-top: 4px; font-family: var(--serif); font-size: 15.5px; color: var(--oreum); }
+  .av .why { display: block; margin-top: 4px; font-size: 12.5px; color: #6c5d50; }
+  .foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: #6c5d50; }
+
+  @media (max-width: 900px) {
+    .swatches, .contrast { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr; }
+    .voices, .avoid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">콘셉트 보드 · 시안</div>
+    <h1>오름 감귤연구소 · 오름 이야기 길</h1>
+    <p class="promise">오름마다 이야기가 있어요. 걷고, 읽고, 가져가세요.</p>
+    <ul class="kw" aria-label="분위기 키워드"><li>따뜻한</li><li>조용한</li><li>이야기가 있는</li></ul>
+  </header>
+
+  <!-- 1. 색 -->
+  <section aria-labelledby="h-color">
+    <h2 id="h-color">색 4개</h2>
+    <p class="lead">감귤의 따뜻함(주황), 오름의 풀빛(초록), 종이 같은 바탕(크림), 글씨(먹갈색). 크림이 가장 넓고, 주황은 아껴 쓴다.</p>
+    <div class="swatches">
+      <div class="sw"><div class="chipc" style="background:#E8731A"></div><div class="meta"><b>감귤 주황</b><code>#E8731A</code><span class="role">포인트. 큰 면·라벨·배지 같은 장식에만. 글씨는 쓰지 않음</span></div></div>
+      <div class="sw"><div class="chipc" style="background:#2F6B4F"></div><div class="meta"><b>오름 초록</b><code>#2F6B4F</code><span class="role">주 버튼·링크·강조. 앱의 기본 색</span></div></div>
+      <div class="sw"><div class="chipc" style="background:#FBF5E9"></div><div class="meta"><b>크림</b><code>#FBF5E9</code><span class="role">화면 바탕. 흰색 대신 종이 같은 따뜻함</span></div></div>
+      <div class="sw"><div class="chipc" style="background:#3B2F26"></div><div class="meta"><b>먹갈색</b><code>#3B2F26</code><span class="role">본문·제목 글씨. 검정보다 부드럽게</span></div></div>
+    </div>
+    <div class="ratio" aria-label="색 사용 비율"><i style="width:60%;background:#FBF5E9"></i><i style="width:25%;background:#2F6B4F"></i><i style="width:10%;background:#E8731A"></i><i style="width:5%;background:#3B2F26"></i></div>
+    <div class="ratio-lab"><span style="width:60%">크림 60%</span><span style="width:25%">오름 초록 25%</span><span style="width:10%">감귤 10%</span><span style="width:5%">글</span></div>
+
+    <div class="contrast" id="contrast" aria-label="글씨 색 대비"></div>
+    <p class="cap">글씨 색 대비 4.5:1 이상이 기준(WCAG AA). 감귤 주황 위에 작은 글씨는 이 기준에 못 미쳐서, 글씨용으로는 파생색 <b>진한 감귤 <code>#B9500A</code></b>을 크림 위에서만 쓴다.</p>
+  </section>
+
+  <!-- 2. 버튼 -->
+  <section aria-labelledby="h-btn">
+    <h2 id="h-btn">버튼</h2>
+    <p class="lead">한 화면에 주 버튼은 하나. 눌러 보세요.</p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="stamp">스탬프 찍기</button>
+      <button class="btn primary" type="button" disabled>오름에 가까워지면 찍을 수 있어요</button>
+      <button class="btn accent" type="button">장바구니에 담기</button>
+      <button class="btn quiet" type="button">이 병 파는 곳</button>
+      <button class="btn primary done" type="button" tabindex="-1" aria-disabled="true">✓ 스탬프를 찍었어요</button>
+      <span class="lang" role="group" aria-label="언어"><button type="button" data-l="ko" aria-pressed="true">한국어</button><button type="button" data-l="en" aria-pressed="false">English</button></span>
+    </div>
+    <p class="cap">왼쪽부터: 주 버튼 · 눌 수 없는 상태(이유를 문장으로) · 보조(주황 선) · 글자 버튼 · 완료 상태 · 언어 전환 칩. 모든 버튼 높이 48px 이상, 키보드 포커스는 주황 선.</p>
+  </section>
+
+  <!-- 3. 카드 -->
+  <section aria-labelledby="h-card">
+    <h2 id="h-card">카드</h2>
+    <p class="lead">이야기 카드가 앱의 주인공. 사진 한 장 + 짧은 글 + 하나의 행동. (사진 자리는 그림으로 대신 표시)</p>
+    <div class="cards">
+
+      <article class="card">
+        <div class="photo"><span>오름 사진 자리</span></div>
+        <div class="body">
+          <span class="tag c">이야기 카드</span>
+          <h3 data-t="card-title">No.02 용눈이오름 천혜향 청</h3>
+          <p class="en">Yongnuni Oreum · Cheonhyehyang marmalade</p>
+          <p class="txt" data-t="card-text">(예시 문장) 능선을 따라 걷다 보면 오름이 들려주는 이야기가 시작돼요. 오늘 걸은 길을 한 병에 담아 가세요.</p>
+          <div class="row">
+            <button class="btn primary" type="button">장바구니에 담기</button>
+            <button class="btn quiet" type="button">이 병 파는 곳</button>
+          </div>
+          <div class="label"><div class="lb">용눈이<br>오름<br>한정</div><div><b>완주하면 열리는 한정 라벨</b><br>이 오름을 걸은 사람만 병에 붙일 수 있어요.</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <span class="tag">오름 코스</span>
+          <h3>둘이 걷는 오름 길</h3>
+          <p class="en">Walk for two</p>
+          <div class="row"><span class="tag s">오름 4곳</span><span class="tag s">약 3시간</span><span class="tag s">렌터카</span><span class="tag c">야외</span></div>
+          <div class="bar" role="img" aria-label="스탬프 진행 2/4"><i></i></div>
+          <div class="meta2">스탬프 2 / 4</div>
+          <p class="txt">다음은 다랑쉬오름이에요.</p>
+          <div class="row"><button class="btn primary" type="button">이어서 걷기</button><button class="btn accent" type="button">오늘 일정에 담기</button></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <span class="tag c">구매처</span>
+          <h3>공항 면세점</h3>
+          <p class="en">Airport duty free</p>
+          <div class="row"><span class="tag">영업 중</span><span class="tag s">재고 있음</span><span class="tag s">2.4km</span></div>
+          <p class="txt">출국 전에 받아 가세요. 영업시간 06:00–21:00 <span style="color:#6c5d50">(예시)</span></p>
+          <div class="row"><button class="btn primary" type="button">길찾기</button><button class="btn accent" type="button">오늘 일정에 담기</button></div>
+          <p class="cap">길찾기는 쓰는 지도 앱을 고를 수 있어요.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 4. 안내 문구 -->
+  <section aria-labelledby="h-voice">
+    <h2 id="h-voice">안내 문구 — '오름 연구원'의 목소리</h2>
+    <p class="lead">부드러운 해요체, 짧은 문장, 느낌표와 이모지 없이. 영어도 직역하지 않고 같은 온도로.</p>
+    <div class="langbar"><span>문구 언어</span>
+      <span class="lang" role="group" aria-label="문구 언어"><button type="button" data-v="ko" aria-pressed="true">한국어</button><button type="button" data-v="en" aria-pressed="false">English</button></span>
+    </div>
+    <div class="voices">
+      <div class="voice"><small>첫 실행</small><p data-ko="안녕하세요. 오늘은 어느 오름부터 걸어 볼까요?" data-en="Hello. Which oreum shall we walk today?">안녕하세요. 오늘은 어느 오름부터 걸어 볼까요?</p></div>
+      <div class="voice"><small>스탬프 완료</small><p data-ko="용눈이오름의 스탬프를 찍었어요. 이 오름의 라벨이 열렸어요." data-en="Stamp collected. This oreum's label is now yours.">용눈이오름의 스탬프를 찍었어요. 이 오름의 라벨이 열렸어요.</p></div>
+      <div class="voice"><small>오름 근처가 아닐 때</small><p data-ko="오름에 가까워지면 스탬프를 찍을 수 있어요." data-en="You can collect the stamp once you're near the oreum.">오름에 가까워지면 스탬프를 찍을 수 있어요.</p></div>
+      <div class="voice"><small>장바구니에 담았을 때</small><p data-ko="한 병 담았어요. 집으로 보낼 수도, 들고 갈 수도 있어요." data-en="One jar added. Take it with you, or send it home.">한 병 담았어요. 집으로 보낼 수도, 들고 갈 수도 있어요.</p></div>
+      <div class="banner">
+        <small>홈 · 비 오는 날 ('읽는 날')</small>
+        <p data-ko="오늘은 비가 와요. 오름은 잠시 쉬고, 이야기를 먼저 읽어 볼까요?" data-en="It's raining today. Let the oreum rest, and read its story first.">오늘은 비가 와요. 오름은 잠시 쉬고, 이야기를 먼저 읽어 볼까요?</p>
+        <div class="btnrow"><button class="btn primary" type="button" data-ko="이야기 읽기" data-en="Read a story">이야기 읽기</button><button class="btn accent" type="button" data-ko="실내 구매처 보기" data-en="Find a shop nearby">실내 구매처 보기</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 피할 것 -->
+  <section aria-labelledby="h-avoid">
+    <h2 id="h-avoid">이렇게는 쓰지 않아요</h2>
+    <p class="lead">콘셉트 문서의 '피해야 할 것' 중 문구로 보이는 세 가지.</p>
+    <div class="avoid">
+      <div class="av"><span class="bad">🍊 감귤 초특가! 지금 안 사면 품절!</span><span class="good">한 병 담았어요.</span><span class="why">할인·재촉 대신 조용한 안내 ('조용한' 키워드)</span></div>
+      <div class="av"><span class="bad">날씨가 안 좋아요 ㅠㅠ 오늘은 못 걸어요</span><span class="good">오늘은 비가 와요. 이야기를 먼저 읽어 볼까요?</span><span class="why">비 오는 날을 나쁜 날로 말하지 않기 ('읽는 날')</span></div>
+      <div class="av"><span class="bad">뚜벅이 코스 (walker course)</span><span class="good">버스로 이동 / By bus</span><span class="why">속어는 번역해도 뜻이 전해지지 않음</span></div>
+    </div>
+  </section>
+
+  <p class="foot">근거: docs/콘셉트.md · docs/페르소나.md · docs/화면목록.md. 색과 활자체는 <b>시안</b>이며 최종 값이 아닙니다. 사진 자리와 예시 문장, 영업시간은 실제 정보가 아니라 보드용 예시입니다. 설문 응답 50개는 테스트용 가상 데이터입니다.</p>
+</div>
+
+<script>
+  // 색 대비 계산 (WCAG 상대 휘도)
+  function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+  function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+  const pairs=[
+    ['본문 글씨','#3B2F26','#FBF5E9'],
+    ['주 버튼','#FBF5E9','#2F6B4F'],
+    ['진한 감귤 글씨','#B9500A','#FBF5E9'],
+    ['주황 위 먹갈색 (작은 글씨)','#3B2F26','#E8731A']
+  ];
+  const box=document.getElementById('contrast');
+  pairs.forEach(([name,fg,bg])=>{
+    const r=ratio(fg,bg), ok=r>=4.5;
+    const d=document.createElement('div'); d.className='ct';
+    d.innerHTML='<span class="sample" style="color:'+fg+';background:'+bg+'">'+name+'</span><span class="num '+(ok?'ok':'no')+'">'+r.toFixed(1)+' : 1 · '+(ok?'통과':'기준 미달')+'</span>';
+    box.appendChild(d);
+  });
+
+  // 스탬프 버튼
+  const stamp=document.getElementById('stamp');
+  stamp.addEventListener('click',()=>{stamp.textContent='✓ 스탬프를 찍었어요';stamp.classList.add('done');});
+
+  // 안내 문구 언어 전환
+  document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
+    const l=b.dataset.v;
+    document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    document.querySelectorAll('[data-ko]').forEach(el=>{el.textContent=el.dataset[l];});
+  }));
+  // 버튼 줄의 언어 칩 (표시만 전환)
+  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  }));
+</script>
+</body>
+</html>
