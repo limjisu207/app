@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 · 오름 이야기 길</title>
+<meta name="description" content="제주 오름 26곳을 걷고 오름 이야기를 읽고 이야기가 담긴 감귤 청을 가져가는 여행 앱 시안이에요.">
+<style>
+  :root {
+    --citrus: #E8731A; --green: #2F6B4F; --cream: #FBF5E9; --ink: #3B2F26;
+    --muted: #6B5D52; --line: #E7DCC8; --card: #FFFDF8;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+    --sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.7; }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { font-weight: 700; color: var(--green); letter-spacing: -0.01em; }
+  .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+  .lang { font-size: 15px; color: var(--muted); }
+
+  .hero { padding: 28px 0 8px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(28px, 7vw, 40px); line-height: 1.35; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: normal; color: var(--citrus); }
+  .lead { font-size: 18px; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--green); color: #fff; }
+  .btn.ghost { border: 2px solid var(--citrus); color: var(--citrus); background: transparent; }
+  .btn:focus-visible { outline: 3px solid var(--citrus); outline-offset: 2px; }
+
+  .ridge { display: block; width: 100%; height: auto; margin: 32px 0 0; }
+
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .steps b { display: block; font-size: 19px; color: var(--green); margin-bottom: 4px; }
+  .steps .no { display: inline-block; min-width: 28px; color: var(--citrus); font-weight: 700; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; text-align: center; }
+  .facts dt { font-size: 28px; font-weight: 700; color: var(--citrus); line-height: 1.2; }
+  .facts dd { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .note { font-size: 15px; color: var(--muted); }
+  footer { padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  @media (max-width: 420px) { .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">오름 감귤연구소<small>오름 이야기 길</small></div>
+    <div class="lang">한국어 · English</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>오름마다 이야기가 있어요.<br><em>걷고, 읽고, 가져가세요.</em></h1>
+      <p class="lead" id="lead">제주 오름 26곳을 걷고 그 오름에 얽힌 이야기를 읽고 이야기가 담긴 감귤 청 한 병을 가져가는 여행 앱이에요.</p>
+      <div class="btns">
+        <a class="btn primary" href="index.html">앱 둘러보기</a>
+        <a class="btn ghost" href="data.html">오름 26곳 보기</a>
+      </div>
+      <svg class="ridge" viewBox="0 0 720 120" role="img" aria-label="오름 능선 그림">
+        <path d="M0 120 L0 90 C 80 40, 150 40, 220 85 C 270 60, 330 20, 410 70 C 470 45, 540 50, 600 80 C 650 60, 690 65, 720 75 L720 120 Z" fill="#2F6B4F" opacity="0.9"/>
+        <path d="M0 120 L0 105 C 120 80, 240 95, 360 100 C 480 88, 600 92, 720 100 L720 120 Z" fill="#E8731A" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <section aria-labelledby="how">
+      <h2 id="how">이렇게 써요</h2>
+      <ol class="steps">
+        <li><b><span class="no">1</span>걷기</b><span id="step1">오름 가까이에 가면 스탬프를 찍을 수 있어요. 다 걸은 오름은 그 오름만의 라벨이 열려요.</span></li>
+        <li><b><span class="no">2</span>읽기</b><span id="step2">여섯 오름에는 할망이 들려주는 옛이야기가 있어요. 비 오는 날에는 걷는 대신 이야기를 먼저 읽어 보세요.</span></li>
+        <li><b><span class="no">3</span>가져가기</b><span id="step3">오름 이야기를 담은 한라봉·천혜향·감귤 청 세 가지를 준비했어요. 열린 라벨은 병에 붙일 수 있어요.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="find">
+      <h2 id="find">나에게 맞는 오름 찾기</h2>
+      <p id="find-text">누구와 가는지, 오늘 컨디션, 쓸 수 있는 시간, 보고 싶은 풍경. 네 가지에 답하면 오름 세 곳을 골라 드려요. 비가 와도 다녀올 만한 오름은 따로 알려 드려요.</p>
+      <dl class="facts">
+        <div><dt>26</dt><dd>소개하는 오름</dd></div>
+        <div><dt>6</dt><dd>옛이야기가 있는 오름</dd></div>
+        <div><dt>9</dt><dd>비 오는 날 가능한 오름</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footnote">지금 보시는 화면은 시험용 시안이에요. 구매와 결제는 실제로 이뤄지지 않아요. 오름 정보 가운데 일부는 아직 확인 중이니, 가기 전에 꼭 확인해 주세요.</p>
+    <p>오름 감귤연구소 · 오름 이야기 길</p>
+  </footer>
+</div>
+</body>
+</html>

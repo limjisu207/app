@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 감귤연구소 · 오름 이야기 길</title>
+<meta name="description" content="제주 오름 26곳을 걷고, 오름 이야기를 읽고, 이야기가 담긴 감귤 청을 가져가는 여행 앱이에요. 취향을 답하면 오름 세 곳을 골라 드려요.">
+<style>
+  :root { --citrus:#E8731A; --green:#2F6B4F; --cream:#FBF5E9; --cream2:#F3E9D2; --ink:#3B2F26; --muted:#6B5D52; --line:#E7DCC8; --card:#FFFDF8;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif; --sans:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.7; }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:12px; }
+  .brand { font-weight:700; color:var(--green); line-height:1.3; }
+  .brand small { display:block; font-weight:400; font-size:14px; color:var(--muted); }
+  nav a { margin-left:18px; font-size:15px; color:var(--muted); text-decoration:none; }
+  nav a:hover { color:var(--green); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 26px; border-radius:999px; font-weight:700; font-size:16px; text-decoration:none; }
+  .btn.primary { background:var(--green); color:#fff; }
+  .btn.ghost { border:2px solid var(--citrus); color:var(--citrus); }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--citrus); outline-offset:3px; }
+  .hero { display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:center; padding:30px 0 48px; }
+  .hero h1 { font-family:var(--serif); font-size:clamp(30px,5.4vw,50px); line-height:1.3; letter-spacing:-.02em; margin:0 0 16px; }
+  .hero h1 em { font-style:normal; color:var(--citrus); }
+  .lead { font-size:19px; margin:0 0 26px; color:#4b3f35; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .grid4 { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#fff; padding:8px; border-radius:22px; box-shadow:0 10px 30px rgba(59,47,38,.12); }
+  .grid4 img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border-radius:14px; background:var(--cream2); }
+  .credit { font-size:13px; color:var(--muted); margin:8px 4px 0; text-align:right; }
+  section { padding:52px 0; border-top:1px solid var(--line); }
+  h2 { font-family:var(--serif); font-size:28px; margin:0 0 8px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; list-style:none; margin:0; padding:0; }
+  .steps li { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; }
+  .steps .no { color:var(--citrus); font-weight:700; margin-right:6px; }
+  .steps b { display:block; font-size:21px; color:var(--green); margin-bottom:6px; }
+  .feat { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .feat article { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; }
+  .feat h3 { margin:0 0 6px; font-size:19px; color:var(--green); }
+  .feat p { margin:0; font-size:16px; color:#4b3f35; }
+  .demo { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:center; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:14px; max-width:360px; margin:0 auto; box-shadow:0 8px 24px rgba(59,47,38,.1); }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; }
+  .card small { display:block; font-size:12px; color:var(--muted); margin:4px 0 8px; }
+  .card h3 { margin:0; font-size:21px; }
+  .card .loc { margin:0; font-size:14px; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .chips span { font-size:13px; font-weight:700; padding:3px 11px; border-radius:999px; background:var(--cream2); }
+  .chips span.o { background:#FBE3CF; color:#9a4a0c; }
+  .card p.why { margin:6px 0 0; font-size:16px; }
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:0; }
+  .facts div { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 8px; text-align:center; }
+  .facts dt { font-size:32px; font-weight:700; color:var(--citrus); line-height:1.2; }
+  .facts dd { margin:4px 0 0; font-size:15px; color:var(--muted); }
+  .cta { text-align:center; }
+  footer { padding:28px 0 56px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
+  footer p { margin:0 0 6px; }
+  @media (max-width:820px) {
+    .hero, .demo { grid-template-columns:1fr; }
+    .steps, .feat { grid-template-columns:1fr; }
+    .facts { grid-template-columns:1fr 1fr; }
+    nav { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">오름 감귤연구소<small>오름 이야기 길</small></div>
+    <nav aria-label="페이지 안내"><a href="#how">이용 방법</a><a href="#features">기능</a><a href="#demo">추천 맛보기</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>오름마다 이야기가 있어요.<br><em>걷고, 읽고, 가져가세요.</em></h1>
+        <p class="lead">제주 오름 26곳을 걷고 그 오름에 얽힌 이야기를 읽고 이야기가 담긴 감귤 청 한 병을 가져가는 여행 앱이에요. 누구와 가는지, 오늘 컨디션은 어떤지 답하면 어울리는 오름 세 곳을 골라 드려요.</p>
+        <div class="btns">
+          <a class="btn primary" href="index.html">앱 열어 보기</a>
+          <a class="btn ghost" href="#how">어떻게 쓰나요</a>
+        </div>
+      </div>
+      <div>
+        <div class="grid4">
+          <img src="images/seongsan-ilchulbong.png" alt="바다 위로 해가 뜨는 성산일출봉 일러스트">
+          <img src="images/saebyeol-oreum.png" alt="억새가 가득한 새별오름 일러스트">
+          <img src="images/darangswi-oreum.png" alt="둥근 분화구가 보이는 다랑쉬오름 일러스트">
+          <img src="images/geum-oreum.png" alt="분화구에 호수가 있는 금오름 일러스트">
+        </div>
+        <p class="credit">그림은 모두 AI로 만든 이미지예요.</p>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">이렇게 걸어요</h2>
+      <p class="sub">길 위에서 하는 일은 세 가지예요.</p>
+      <ol class="steps">
+        <li><b><span class="no">1</span>걷기</b>오름 가까이에 가면 스탬프를 찍을 수 있어요. 다 걸은 오름은 그 오름만의 라벨이 열려요.</li>
+        <li><b><span class="no">2</span>읽기</b>여섯 오름에는 설문대할망이 들려주는 옛이야기가 있어요. 비 오는 날에는 걷는 대신 이야기를 먼저 읽어 보세요.</li>
+        <li><b><span class="no">3</span>가져가기</b>오름 이야기를 담은 한라봉·천혜향·감귤 청 세 가지를 준비했어요. 열린 라벨은 병에 붙일 수 있어요.</li>
+      </ol>
+    </section>
+
+    <section id="features" aria-labelledby="f-h">
+      <h2 id="f-h">앱에 들어 있는 것</h2>
+      <p class="sub">여행하는 동안 필요한 것만 담았어요.</p>
+      <div class="feat">
+        <article><h3>내 취향 오름 찾기</h3><p>동행, 컨디션, 시간, 보고 싶은 풍경. 네 가지에 답하면 세 곳을 골라 이유와 함께 보여 줘요. 마음에 안 들면 다시 추천을 받을 수 있어요.</p></article>
+        <article><h3>AI 추천</h3><p>AI에게 물어볼 수도 있어요. AI는 오름 목록 안에서만 고르고, 답이 이상하면 규칙으로 고른 추천이 대신 나와요.</p></article>
+        <article><h3>비 오는 날 읽는 길</h3><p>비가 오면 걷기 대신 이야기를 읽도록 안내해요. 비 오는 날 갈 만한 오름 9곳도 따로 알려 드려요.</p></article>
+        <article><h3>오름 이야기와 스탬프</h3><p>오름마다 이야기와 소개를 읽고, 걸은 오름에는 스탬프를 모아요. 26곳 가운데 몇 곳을 걸었는지 한눈에 볼 수 있어요.</p></article>
+        <article><h3>친구에게 보내기</h3><p>추천받은 세 곳을 카톡에 붙여 넣기 좋은 글로 복사해요. 받는 분 이름을 넣으면 첫 줄에 들어가요.</p></article>
+        <article><h3>한국어와 English</h3><p>화면의 글을 한국어와 영어로 바꿔 볼 수 있어요. 시작할 때 쓸 말을 고르면 돼요.</p></article>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="d-h">
+      <div class="demo">
+        <div>
+          <h2 id="d-h">추천은 이런 모습이에요</h2>
+          <p class="sub">가족과 함께, 보통 컨디션, 반나절, 바다 전망을 고르면 이런 카드가 나와요.</p>
+          <p>카드에는 그림, 오름 이름, 추천 이유, 오르는 시간, 난이도가 들어 있어요. 시간과 난이도를 먼저 보고 오늘 걸을 수 있는지 가늠해 보세요.</p>
+          <div class="btns" style="margin-top:18px"><a class="btn primary" href="index.html">내 취향으로 골라 보기</a></div>
+        </div>
+        <article class="card" aria-label="추천 카드 예시">
+          <img src="images/seongsan-ilchulbong.png" alt="성산일출봉 일러스트">
+          <small>AI로 만든 이미지</small>
+          <h3>성산일출봉</h3>
+          <p class="loc">서귀포시 성산읍 성산리</p>
+          <div class="chips"><span class="o">오르는 시간 약 25분</span><span class="o">난이도 보통</span></div>
+          <p class="why">가족과 함께 가기 좋고, 약 25분이라 보통 컨디션에 알맞고, 반나절 일정에 알맞고, 바다 전망을 볼 수 있어요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="n-h">
+      <h2 id="n-h">숫자로 보기</h2>
+      <p class="sub">지금 앱에 담긴 내용이에요.</p>
+      <dl class="facts">
+        <div><dt>26</dt><dd>소개하는 오름</dd></div>
+        <div><dt>6</dt><dd>옛이야기가 있는 오름</dd></div>
+        <div><dt>9</dt><dd>비 오는 날 가능한 오름</dd></div>
+        <div><dt>3</dt><dd>고를 수 있는 감귤 청</dd></div>
+      </dl>
+    </section>
+
+    <section class="cta" aria-labelledby="c-h">
+      <h2 id="c-h">오늘은 어느 오름부터 걸어 볼까요?</h2>
+      <p class="sub">설치 없이 브라우저에서 바로 열 수 있어요.</p>
+      <a class="btn primary" href="index.html">앱 열어 보기</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>지금 보시는 앱은 시험용 시안이에요. 구매와 결제는 실제로 이뤄지지 않아요.</p>
+    <p>오름 정보 가운데 일부는 아직 확인 중이니, 가기 전에 걷는 시간과 개방 여부를 꼭 확인해 주세요.</p>
+    <p>오름 감귤연구소 · 오름 이야기 길</p>
+  </footer>
+</div>
+</body>
+</html>

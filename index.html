@@ -72,6 +72,21 @@
   .btn.primary:hover { background: var(--oreum-dark); }
   .btn.accent { background: transparent; color: var(--citrus-deep); border-color: var(--citrus); }
   .btn.accent:hover { background: var(--citrus-tint); }
+  .oimg { margin: 0 0 10px; }
+  .oimg .frame { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--cream-2); }
+  .oimg .frame > svg, .oimg .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .oimg .frame > img { object-fit: cover; }
+  .oimg figcaption { margin-top: 4px; font-size: 12px; line-height: 1.3; color: #7d6e60; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+  .loadbox, .emptybox { text-align: center; }
+  .loadbox svg, .emptybox svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto 12px; border-radius: 14px; }
+  .lb-sun { animation: lbsun 2.4s ease-in-out infinite alternate; }
+  @keyframes lbsun { from { transform: translateY(20px); } to { transform: translateY(-14px); } }
+  .lb-dots i { display: inline-block; width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; background: #E8731A; animation: lbdot 1.2s infinite ease-in-out; }
+  .lb-dots i:nth-child(2) { animation-delay: .2s; } .lb-dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes lbdot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lb-sun, .lb-dots i { animation: none; } }
+  .emptybox ul { text-align: left; margin: 8px 0 0; padding-left: 20px; }
   .pbar { height: 8px; background: var(--cream-2); border-radius: 4px; overflow: hidden; margin: 6px 0 14px; }
   .pbar > i { display: block; height: 100%; background: var(--oreum); border-radius: 4px; }
   .pq { display: block; width: 100%; min-height: 56px; padding: 12px 16px; margin: 0 0 10px; text-align: left; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; }
@@ -219,6 +234,7 @@
   "oreums": [
     {
       "id": 1,
+      "image": "images/seongsan-ilchulbong.png",
       "name": "성산일출봉",
       "nameEn": "Seongsan Ilchulbong",
       "location": "서귀포시 성산읍 성산리",
@@ -240,6 +256,7 @@
     },
     {
       "id": 2,
+      "image": "images/saebyeol-oreum.png",
       "name": "새별오름",
       "nameEn": "Saebyeol Oreum",
       "location": "제주시 애월읍 봉성리",
@@ -261,6 +278,7 @@
     },
     {
       "id": 3,
+      "image": "images/darangswi-oreum.png",
       "name": "다랑쉬오름",
       "nameEn": "Darangswi Oreum",
       "location": "제주시 구좌읍 세화리",
@@ -282,6 +300,7 @@
     },
     {
       "id": 4,
+      "image": "images/yongnuni-oreum.png",
       "name": "용눈이오름",
       "nameEn": "Yongnuni Oreum",
       "location": "제주시 구좌읍 종달리",
@@ -303,6 +322,7 @@
     },
     {
       "id": 5,
+      "image": "images/ttarabi-oreum.png",
       "name": "따라비오름",
       "nameEn": "Ttarabi Oreum",
       "location": "서귀포시 표선면 가시리",
@@ -324,6 +344,7 @@
     },
     {
       "id": 6,
+      "image": "images/abu-oreum.png",
       "name": "아부오름",
       "nameEn": "Abu Oreum",
       "location": "제주시 구좌읍 송당리",
@@ -345,6 +366,7 @@
     },
     {
       "id": 7,
+      "image": "images/jimibong.png",
       "name": "지미봉",
       "nameEn": "Jimibong",
       "location": "제주시 구좌읍 종달리",
@@ -366,6 +388,7 @@
     },
     {
       "id": 8,
+      "image": "images/akkeun-darangswi-oreum.png",
       "name": "아끈다랑쉬오름",
       "nameEn": "Akkeun Darangswi Oreum",
       "location": "제주시 구좌읍 세화리",
@@ -387,6 +410,7 @@
     },
     {
       "id": 9,
+      "image": "images/yeongjusan.png",
       "name": "영주산",
       "nameEn": "Yeongjusan",
       "location": "서귀포시 표선면 성읍리",
@@ -410,6 +434,7 @@
     },
     {
       "id": 10,
+      "image": "images/donggeomeuni-oreum.png",
       "name": "동검은이오름",
       "nameEn": "Donggeomeuni Oreum",
       "location": "제주시 구좌읍 종달리",
@@ -433,6 +458,7 @@
     },
     {
       "id": 11,
+      "image": "images/dodubong.png",
       "name": "도두봉",
       "nameEn": "Dodubong",
       "location": "제주시 도두동",
@@ -456,6 +482,7 @@
     },
     {
       "id": 12,
+      "image": "images/sarabong.png",
       "name": "사라봉",
       "nameEn": "Sarabong",
       "location": "제주시 건입동",
@@ -479,6 +506,7 @@
     },
     {
       "id": 13,
+      "image": "images/byeoldobong.png",
       "name": "별도봉",
       "nameEn": "Byeoldobong",
       "location": "제주시 화북동",
@@ -500,6 +528,7 @@
     },
     {
       "id": 14,
+      "image": "images/geum-oreum.png",
       "name": "금오름",
       "nameEn": "Geum Oreum",
       "location": "제주시 한림읍 금악리",
@@ -521,6 +550,7 @@
     },
     {
       "id": 15,
+      "image": "images/jeoji-oreum.png",
       "name": "저지오름",
       "nameEn": "Jeoji Oreum",
       "location": "제주시 한경면 저지리",
@@ -544,6 +574,7 @@
     },
     {
       "id": 16,
+      "image": "images/songaksan.png",
       "name": "송악산",
       "nameEn": "Songaksan",
       "location": "서귀포시 대정읍 상모리",
@@ -567,6 +598,7 @@
     },
     {
       "id": 17,
+      "image": "images/nokkome-oreum.png",
       "name": "노꼬메오름",
       "nameEn": "Nokkome Oreum",
       "location": "제주시 애월읍 유수암리",
@@ -590,6 +622,7 @@
     },
     {
       "id": 18,
+      "image": "images/gunsan-oreum.png",
       "name": "군산오름",
       "nameEn": "Gunsan Oreum",
       "location": "서귀포시 안덕면 창천리",
@@ -613,6 +646,7 @@
     },
     {
       "id": 19,
+      "image": "images/dansan.png",
       "name": "단산",
       "nameEn": "Dansan",
       "location": "서귀포시 안덕면 사계리",
@@ -636,6 +670,7 @@
     },
     {
       "id": 20,
+      "image": "images/sammaebong.png",
       "name": "삼매봉",
       "nameEn": "Sammaebong",
       "location": "서귀포시 서귀동",
@@ -657,6 +692,7 @@
     },
     {
       "id": 21,
+      "image": null,
       "name": "고근산",
       "nameEn": "Gogeunsan",
       "location": "서귀포시 서호동",
@@ -678,6 +714,7 @@
     },
     {
       "id": 22,
+      "image": null,
       "name": "물영아리오름",
       "nameEn": "Mulyeongari Oreum",
       "location": "서귀포시 남원읍 수망리",
@@ -701,6 +738,7 @@
     },
     {
       "id": 23,
+      "image": null,
       "name": "큰사슴이오름",
       "nameEn": "Keunsaseumi Oreum",
       "location": "서귀포시 표선면 가시리",
@@ -724,6 +762,7 @@
     },
     {
       "id": 24,
+      "image": null,
       "name": "어승생악",
       "nameEn": "Eoseungsaengak",
       "location": "제주시 해안동",
@@ -747,6 +786,7 @@
     },
     {
       "id": 25,
+      "image": null,
       "name": "거친오름",
       "nameEn": "Geochin Oreum",
       "location": "제주시 봉개동",
@@ -770,6 +810,7 @@
     },
     {
       "id": 26,
+      "image": null,
       "name": "윗세오름",
       "nameEn": "Witseoreum",
       "location": "서귀포시 영실 탐방로 (한라산국립공원)",
@@ -792,7 +833,8 @@
       "notice": "탐방로 개방과 통제는 한라산국립공원의 안내를 확인하세요. 체력과 장비를 갖추고 가세요."
     }
   ]
-}</script>
+}
+</script>
 
 <script>
 "use strict";
@@ -1082,7 +1124,8 @@ function renderHome() {
   // 주된 행동은 위의 버튼 하나예요. 일정을 정하는 두 가지는 글자 버튼으로 낮췄어요.
   h += '<div class="btns" style="margin-top:2px"><button class="btn quiet" data-a="confirm" aria-pressed="' + (S.plan.confirmed && !S.plan.later) + '">' + esc(S.plan.confirmed && !S.plan.later ? "✓ " + t("btn.setToday") : t("btn.setToday")) + '</button><button class="btn quiet" data-a="later" aria-pressed="' + (S.plan.confirmed && S.plan.later) + '">' + esc(t("btn.later")) + "</button></div>";
   h += "</section>";
-  h += '<article class="card"><h2 class="sub" style="margin-top:0">' + esc(lg("내 취향에 맞는 오름 찾기", "Find an oreum that suits you")) + '</h2><p class="muted" style="margin:0">' + esc(lg("질문 네 가지에 답하면 오름을 골라 드려요.", "Answer four questions and we will pick oreums for you.")) + '</p><div class="btns"><button class="btn accent block" data-a="prefStart">' + esc(lg("취향 입력하기", "Tell us your taste")) + "</button></div></article>";
+  h += '<article class="card"><h2 class="sub" style="margin-top:0">' + esc(lg("내 취향에 맞는 오름 찾기", "Find an oreum that suits you")) + '</h2><p class="muted" style="margin:0">' + esc(lg("질문 네 가지에 답하면 오름을 골라 드려요.", "Answer four questions and we will pick oreums for you.")) + '</p><div class="btns"><button class="btn accent block" data-a="prefStart">' + esc(lg("취향 입력하기", "Tell us your taste")) + "</button></div>" +
+    '<div class="btns" style="margin-top:12px"><button class="btn primary block" data-a="aiDemo">' + esc(aiOn() ? lg("AI 추천 바로 시험하기", "Try the AI picks now") : lg("AI 추천 칸 바로 보기", "See the AI picks slot")) + "</button></div></article>";
   // 계절 추천 (oreums.json의 bestSeason 사용)
   const season = seasonNow();
   let rec = DATA.oreums.filter((o) => o.bestSeason && o.bestSeason.indexOf(season) >= 0);
@@ -1352,12 +1395,65 @@ function prefReason(r, a) {
 const TAG_EN = { 일출: "sunrise", 노을: "sunset", 억새: "silvergrass", "바다 전망": "sea views", 숲길: "forest paths", 분화구: "craters", 능선: "ridges", "한라산 전망": "Hallasan views" };
 const tagEn = (g) => TAG_EN[g] || g;
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+let REROLL = 0, SHOW_CLOSEST = false;     // 다시 추천 받기를 누른 횟수 / 조건에 맞는 곳이 없어도 가까운 곳을 보여 줄지 (저장하지 않아요)
 function prefPicks() {
   const a = S.prefs.a, rain = S.weather === "rain";
   // 동점이면 ① 오늘 컨디션·시간에 알맞은 걷는 시간(목표)에 가까운 오름 ② 고른 풍경 태그가 더 많이 맞는 오름 ③ id가 작은 오름
   const target = Math.min(a.walk === "20" ? 10 : a.walk === "40" ? 25 : 40, a.time === "1" ? 20 : a.time === "2" ? 40 : 999) + (a.time === "3" ? 10 : 0);
-  const list = DATA.oreums.map((o) => prefScore(o, a, rain)).sort((x, y) => y.s - x.s || Math.abs(x.w - target) - Math.abs(y.w - target) || y.hits.length - x.hits.length || x.o.id - y.o.id).slice(0, 3);
-  return { list, max: PTS.who + PTS.walk + PTS.time + PTS.view + (rain ? PTS.rain : 0) };
+  const ranked = DATA.oreums.map((o) => prefScore(o, a, rain)).sort((x, y) => y.s - x.s || Math.abs(x.w - target) - Math.abs(y.w - target) || y.hits.length - x.hits.length || x.o.id - y.o.id);
+  // 조건에 맞는 곳 = 오늘 컨디션(걷는 시간) · 시간 · 풍경이 모두 맞는 오름. 비 오는 날엔 '비 오는 날 가능'인 오름만요. 동행은 점수만 올려요.
+  const fit = (x) => x.f.walk && x.f.time && x.f.view && (!rain || x.o.rainOk === true);
+  // 첫 화면은 점수 순 3곳 그대로. 다시 추천 받기는 그다음 3곳씩, 조건에 맞는 오름만 보여 줘요.
+  const allowed = ranked.filter((x, i) => i < 3 || fit(x));
+  const pages = Math.max(1, Math.floor(allowed.length / 3));
+  const start = (REROLL % pages) * 3;
+  return { list: allowed.slice(start, start + 3), pages, ranked, fitCount: ranked.filter(fit).length, max: PTS.who + PTS.walk + PTS.time + PTS.view + (rain ? PTS.rain : 0) };
+}
+/* 조건에 맞는 오름이 없을 때: 어느 조건 하나를 바꾸면 몇 곳이 나오는지 알려 줘요 */
+function emptyHints(ranked) {
+  const rain = S.weather === "rain", dry = (x) => !rain || x.o.rainOk === true;     // 비 오는 날엔 비 오는 날 가능인 오름만 세요
+  const n = (fn) => ranked.filter((x) => dry(x) && fn(x)).length;
+  return [[n((x) => x.f.walk && x.f.time), lg("고른 풍경을 바꾸면 ", "If you change the view, ")], [n((x) => x.f.walk && x.f.view), lg("시간을 더 넉넉히 잡으면 ", "If you have more time, ")], [n((x) => x.f.time && x.f.view), lg("조금 더 걸을 수 있다면 ", "If you can walk a bit more, ")],
+    [rain ? ranked.filter((x) => x.f.walk && x.f.time && x.f.view).length : 0, lg("비가 그친 날이면 ", "On a dry day, ")]]
+    .filter((h) => h[0] > 0).sort((p, q) => q[0] - p[0]).slice(0, 2).map((h) => h[1] + lg(h[0] + "곳이 나와요.", h[0] + " oreums fit."));
+}
+function condText() {
+  const a = S.prefs.a;
+  return PQ.map((q) => { const i = q.v.indexOf(a[q.id]); return i >= 0 ? lg(q.o[i][0], q.o[i][1]) : ""; }).filter(Boolean).join(" · ");
+}
+/* ⑦ 결과 복사하기 — 친구에게 카톡으로 보내기 좋은 글
+   첫 줄 제목 → 오름마다(이름, 한 줄 이유, 오르는 시간) → 마지막 줄에 서비스 이름과 주소.
+   AI 추천이 나와 있으면 AI가 고른 세 곳, 아니면 규칙 추천 세 곳을 담아요. */
+const SHARE_URL = "https://limjisu207.github.io/app/";   // 친구가 열어 볼 인터넷 주소 (내 컴퓨터 주소는 친구가 못 열어요)
+const firstSentence = (s) => { const m = String(s).match(/^.*?[.!?。](?=\s|$)/); return (m ? m[0] : String(s)).trim(); };
+function shareItems() {
+  if (AI.status === "done" && AI.data) return AI.data.picks.map((p) => ({ o: oreum(p.id), why: firstSentence(p.reason) }));
+  return prefPicks().list.map((x) => ({ o: x.o, why: S.lang === "ko" && x.o.summary ? firstSentence(x.o.summary) : prefReason(x, S.prefs.a) }));   // 세 곳이 같은 말이 되지 않게 오름마다 다른 소개글 첫 문장
+}
+function shareMin(o) {
+  const w = walkMin(o); if (w >= 999) return "";
+  const chk = (o.needsCheck || []).indexOf("walkMinutes") >= 0;     // 확인 필요인 시간은 그렇다고 같이 적어요
+  return lg("오르는 시간 약 " + w + "분" + (chk ? " (확인 필요)" : ""), "Walk about " + w + " min" + (chk ? " (to be confirmed)" : ""));
+}
+function shareText() {
+  const nm = (S.shareName || "").trim();
+  const title = nm ? lg(nm + " 님을 위한 오늘의 오름 3곳", "Today's 3 oreums for " + nm) : lg("오늘의 오름 3곳", "Today's 3 oreums");
+  const body = shareItems().map((it, i) => (i + 1) + ". " + oName(it.o) + "\n" + it.why + (shareMin(it.o) ? "\n" + shareMin(it.o) : "")).join("\n\n");
+  return title + "\n\n" + body + "\n\n" + t("appName") + "\n" + SHARE_URL;
+}
+function shareCard() {
+  return '<section class="card" style="margin-top:14px" aria-label="' + esc(lg("결과 복사하기", "Copy results")) + '"><h2 class="sub" style="margin-top:0">' + esc(lg("친구에게 보내기", "Send to a friend")) + "</h2>" +
+    '<label class="muted" for="share-name">' + esc(lg("받는 분 이름 (비워도 돼요)", "Friend's name (optional)")) + '</label><input class="text" id="share-name" data-a="shareName" maxlength="20" value="' + esc(S.shareName || "") + '" autocomplete="off">' +
+    '<p class="muted" style="margin:10px 0 4px">' + esc(lg("복사되는 글", "Text that will be copied")) + '</p><pre id="share-pre" style="white-space:pre-wrap;word-break:keep-all;margin:0;padding:12px;background:var(--cream, #FBF5E9);border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;line-height:1.55">' + esc(shareText()) + "</pre>" +
+    '<div class="btns" style="margin-top:10px"><button class="btn primary block" data-a="shareCopy">' + esc(lg("결과 복사하기", "Copy results")) + "</button></div></section>";
+}
+async function shareCopy() {
+  const text = shareText(); let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) {
+    try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (e2) {}
+  }
+  toast(ok ? lg("복사했어요. 카톡에 붙여 넣어 보세요.", "Copied. Paste it into your chat.") : lg("복사하지 못했어요. 위의 글을 눌러 직접 복사해 주세요.", "Could not copy. Select the text above and copy it."));
 }
 /* ⑥ AI 추천 자리
    연결 설정은 config.js 한 곳, 고정 지시는 prompts/system-prompt.md 한 곳. 형식은 docs/AI연결구조.md.
@@ -1382,7 +1478,7 @@ function aiRequest(system) {
     system,
     context: { lang: S.lang, weather: S.weather },
     preferences: { who: pick("who"), condition: pick("walk"), time: pick("time"), view: pick("view") },
-    oreums: DATA.oreums.map((o) => ({ id: o.id, name: o.name, nameEn: o.nameEn || null, region: o.region || null, location: o.location, walkMinutes: o.walkMinutes == null ? null : o.walkMinutes, difficulty: o.difficulty || null, companions: o.companions || [], tags: o.tags || [], rainOk: o.rainOk === true, summary: o.summary || null, needsCheck: o.needsCheck || [], checkNote: o.checkNote || null, notice: o.notice || null }))
+    oreums: DATA.oreums.map((o) => ({ id: o.id, name: o.name, nameEn: o.nameEn || null, region: o.region || null, location: o.location, walkMinutes: o.walkMinutes == null ? null : o.walkMinutes, difficulty: o.difficulty || null, companions: o.companions || [], tags: o.tags || [], rainOk: o.rainOk === true, rainNote: o.rainNote || null, summary: o.summary || null, needsCheck: o.needsCheck || [], checkNote: o.checkNote || null, notice: o.notice || null }))
   };
 }
 function aiValidate(j) {
@@ -1393,7 +1489,10 @@ function aiValidate(j) {
     const id = Number(p && p.id);
     if (!Number.isInteger(id) || seen.has(id) || !oreum(id)) return null;
     if (typeof p.reason !== "string" || !p.reason.trim() || p.reason.length > 200) return null;
-    seen.add(id); picks.push({ id, reason: p.reason.trim() });
+    if (typeof p.title !== "string" || !p.title.trim() || p.title.length > 60) return null;
+    if (typeof p.tip !== "string" || !p.tip.trim() || p.tip.length > 120) return null;
+    if (S.weather === "rain" && oreum(id).rainOk !== true) return null;     // 비 오는 날엔 '비 오는 날 가능'인 오름만
+    seen.add(id); picks.push({ id, title: p.title.trim(), reason: p.reason.trim(), tip: p.tip.trim() });
   }
   if (typeof j.course !== "string" || !j.course.trim() || j.course.length > 800) return null;
   return { picks, course: j.course.trim() };
@@ -1409,7 +1508,7 @@ async function aiAsk() {
     const raw = await sp.text(), parts = raw.split(/^---\s*$/m), system = (parts.length >= 3 ? parts[1] : raw).trim();
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), Number(AICFG.timeoutMs) || 15000);
     let r;
-    try { r = await fetch(AICFG.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(aiRequest(system)), signal: ctl.signal }); }
+    try { r = await fetch(AICFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(aiRequest(system)), signal: ctl.signal }); }
     finally { clearTimeout(tm); }
     if (!r.ok) throw new Error("http " + r.status);
     const data = aiValidate(await r.json());
@@ -1420,18 +1519,50 @@ async function aiAsk() {
   AI = next;
   if (parseRoute().name === "prefs") render(true);
 }
+/* 추천 카드의 오름 그림. 그림 파일(o.image)이 있으면 보여 주고 'AI로 만든 이미지'를 작게 붙여요.
+   없거나 못 불러오면 콘셉트 색(크림 하늘·감귤 해·오름 초록)의 기본 그림을 보여 줘요. 기본 그림에는 표시를 붙이지 않아요. */
+const DEFAULT_ART = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="300" fill="#FBF5E9"/><circle cx="292" cy="96" r="34" fill="#E8731A" opacity=".85"/><path d="M0 300V196C70 150 140 150 205 190C250 168 320 150 400 188V300Z" fill="#7FA88F"/><path d="M0 300V236C90 196 170 204 250 232C300 214 350 214 400 230V300Z" fill="#2F6B4F"/></svg>';
+function oreumImg(o) {
+  const alt = lg(oName(o) + " 풍경 일러스트", "Illustration of " + oName(o));
+  const img = o && o.image ? '<img src="' + esc(o.image) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" onerror="var f=this.closest(\'.oimg\'),c=f&&f.querySelector(\'figcaption\');if(c)c.remove();this.remove()">' : "";
+  const cap = o && o.image ? "<figcaption>" + esc(lg("AI로 만든 이미지", "AI-generated image")) + "</figcaption>" : "";
+  return '<figure class="oimg"' + (o && o.image ? "" : ' role="img" aria-label="' + esc(lg(oName(o) + " 기본 그림", "Default art for " + oName(o))) + '"') + '><div class="frame">' + DEFAULT_ART + img + "</div>" + cap + "</figure>";
+}
+/* 오르는 시간·난이도 한 줄 (확인 필요인 시간은 그렇다고 적어요) */
+const DIFF_EN = { 쉬움: "Easy", 보통: "Moderate", 어려움: "Hard" };
+function metaRow(o) {
+  const w = walkMin(o), chk = (o.needsCheck || []).indexOf("walkMinutes") >= 0, c = [];
+  if (w < 999) c.push('<span class="tag s">' + esc(lg("오르는 시간 약 " + w + "분" + (chk ? " (확인 필요)" : ""), "Walk about " + w + " min" + (chk ? " (to be confirmed)" : ""))) + "</span>");
+  if (o.difficulty) c.push('<span class="tag c">' + esc(lg("난이도 " + o.difficulty, "Difficulty: " + (DIFF_EN[o.difficulty] || o.difficulty))) + "</span>");
+  return c.length ? '<div class="meta">' + c.join("") + "</div>" : "";
+}
+/* 추천을 고르는 동안 보여 주는 화면: 오름 뒤로 해가 떠오르는 그림 */
+function loadingBox() {
+  return '<section class="card loadbox" role="status" aria-live="polite"><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><defs><clipPath id="lbclip"><rect width="320" height="160" rx="14"/></clipPath></defs><g clip-path="url(#lbclip)"><rect width="320" height="160" fill="#FBF5E9"/><circle class="lb-sun" cx="224" cy="104" r="26" fill="#E8731A"/><path d="M0 160V104C50 76 100 78 150 100C190 86 250 74 320 104V160Z" fill="#7FA88F"/><path d="M0 160V126C70 100 130 108 190 124C240 112 290 110 320 122V160Z" fill="#2F6B4F"/></g></svg>' +
+    '<h2 class="sub" style="margin:0 0 4px">' + esc(lg("오름 연구원이 오늘의 오름을 고르고 있어요", "Our oreum researcher is choosing your oreums")) + '</h2><p class="muted" style="margin:0 0 10px">' + esc(lg("고른 취향에 맞는 세 곳을 찾는 중이에요. 잠시만 기다려 주세요.", "Looking for three that fit your answers. One moment, please.")) + '</p><div class="lb-dots" aria-hidden="true"><i></i><i></i><i></i></div></section>';
+}
+/* 조건에 맞는 오름이 없을 때 보여 주는 화면 */
+function emptyBox(r) {
+  const hs = emptyHints(r.ranked);
+  return '<section class="card emptybox" role="status"><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><defs><clipPath id="ebclip"><rect width="320" height="160" rx="14"/></clipPath></defs><g clip-path="url(#ebclip)"><rect width="320" height="160" fill="#F3E9D2"/><circle cx="224" cy="60" r="22" fill="#E8731A" opacity=".35"/><path d="M0 160V108C50 84 100 86 150 104C190 92 250 82 320 108V160Z" fill="#B7CDBF"/><path d="M0 160V130C70 108 130 114 190 128C240 118 290 116 320 126V160Z" fill="#8FB0A0"/></g></svg>' +
+    '<h2 class="sub" style="margin:0 0 4px">' + esc(lg("조건에 꼭 맞는 오름을 찾지 못했어요", "We could not find an oreum that fits all of this")) + '</h2>' +
+    '<p style="margin:0 0 6px">' + esc(lg("고른 조건: ", "Your answers: ")) + "<b>" + esc(condText()) + "</b></p>" +
+    '<p class="muted" style="margin:0">' + esc(lg("컨디션, 시간, 풍경이 모두 맞는 오름이 지금은 없어요.", "No oreum matches your condition, time and view all at once.")) + "</p>" +
+    (hs.length ? "<ul>" + hs.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
+    '<div class="btns"><button class="btn primary" data-a="prefStart">' + esc(lg("취향 바꾸기", "Change my taste")) + '</button><button class="btn quiet" data-a="showClosest">' + esc(lg("가장 가까운 세 곳 보기", "See the closest three")) + "</button></div></section>";
+}
 function aiBlock() {
   let h = '<section class="card" style="margin-top:10px" aria-label="AI"><h2 class="sub" style="margin-top:0">' + esc(lg("AI 추천", "AI picks")) + "</h2>";
   const btn = (txt, dis) => '<div class="btns" style="margin-top:8px"><button class="btn accent block" data-a="aiAsk"' + (dis ? " disabled" : "") + ">" + esc(txt) + "</button></div>";
   if (!aiOn()) h += '<p class="muted" style="margin:0">' + esc(lg("AI 연결이 꺼져 있어요. 아래 규칙 추천을 보여 드려요.", "The AI connection is off. Here are the rule-based picks.")) + "</p>" + btn(lg("AI 추천 받기 (연결 안 함)", "Get AI picks (not connected)"), true);
-  else if (AI.status === "loading") h += '<p class="muted" style="margin:0" role="status">' + esc(lg("AI가 오름을 고르고 있어요.", "The AI is choosing oreums.")) + "</p>" + btn(lg("기다리는 중", "Waiting"), true);
+  else if (AI.status === "loading") h += '<p class="muted" style="margin:0" role="status">' + esc(lg("추천을 고르는 중…", "Choosing your picks…")) + "</p>" + btn(lg("기다리는 중", "Waiting"), true);
   else if (AI.status === "fail") h += '<p role="alert" style="margin:0">' + esc(lg("AI가 답하지 못해서 규칙 추천을 보여 드려요.", "The AI could not answer, so here are the rule-based picks.")) + "</p>" + btn(lg("AI에게 다시 물어보기", "Ask the AI again"), false);
   else if (AI.status === "done") {
     h += '<p class="muted" style="margin:0">' + esc(lg("AI가 고른 세 곳이에요. 걷는 시간과 개방 여부는 가기 전에 확인해 주세요.", "These three were chosen by the AI. Please check walking times and access before you go.")) + "</p>";
     AI.data.picks.forEach((p, i) => {
       const o = oreum(p.id);
-      h += '<article class="card" style="margin-top:10px"><div class="muted" style="font-weight:700">' + esc(lg("AI 추천 " + (i + 1), "AI pick " + (i + 1))) + "</div><h3 style='font-size:19px;margin:2px 0'>" + esc(oName(o)) + '</h3><p class="muted" style="margin:0">' + esc(o.location) + (walkMin(o) < 999 ? " · " + esc(lg("약 " + walkMin(o) + "분", "about " + walkMin(o) + " min")) : "") + "</p>" +
-        '<p style="margin:8px 0"><b>' + esc(lg("추천한 까닭", "Why")) + "</b> " + esc(p.reason) + '</p><button class="btn accent" data-a="nav" data-h="#/story/' + o.id + '">' + esc(t("btn.readStory")) + "</button></article>";
+      h += '<article class="card" style="margin-top:10px">' + oreumImg(o) + '<div class="muted" style="font-weight:700">' + esc(lg("AI 추천 " + (i + 1), "AI pick " + (i + 1))) + "</div><h3 style='font-size:19px;margin:2px 0'>" + esc(oName(o)) + '</h3><p class="muted" style="margin:0">' + esc(o.location) + "</p>" + metaRow(o) +
+        '<p style="margin:8px 0 2px"><b>' + esc(p.title) + '</b></p><p style="margin:0 0 6px">' + esc(p.reason) + '</p><p class="muted" style="margin:0 0 8px"><b>' + esc(lg("꿀팁", "Tip")) + "</b> " + esc(p.tip) + '</p><button class="btn accent" data-a="nav" data-h="#/story/' + o.id + '">' + esc(t("btn.readStory")) + "</button></article>";
     });
     h += '<article class="card" style="margin-top:10px"><h3 style="font-size:17px;margin:0 0 4px">' + esc(lg("코스 설명", "About the route")) + '</h3><p style="margin:0">' + esc(AI.data.course) + "</p></article>";
   } else h += '<p class="muted" style="margin:0">' + esc(lg("원하면 AI에게도 물어볼 수 있어요. 답이 없으면 규칙 추천이 나와요.", "You can also ask the AI. If it does not answer, the rule-based picks stay.")) + "</p>" + btn(lg("AI에게 추천 받기", "Ask the AI for picks"), false);
@@ -1443,18 +1574,23 @@ function renderPrefs() {
   if (P.done) {
     const r = prefPicks();
     h += '<h1 class="title">' + esc(lg("이런 오름은 어떨까요?", "How about these oreums?")) + "</h1>";
+    if (AI.status === "loading") return h + loadingBox();                              // 고르는 동안은 로딩 화면만 보여 줘요
+    if (r.fitCount === 0 && !SHOW_CLOSEST && AI.status !== "done") return h + emptyBox(r);   // 조건에 맞는 오름이 없을 때
+    if (r.fitCount === 0 && AI.status !== "done") h += '<p class="muted" style="margin:0 0 4px">' + esc(lg("조건에 꼭 맞지는 않지만 가장 가까운 세 곳이에요.", "These are not a perfect fit, but they are the closest three.")) + "</p>";
+    else if (r.fitCount < 3 && AI.status !== "done" && REROLL === 0) h += '<p class="muted" style="margin:0 0 4px">' + esc(lg("조건에 꼭 맞는 오름은 " + r.fitCount + "곳뿐이에요. 나머지는 비슷한 곳이에요.", "Only " + r.fitCount + (r.fitCount === 1 ? " oreum fits" : " oreums fit") + " all your answers. The rest are close.")) + "</p>";
     h += aiBlock();
     const aiDone = AI.status === "done";
     if (aiDone) h += '<details class="route" style="margin-top:12px"><summary>' + esc(lg("규칙으로 고른 추천 보기", "See the rule-based picks")) + "</summary>";
     h += '<p class="muted" style="margin:10px 0 0">' + esc(lg("고른 답에 점수를 매겨 높은 순서대로 세 곳을 골랐어요.", "We scored each oreum against your answers and picked the top three.")) + "</p>";
     r.list.forEach((x, i) => {
       const o = x.o;
-      h += '<article class="card" style="margin-top:10px"><div class="muted" style="font-weight:700">' + esc(lg((i + 1) + "순위", "No. " + (i + 1))) + " · " + esc(lg("점수 " + x.s + "/" + r.max, "Score " + x.s + "/" + r.max)) + "</div>" +
-        "<h3 style='font-size:19px;margin:2px 0'>" + esc(oName(o)) + '</h3><p class="muted" style="margin:0">' + esc(o.location) + " · " + esc(lg("약 " + x.w + "분", "about " + x.w + " min")) + "</p>" +
+      h += '<article class="card" style="margin-top:10px">' + oreumImg(o) + '<div class="muted" style="font-weight:700">' + esc(lg((i + 1) + "순위", "No. " + (i + 1))) + " · " + esc(lg("점수 " + x.s + "/" + r.max, "Score " + x.s + "/" + r.max)) + "</div>" +
+        "<h3 style='font-size:19px;margin:2px 0'>" + esc(oName(o)) + '</h3><p class="muted" style="margin:0">' + esc(o.location) + "</p>" + metaRow(o) +
         '<p style="margin:8px 0"><b>' + esc(lg("추천한 까닭", "Why")) + "</b> " + esc(prefReason(x, S.prefs.a)) + '</p><button class="btn accent" data-a="nav" data-h="#/story/' + o.id + '">' + esc(t("btn.readStory")) + "</button></article>";
     });
     if (aiDone) h += "</details>";
-    h += '<div class="btns"><button class="btn quiet" data-a="prefBack">' + esc(lg("이전 질문으로", "Back to the questions")) + '</button><button class="btn accent" data-a="prefStart">' + esc(lg("처음부터 다시 고르기", "Start over")) + "</button></div>";
+    h += '<div class="btns"><button class="btn accent" data-a="reroll">' + esc(lg("다시 추천 받기", "Get new picks")) + '</button><button class="btn quiet" data-a="prefStart">' + esc(lg("취향 바꾸기", "Change my taste")) + "</button></div>";
+    h += shareCard();
     return h;
   }
   const q = PQ[P.step], sel = P.a[q.id];
@@ -1541,11 +1677,20 @@ const A = {
     toast(t("map.dirDemo", { app: d.app }) + " " + t("map.autoAdded"));
     render(true);
   },
-  prefStart() { S.prefs.step = 0; S.prefs.done = false; AI = { status: "idle", data: null, why: "" }; save(); go("#/prefs"); },
-  prefPick(d) { S.prefs.a[PQ[S.prefs.step].id] = d.v; AI = { status: "idle", data: null, why: "" }; save(); render(true); },
+  prefStart() { REROLL = 0; SHOW_CLOSEST = false; S.prefs.step = 0; S.prefs.done = false; AI = { status: "idle", data: null, why: "" }; save(); go("#/prefs"); },
+  prefPick(d) { REROLL = 0; SHOW_CLOSEST = false; S.prefs.a[PQ[S.prefs.step].id] = d.v; AI = { status: "idle", data: null, why: "" }; save(); render(true); },
+  showClosest() { SHOW_CLOSEST = true; render(true); },
+  reroll() {
+    if (aiOn()) { aiAsk(); return; }                                   // AI가 켜져 있으면 AI에게 다시 물어봐요
+    const r = prefPicks();
+    if (r.pages < 2) { toast(lg("지금 조건에 맞는 오름은 이 세 곳이 전부예요. 취향을 바꿔 보세요.", "These three are all that fit right now. Try changing your taste.")); return; }
+    REROLL++; render(true); window.scrollTo(0, 0);
+  },
   aiAsk() { aiAsk(); },
-  prefNext() { const P = S.prefs; if (!P.a[PQ[P.step].id]) return; if (P.step < PQ.length - 1) P.step++; else P.done = true; save(); render(); },
-  prefBack() { const P = S.prefs; AI = { status: "idle", data: null, why: "" }; if (P.done) P.done = false; else if (P.step > 0) P.step--; save(); render(); },
+  shareCopy() { shareCopy(); },
+  aiDemo() { REROLL = 0; SHOW_CLOSEST = false; S.prefs.a = { who: "가족", walk: "40", time: "2", view: "바다 전망" }; S.prefs.step = PQ.length - 1; S.prefs.done = true; AI = { status: "idle", data: null, why: "" }; save(); go("#/prefs"); },
+  prefNext() { REROLL = 0; SHOW_CLOSEST = false; const P = S.prefs; if (!P.a[PQ[P.step].id]) return; if (P.step < PQ.length - 1) P.step++; else P.done = true; save(); render(); },
+  prefBack() { REROLL = 0; SHOW_CLOSEST = false; const P = S.prefs; AI = { status: "idle", data: null, why: "" }; if (P.done) P.done = false; else if (P.step > 0) P.step--; save(); render(); },
   rainWalk() { walkFilter = "rain"; go("#/walk"); },
   label(d, el) { S.labels[d.id] = el.checked; save(); render(true); },
   ship(d) { S.ship = d.k; delete FERR.ship; save(); render(true); },
@@ -1577,7 +1722,7 @@ document.addEventListener("click", (e) => {
   const fn = A[el.dataset.a]; if (fn) fn(el.dataset, el, e);
 });
 document.addEventListener("change", (e) => { const el = e.target; if (el.tagName === "INPUT" && el.type === "checkbox" && el.dataset.a) A[el.dataset.a](el.dataset, el, e); });
-document.addEventListener("input", (e) => { const el = e.target; if (el.dataset && el.dataset.a === "addr") { S.addr = el.value; save(); if (FERR.addr && el.value.trim()) { delete FERR.addr; el.classList.remove("err-input"); el.removeAttribute("aria-invalid"); const m = document.getElementById("err-addr"); if (m) m.remove(); } } });
+document.addEventListener("input", (e) => { const el = e.target; if (el.dataset && el.dataset.a === "shareName") { S.shareName = el.value; save(); const pre = document.getElementById("share-pre"); if (pre) pre.textContent = shareText(); return; } if (el.dataset && el.dataset.a === "addr") { S.addr = el.value; save(); if (FERR.addr && el.value.trim()) { delete FERR.addr; el.classList.remove("err-input"); el.removeAttribute("aria-invalid"); const m = document.getElementById("err-addr"); if (m) m.remove(); } } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetRoot.firstChild && sheetRoot.firstChild.dataset.dismiss !== "false") closeSheet(); });
 window.addEventListener("hashchange", () => { FERR = {}; render(); });
 

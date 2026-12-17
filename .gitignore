@@ -23,3 +23,6 @@ token*.json
 node_modules/
 *.log
 .claude/settings.local.json
+
+# AI 시험용 요청·답 파일 (내 컴퓨터에서만)
+ai-test/

@@ -6,6 +6,7 @@
   "oreums": [
     {
       "id": 1,
+      "image": "images/seongsan-ilchulbong.png",
       "name": "성산일출봉",
       "nameEn": "Seongsan Ilchulbong",
       "location": "서귀포시 성산읍 성산리",
@@ -27,6 +28,7 @@
     },
     {
       "id": 2,
+      "image": "images/saebyeol-oreum.png",
       "name": "새별오름",
       "nameEn": "Saebyeol Oreum",
       "location": "제주시 애월읍 봉성리",
@@ -48,6 +50,7 @@
     },
     {
       "id": 3,
+      "image": "images/darangswi-oreum.png",
       "name": "다랑쉬오름",
       "nameEn": "Darangswi Oreum",
       "location": "제주시 구좌읍 세화리",
@@ -69,6 +72,7 @@
     },
     {
       "id": 4,
+      "image": "images/yongnuni-oreum.png",
       "name": "용눈이오름",
       "nameEn": "Yongnuni Oreum",
       "location": "제주시 구좌읍 종달리",
@@ -90,6 +94,7 @@
     },
     {
       "id": 5,
+      "image": "images/ttarabi-oreum.png",
       "name": "따라비오름",
       "nameEn": "Ttarabi Oreum",
       "location": "서귀포시 표선면 가시리",
@@ -111,6 +116,7 @@
     },
     {
       "id": 6,
+      "image": "images/abu-oreum.png",
       "name": "아부오름",
       "nameEn": "Abu Oreum",
       "location": "제주시 구좌읍 송당리",
@@ -132,6 +138,7 @@
     },
     {
       "id": 7,
+      "image": "images/jimibong.png",
       "name": "지미봉",
       "nameEn": "Jimibong",
       "location": "제주시 구좌읍 종달리",
@@ -153,6 +160,7 @@
     },
     {
       "id": 8,
+      "image": "images/akkeun-darangswi-oreum.png",
       "name": "아끈다랑쉬오름",
       "nameEn": "Akkeun Darangswi Oreum",
       "location": "제주시 구좌읍 세화리",
@@ -174,6 +182,7 @@
     },
     {
       "id": 9,
+      "image": "images/yeongjusan.png",
       "name": "영주산",
       "nameEn": "Yeongjusan",
       "location": "서귀포시 표선면 성읍리",
@@ -197,6 +206,7 @@
     },
     {
       "id": 10,
+      "image": "images/donggeomeuni-oreum.png",
       "name": "동검은이오름",
       "nameEn": "Donggeomeuni Oreum",
       "location": "제주시 구좌읍 종달리",
@@ -220,6 +230,7 @@
     },
     {
       "id": 11,
+      "image": "images/dodubong.png",
       "name": "도두봉",
       "nameEn": "Dodubong",
       "location": "제주시 도두동",
@@ -243,6 +254,7 @@
     },
     {
       "id": 12,
+      "image": "images/sarabong.png",
       "name": "사라봉",
       "nameEn": "Sarabong",
       "location": "제주시 건입동",
@@ -266,6 +278,7 @@
     },
     {
       "id": 13,
+      "image": "images/byeoldobong.png",
       "name": "별도봉",
       "nameEn": "Byeoldobong",
       "location": "제주시 화북동",
@@ -287,6 +300,7 @@
     },
     {
       "id": 14,
+      "image": "images/geum-oreum.png",
       "name": "금오름",
       "nameEn": "Geum Oreum",
       "location": "제주시 한림읍 금악리",
@@ -308,6 +322,7 @@
     },
     {
       "id": 15,
+      "image": "images/jeoji-oreum.png",
       "name": "저지오름",
       "nameEn": "Jeoji Oreum",
       "location": "제주시 한경면 저지리",
@@ -331,6 +346,7 @@
     },
     {
       "id": 16,
+      "image": "images/songaksan.png",
       "name": "송악산",
       "nameEn": "Songaksan",
       "location": "서귀포시 대정읍 상모리",
@@ -354,6 +370,7 @@
     },
     {
       "id": 17,
+      "image": "images/nokkome-oreum.png",
       "name": "노꼬메오름",
       "nameEn": "Nokkome Oreum",
       "location": "제주시 애월읍 유수암리",
@@ -377,6 +394,7 @@
     },
     {
       "id": 18,
+      "image": "images/gunsan-oreum.png",
       "name": "군산오름",
       "nameEn": "Gunsan Oreum",
       "location": "서귀포시 안덕면 창천리",
@@ -400,6 +418,7 @@
     },
     {
       "id": 19,
+      "image": "images/dansan.png",
       "name": "단산",
       "nameEn": "Dansan",
       "location": "서귀포시 안덕면 사계리",
@@ -423,6 +442,7 @@
     },
     {
       "id": 20,
+      "image": "images/sammaebong.png",
       "name": "삼매봉",
       "nameEn": "Sammaebong",
       "location": "서귀포시 서귀동",
@@ -444,6 +464,7 @@
     },
     {
       "id": 21,
+      "image": null,
       "name": "고근산",
       "nameEn": "Gogeunsan",
       "location": "서귀포시 서호동",
@@ -465,6 +486,7 @@
     },
     {
       "id": 22,
+      "image": null,
       "name": "물영아리오름",
       "nameEn": "Mulyeongari Oreum",
       "location": "서귀포시 남원읍 수망리",
@@ -488,6 +510,7 @@
     },
     {
       "id": 23,
+      "image": null,
       "name": "큰사슴이오름",
       "nameEn": "Keunsaseumi Oreum",
       "location": "서귀포시 표선면 가시리",
@@ -511,6 +534,7 @@
     },
     {
       "id": 24,
+      "image": null,
       "name": "어승생악",
       "nameEn": "Eoseungsaengak",
       "location": "제주시 해안동",
@@ -534,6 +558,7 @@
     },
     {
       "id": 25,
+      "image": null,
       "name": "거친오름",
       "nameEn": "Geochin Oreum",
       "location": "제주시 봉개동",
@@ -557,6 +582,7 @@
     },
     {
       "id": 26,
+      "image": null,
       "name": "윗세오름",
       "nameEn": "Witseoreum",
       "location": "서귀포시 영실 탐방로 (한라산국립공원)",
