@@ -1,2 +1,25 @@
 # API 키가 들어가는 파일은 올리지 않아요
 config.js
+
+# 비밀이 들어갈 수 있는 파일 (이름이 달라도 올라가지 않게 막아요)
+config.local.js
+config.*.js
+!config.example.js
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+service-account*.json
+token*.json
+*secret*
+!docs/*secret*
+
+# 내 컴퓨터에서만 쓰는 것
+node_modules/
+*.log
+.claude/settings.local.json
