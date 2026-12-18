@@ -87,6 +87,43 @@
   @keyframes lbdot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .lb-sun, .lb-dots i { animation: none; } }
   .emptybox ul { text-align: left; margin: 8px 0 0; padding-left: 20px; }
+  /* 오름 도우미 대화창 */
+  .chat-fab { position: absolute; right: 14px; bottom: 88px; z-index: 20; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff; background: var(--oreum); color: var(--cream); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px rgba(59,47,38,.4); padding: 0; }
+  .chat-fab svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chat-fab:focus-visible, .chat-x:focus-visible { outline: 3px solid var(--citrus); outline-offset: 2px; }
+  .chat-panel { position: absolute; left: 10px; right: 10px; bottom: 84px; top: 64px; z-index: 30; display: flex; flex-direction: column; background: var(--cream); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 12px 34px rgba(59,47,38,.45); overflow: hidden; }
+  .chat-panel[hidden] { display: none; }
+  .chat-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--oreum); color: var(--cream); }
+  .chat-head b { font-size: 17px; } .chat-head small { display: block; font-size: 12px; opacity: .85; }
+  .chat-x { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--cream); font-size: 24px; cursor: pointer; border-radius: 50%; }
+  .chat-body { flex: 1; overflow-y: auto; padding: 12px 14px 4px; display: flex; flex-direction: column; }
+  .chat-msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 4px 0 12px; }
+  .bub { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; }
+  .bub.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+  .bub.me { align-self: flex-end; background: var(--oreum); color: var(--cream); border-bottom-right-radius: 6px; }
+  .bub.err { background: #fdecea; border-color: #e8b4ad; }
+  .bub .think i { display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: #E8731A; animation: lbdot 1.2s infinite ease-in-out; }
+  .bub .think i:nth-child(2) { animation-delay: .2s; } .bub .think i:nth-child(3) { animation-delay: .4s; }
+  .bub.course { max-width: 100%; width: 100%; padding: 12px; background: #fff; }
+  .cc-sum { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--cream-2); font-size: 14px; font-weight: 700; color: var(--oreum); }
+  .cc { display: flex; gap: 10px; padding: 10px; margin: 0 0 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--cream); }
+  .cc-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--oreum); color: var(--cream); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .cc b { font-size: 17px; } .cc p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  .cc .meta { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cc .tag { font-size: 13px; padding: 3px 9px; margin: 0; }
+  .cc > div { min-width: 0; flex: 1; }
+  .cc-btns .btn { white-space: nowrap; padding: 0 10px; }
+  .cc-note { margin: 4px 0 8px; font-size: 14px; }
+  .cc-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cc-btns .btn { flex: 1 1 130px; min-height: 46px; font-size: 15px; }
+  .samples[hidden] { display: none; }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .sample { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 15px; color: var(--ink); text-align: left; cursor: pointer; }
+  .sample:focus-visible, .chat-bar button:focus-visible, .chat-bar input:focus-visible { outline: 3px solid var(--citrus); outline-offset: 2px; }
+  .chat-bar { flex: none; display: flex; gap: 8px; align-items: center; padding: 10px 14px 12px; background: var(--cream); border-top: 1px solid var(--line); }
+  .chat-bar input { flex: 1; min-width: 0; min-height: 48px; border: 1.5px solid var(--line); border-radius: 24px; padding: 0 16px; font: inherit; background: #fff; color: var(--ink); }
+  .chat-bar button { min-height: 48px; padding: 0 20px; border-radius: 24px; border: 0; background: var(--oreum); color: var(--cream); font: inherit; font-weight: 700; cursor: pointer; }
+  .chat-bar button[disabled], .chat-bar input[disabled] { background: var(--cream-2); color: #7d6e60; cursor: not-allowed; }
   .pbar { height: 8px; background: var(--cream-2); border-radius: 4px; overflow: hidden; margin: 6px 0 14px; }
   .pbar > i { display: block; height: 100%; background: var(--oreum); border-radius: 4px; }
   .pq { display: block; width: 100%; min-height: 56px; padding: 12px 16px; margin: 0 0 10px; text-align: left; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; }
@@ -220,6 +257,8 @@
   <div class="phone" id="phone">
     <main id="screen" tabindex="-1" aria-live="polite"></main>
     <nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+    <button class="chat-fab" id="chat-fab" data-a="chatToggle" aria-expanded="false" aria-controls="chat-panel"></button>
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" hidden></section>
     <div id="sheet-root"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
@@ -972,12 +1011,29 @@ const L = {
 const LS = "oreum-story-trail-v1";
 const DEFAULTS = { lang: "ko", first: true, stamps: [], read: [], cart: {}, labels: {}, ship: "", pay: "", addr: "", ordered: false, weather: "clear",
   plan: { course: "couple", stores: [], confirmed: false, later: false }, prefs: { step: 0, done: false, a: {} } };
-function loadState() {
-  try { const s = JSON.parse(localStorage.getItem(LS) || "{}"); const base = JSON.parse(JSON.stringify(DEFAULTS)); return Object.assign(base, s, { plan: Object.assign(base.plan, s.plan || {}) }); }
-  catch (e) { return JSON.parse(JSON.stringify(DEFAULTS)); }
+// 기록(스탬프, 읽은 이야기, 코스 등)은 브라우저에 저장하지 않아요.
+// 로그인했을 때만 서버(auth-server.ps1)의 JSON 파일에 저장하고, 로그인 없이 쓰면 이 화면을 닫는 순간 사라져요.
+// 기기 설정인 '언어'만 이 브라우저에 따로 기억해요(개인 기록이 아니에요).
+const LANG_LS = "oreum-lang", SESSION_LS = "oreum-session";
+function freshState() {
+  const b = JSON.parse(JSON.stringify(DEFAULTS)); let l = "";
+  try { l = localStorage.getItem(LANG_LS) || ""; } catch (e) {}
+  if (l === "ko" || l === "en") { b.lang = l; b.first = false; }
+  return b;
 }
-let S = loadState();
-function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+function mergeState(st) { const b = freshState(); st = st && typeof st === "object" ? st : {}; return Object.assign(b, st, { plan: Object.assign(b.plan, st.plan || {}) }); }
+function rememberLang() { try { localStorage.setItem(LANG_LS, S.lang); } catch (e) {} }
+const AUTH = { mode: null, id: "", token: "", role: "user" };   // role은 메뉴를 보여 줄지 정하는 데만 써요. 진짜 확인은 서버가 해요.            // mode: null(아직 안 골랐어요) | "guest" | "user"
+const NOT_ON_SERVER = ["addr", "pay", "ship", "shareName"]; // 주소·결제·이름 칸은 서버에도 보내지 않아요
+let S = freshState(), saveTimer = 0, saveWarnAt = 0;
+function save() { if (AUTH.mode !== "user") return; clearTimeout(saveTimer); saveTimer = setTimeout(pushState, 500); }
+async function pushState() {
+  if (AUTH.mode !== "user") return;
+  const st = Object.assign({}, S); NOT_ON_SERVER.forEach((k) => delete st[k]);
+  const r = await authCall("PUT", "/api/state", { state: st });
+  if (r.status === 401) { sessionExpired(); return; }
+  if (!r.ok && Date.now() - saveWarnAt > 30000) { saveWarnAt = Date.now(); toast(lg("서버에 저장하지 못했어요.", "Could not save to the server.")); }
+}
 let NEAR = false;             // 데모: 오름 근처에 있는지 (저장하지 않음)
 let FERR = {};                // 주문 화면에서 빠진 항목 (ship, addr, pay, cart)
 let walkFilter = S.weather === "rain" ? "rain" : "all", mapFilter = "all", mapOpenOnly = false;
@@ -1102,6 +1158,10 @@ function renderHome() {
   const pct = Math.round((done / c.ids.length) * 100);
   let h = topBar();
   h += '<h1 class="title">' + esc(rain ? t("home.rainTitle") : t("home.title")) + "</h1>";
+  if (AUTH.mode === "user" && AUTH.role === "admin") h += '<article class="card"><h2 class="sub" style="margin-top:0">' + esc(lg("관리자 메뉴", "Admin menu")) + '</h2><p class="muted" style="margin:0">' + esc(lg("회원 현황, 추천 기록, 전체 통계를 보고 오름 데이터를 관리해요.", "See members and stats, and manage oreum data.")) + '</p><div class="btns"><button class="btn accent block" data-a="nav" data-h="#/admin">' + esc(lg("관리자 메뉴 열기", "Open admin menu")) + "</button></div></article>";
+  if (S.myCourse && S.myCourse.ids && S.myCourse.ids.every((id) => oreum(id))) {
+    h += '<article class="card"><h2 class="sub" style="margin-top:0">' + esc(lg("내가 정한 코스", "My course")) + '</h2><p class="muted" style="margin:0 0 8px">' + esc(S.myCourse.summary) + "</p><ol style='margin:0;padding-left:22px'>" + S.myCourse.ids.map((id) => '<li style="margin:4px 0"><a href="#/story/' + id + '">' + esc(oName(oreum(id))) + "</a></li>").join("") + "</ol></article>";
+  }
   // 날씨 데모 버튼은 설정(톱니바퀴)으로 옮겼어요. 홈에는 비 오는 날 안내만 나와요.
   if (rain) {
     h += '<div class="banner"><p>' + esc(t("home.rainBanner")) + '</p><p class="muted" style="font-family:var(--sans);margin-top:6px">' + esc(t("home.hourly")) + ": " + esc(t("home.hourlyEx")) + '</p><div class="btns"><button class="btn primary" data-a="rainWalk">' + esc(t("home.rainRead")) + '</button><button class="btn accent" data-a="goMap" data-k="taste">' + esc(t("btn.nearShop")) + "</button></div></div>";
@@ -1338,8 +1398,203 @@ function langSheet() {
 function settingsSheet() {
   openSheet("<h2>" + esc(t("settings")) + '</h2><p class="muted" style="margin:10px 0 4px"><b>' + esc(t("settings.lang")) + '</b></p><span class="seg" role="group"><button data-a="lang" data-v="ko" aria-pressed="' + (S.lang === "ko") + '">한국어</button><button data-a="lang" data-v="en" aria-pressed="' + (S.lang === "en") + '">English</button></span>' +
     '<p class="muted" style="margin:14px 0 4px"><b>' + esc(t("settings.weather")) + '</b></p><span class="seg" role="group"><button data-a="weather" data-v="clear" aria-pressed="' + (S.weather === "clear") + '">' + esc(t("home.clear")) + '</button><button data-a="weather" data-v="rain" aria-pressed="' + (S.weather === "rain") + '">' + esc(t("home.rain")) + '</button></span><p class="muted" style="margin:6px 0 0">' + esc(t("home.weatherNote")) + "</p>" +
-    '<p class="muted" style="margin:14px 0 0">' + esc(t("settings.data", { src: t(DATA_SRC === "file" ? "src.file" : "src.fallback") })) + '</p><div class="btns"><button class="btn accent" data-a="reset">' + esc(t("settings.reset")) + '</button><button class="btn quiet" data-a="closeSheet">' + esc(t("btn.close")) + "</button></div>", t("settings"));
+    accountBlock() + '<p class="muted" style="margin:14px 0 0">' + esc(t("settings.data", { src: t(DATA_SRC === "file" ? "src.file" : "src.fallback") })) + '</p><div class="btns"><button class="btn accent" data-a="reset">' + esc(t("settings.reset")) + '</button><button class="btn quiet" data-a="closeSheet">' + esc(t("btn.close")) + "</button></div>", t("settings"));
 }
+/* ------------------------------------------------------------------
+   ⑨ 로그인 · 가입
+   처음에 '로그인 없이 쓰기'와 '로그인하고 쓰기' 중에서 골라요.
+   가입은 아이디와 비밀번호만 받아요. 비밀번호는 서버에서 해시(되돌릴 수 없는 값)로만 저장돼요.
+------------------------------------------------------------------ */
+const authBase = () => String(AICFG.authEndpoint || "").replace(/\/+$/, "");
+const authOn = () => /^https?:\/\//i.test(authBase());
+async function authCall(method, path, body) {
+  try {
+    const h = { "Content-Type": "text/plain;charset=utf-8" }; if (AUTH.token) h.Authorization = "Bearer " + AUTH.token;
+    const r = await fetch(authBase() + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, json: j };
+  } catch (e) { return { ok: false, status: 0, json: { error: "network" } }; }
+}
+const AUTH_MSG = () => ({
+  bad_id: lg("아이디는 영문 소문자, 숫자, 밑줄(_)로 4~20자예요.", "The ID must be 4-20 characters: lowercase letters, digits or underscore."),
+  bad_password: lg("비밀번호는 8~64자로 적어 주세요.", "The password must be 8-64 characters."),
+  same_as_id: lg("아이디와 같은 비밀번호는 쓸 수 없어요.", "The password cannot be the same as the ID."),
+  id_taken: lg("이미 있는 아이디예요. 다른 아이디를 써 주세요.", "That ID is already taken."),
+  bad_login: lg("아이디 또는 비밀번호가 맞지 않아요.", "The ID or password is not correct."),
+  too_many: lg("여러 번 틀려서 잠시 막았어요. 1분 뒤에 다시 해 주세요.", "Too many tries. Please wait a minute."),
+  full: lg("지금은 가입자를 더 받을 수 없어요.", "Sign-ups are full for now."),
+  network: lg("로그인 서버에 연결하지 못했어요.", "Could not reach the login server."),
+});
+function authGate() {
+  const on = authOn();
+  openSheet('<h2 style="margin-bottom:2px">오름 감귤연구소</h2><p class="muted" style="margin:0 0 4px">Orem Citrus Lab</p>'.replace("Orem", "Oreum") +
+    '<p style="font-family:var(--serif);margin:8px 0 0">' + esc(lg("어떻게 쓰시겠어요?", "How would you like to use it?")) + "</p>" +
+    '<div class="btns" style="flex-direction:column;align-items:stretch"><button class="btn primary" data-a="authGuest">' + esc(lg("로그인 없이 쓰기", "Use without login")) + '</button><p class="muted" style="margin:0 0 8px">' + esc(lg("지금처럼 쓸 수 있어요. 스탬프와 읽은 이야기 같은 기록은 남지 않아요.", "Works as it does now. Records such as stamps are not kept.")) + "</p>" +
+    '<button class="btn accent" data-a="authForm" data-v="login"' + (on ? "" : " disabled") + ">" + esc(lg("로그인하고 쓰기", "Log in to use")) + '</button><p class="muted" style="margin:0">' + esc(on ? lg("가입하거나 로그인하면 기록이 저장돼요. 추천 기록(날짜, 조건, 추천된 오름)은 관리자가 볼 수 있어요. 아이디와 비밀번호만 받아요.", "Sign up or log in to keep your records. Recommendation records (date, conditions, oreums) can be seen by the admin. Only an ID and password are needed.") : lg("지금은 로그인 서버에 연결되어 있지 않아요.", "The login server is not connected right now.")) + "</p></div>",
+    lg("시작하기", "Get started"), false);
+}
+function authForm(mode, msg) {
+  const su = mode === "signup", id0 = (document.getElementById("auth-id") || {}).value || "";
+  openSheet("<h2>" + esc(su ? lg("가입하기", "Sign up") : lg("로그인", "Log in")) + '</h2><span class="seg" role="group" style="margin:6px 0 4px"><button data-a="authForm" data-v="login" aria-pressed="' + !su + '">' + esc(lg("로그인", "Log in")) + '</button><button data-a="authForm" data-v="signup" aria-pressed="' + su + '">' + esc(lg("가입", "Sign up")) + "</button></span>" +
+    '<form id="auth-form" novalidate><label for="auth-id" style="display:block;margin-top:8px"><b>' + esc(lg("아이디", "ID")) + '</b></label><input class="text" id="auth-id" name="username" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="' + esc(id0) + '">' +
+    (su ? '<p class="muted" style="margin:4px 0 0">' + esc(lg("영문 소문자, 숫자, 밑줄(_) 4~20자", "4-20 characters: lowercase letters, digits, underscore")) + "</p>" : "") +
+    '<label for="auth-pw" style="display:block;margin-top:10px"><b>' + esc(lg("비밀번호", "Password")) + '</b></label><input class="text" id="auth-pw" name="password" type="password" maxlength="64" autocomplete="' + (su ? "new-password" : "current-password") + '">' +
+    (su ? '<p class="muted" style="margin:4px 0 0">' + esc(lg("8자 이상. 서버에는 되돌릴 수 없는 해시로만 저장돼요. 이름, 전화번호, 이메일은 받지 않아요.", "8+ characters. Stored on the server only as an irreversible hash. No name, phone or email is collected.")) + "</p>" : "") +
+    '<p id="auth-err" role="alert" style="color:#b3261e;margin:8px 0 0;min-height:1.4em">' + esc(msg || "") + "</p></form>" +
+    '<div class="btns"><button class="btn primary" id="auth-go" data-a="authSubmit" data-v="' + mode + '">' + esc(su ? lg("가입하고 시작하기", "Sign up and start") : lg("로그인", "Log in")) + '</button><button class="btn quiet" data-a="authBack">' + esc(lg("처음으로", "Back")) + "</button></div>",
+    su ? lg("가입하기", "Sign up") : lg("로그인", "Log in"), false);
+  const f = document.getElementById("auth-id"); if (f) f.focus();
+}
+function loggedIn(j) {
+  AUTH.mode = "user"; AUTH.id = j.id; AUTH.token = j.token; AUTH.role = j.role === "admin" ? "admin" : "user";
+  try { sessionStorage.setItem(SESSION_LS, JSON.stringify({ id: j.id, token: j.token })); } catch (e) {}
+  S = mergeState(j.state); CHAT.msgs = []; CHAT.busy = false; chatBuild(); chatDom();
+  closeSheet(); render(); if (S.first) langSheet(); else toast(lg(j.id + "님, 기록이 저장돼요.", "Signed in. Your records are saved."));
+  if (!j.state) save();
+}
+function leaveAccount() {
+  AUTH.mode = null; AUTH.id = ""; AUTH.token = ""; AUTH.role = "user"; clearTimeout(saveTimer);
+  try { sessionStorage.removeItem(SESSION_LS); } catch (e) {}
+  S = freshState(); NEAR = false; walkFilter = "all"; mapFilter = "all"; mapOpenOnly = false;
+  CHAT.msgs = []; CHAT.busy = false; chatToggle(false); chatDom(); go("#/home"); render(); authGate();
+}
+function sessionExpired() { toast(lg("로그인이 끝났어요. 다시 로그인해 주세요.", "Your session ended. Please log in again.")); leaveAccount(); }
+function accountBlock() {
+  const h = '<p class="muted" style="margin:14px 0 4px"><b>' + esc(lg("계정", "Account")) + "</b></p>";
+  if (AUTH.mode === "user") return h + '<p style="margin:0">' + esc(lg(AUTH.id + " 로 로그인 중이에요" + (AUTH.role === "admin" ? " (관리자)" : "") + ". 기록은 서버에 저장돼요.", "Logged in as " + AUTH.id + (AUTH.role === "admin" ? " (admin)" : "") + ". Your records are saved on the server.")) + '</p><div class="btns" style="margin-top:6px">' + (AUTH.role === "admin" ? '<button class="btn accent" data-a="adminOpen">' + esc(lg("관리자 메뉴", "Admin menu")) + "</button>" : "") + '<button class="btn quiet" data-a="logout">' + esc(lg("로그아웃", "Log out")) + "</button></div>";
+  return h + '<p style="margin:0">' + esc(lg("로그인 없이 쓰는 중이에요. 기록은 남지 않아요.", "Using without login. Records are not kept.")) + '</p><div class="btns" style="margin-top:6px"><button class="btn quiet" data-a="loginOpen"' + (authOn() ? "" : " disabled") + ">" + esc(lg("로그인하고 쓰기", "Log in to use")) + "</button></div>";
+}
+// 추천이 나올 때마다 서버에 기록해요. 로그인한 사람만, 그 사람의 칸에 저장돼요(로그인 없이 쓰면 아무것도 보내지 않아요).
+// 오름 이름·시간·난이도는 서버가 oreums.json에서 직접 채우고, 같은 결과가 연달아 나오면 한 번만 저장해요.
+function recordRec(payload) { if (AUTH.mode !== "user") return; authCall("POST", "/api/history", payload).then((r) => { if (r.status === 401) sessionExpired(); }); }
+function recordPicks(via) {
+  if (AUTH.mode !== "user" || !DATA || !S.prefs.done) return;
+  const a = S.prefs.a, lab = (id) => { const q = PQ.find((x) => x.id === id), i = q ? q.v.indexOf(a[id]) : -1; return i >= 0 ? q.o[i][0] : null; };
+  let items, note = null;
+  if (via === "ai" && AI.status === "done" && AI.data) { items = AI.data.picks.map((p) => ({ oreumId: p.id, reason: p.reason })); note = AI.data.course; }
+  else { via = "rule"; items = prefPicks().list.map((x) => ({ oreumId: x.o.id, reason: prefReason(x, a) })); }
+  recordRec({ source: "picks", via, conditions: { who: a.who, condition: lab("walk"), time: lab("time"), view: a.view, weather: S.weather }, items, note, lang: S.lang });
+}
+async function restoreSession() {
+  let s = null; try { s = JSON.parse(sessionStorage.getItem(SESSION_LS) || "null"); } catch (e) {}
+  if (!s || !s.token || !authOn()) return false;
+  AUTH.token = s.token; const r = await authCall("GET", "/api/state");
+  if (!r.ok) { AUTH.token = ""; try { sessionStorage.removeItem(SESSION_LS); } catch (e) {} return false; }
+  AUTH.mode = "user"; AUTH.id = s.id; AUTH.role = r.json.role === "admin" ? "admin" : "user"; S = mergeState(r.json.state); return true;
+}
+/* ------------------------------------------------------------------
+   ⑩ 관리자 메뉴
+   이 메뉴가 보이는 것은 편의일 뿐이에요. 목록과 삭제는 서버가 요청마다 '관리자인지'를 다시 확인해요.
+   관리자는 회원 목록(아이디·가입일·마지막 사용일·추천 횟수)과 추천 기록(날짜·조건·추천된 오름)을 봐요. 비밀번호와 해시는 서버가 보내 주지 않아요.
+------------------------------------------------------------------ */
+let ADM = { view: "members", q: "", page: 1, member: "" };   // 관리자 화면에서 지금 어디를 보고 있는지 (저장하지 않아요)
+const adminFmt = (s) => String(s || "").replace("T", " ").slice(0, 16) || "-";
+const adminBlock = (m) => '<p class="card" role="alert">' + esc(m) + "</p>";
+function renderAdmin() {
+  return '<style>.adm-t{width:100%;border-collapse:collapse;font-size:14px}.adm-t th,.adm-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.adm-t th{font-weight:700;white-space:nowrap}.adm-w{overflow-x:auto;margin:0 0 12px}.adm-s{display:flex;gap:8px;margin:0 0 10px}.adm-s input{flex:1;min-width:0}.adm-n{text-align:right;white-space:nowrap}.adm-r{cursor:pointer}</style>' +
+    '<button class="back" data-a="nav" data-h="#/home">' + svg("back").replace("<svg", '<svg width="20" height="20" style="stroke:currentColor;fill:none;stroke-width:2"') + esc(lg("홈으로", "Home")) + "</button>" +
+    '<h1 class="title" style="margin-bottom:2px">' + esc(lg("관리자 메뉴", "Admin menu")) + '</h1><div id="adm-tabs" class="btns" style="margin:6px 0 4px"></div><div id="admin-body" aria-live="polite"><p class="muted">' + esc(lg("불러오는 중…", "Loading…")) + "</p></div>";
+}
+function adminErr(r) {
+  if (r.status === 403) return adminBlock(lg("관리자만 볼 수 있어요. 서버가 권한을 확인해서 막았어요.", "Admins only. The server checked your permission and refused."));
+  if (r.status === 401) return adminBlock(lg("관리자로 로그인해야 볼 수 있어요.", "Please log in as an admin."));
+  return adminBlock(lg("불러오지 못했어요.", "Could not load."));
+}
+const condLine = (c) => [["transport", lg("이동수단", "Transport")], ["time", lg("시간", "Time")], ["who", lg("동행", "With")], ["condition", lg("컨디션", "Condition")], ["view", lg("풍경", "View")], ["weather", lg("날씨", "Weather")]]
+  .filter((k) => c && c[k[0]]).map((k) => k[1] + " " + (k[0] === "weather" ? (c.weather === "rain" ? lg("비", "rain") : lg("맑음", "clear")) : c[k[0]])).join(" · ") || "-";
+async function adminLoad() {
+  const box = document.getElementById("admin-body"); if (!box) return;
+  const tab = ADM.view === "oreums" || ADM.view === "oreumForm" ? "oreums" : "members", tb = document.getElementById("adm-tabs");
+  if (tb) tb.innerHTML = [["members", lg("회원 현황", "Members")], ["oreums", lg("오름 데이터", "Oreum data")]].map((x) => '<button class="btn ' + (tab === x[0] ? "primary" : "quiet") + '" data-a="adminTab" data-v="' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + esc(x[1]) + "</button>").join("");
+  if (ADM.view === "oreums") return oreumListLoad(box);
+  if (ADM.view === "oreumForm") return oreumFormShow(box);
+  if (ADM.view === "member") return adminMemberLoad(box);
+  const [r, st] = await Promise.all([authCall("GET", "/admin/members?q=" + encodeURIComponent(ADM.q) + "&page=" + ADM.page), authCall("GET", "/admin/stats")]);
+  if (!document.getElementById("admin-body")) return;
+  if (!r.ok || !Array.isArray(r.json.members)) { box.innerHTML = adminErr(r); return; }
+  const j = r.json, pages = Math.max(1, Math.ceil(j.total / j.pageSize));
+  let h = '<h2 class="sub" style="margin-top:6px">' + esc(lg("회원 목록", "Member list")) + '</h2><div class="adm-s"><input class="text" id="adm-q" maxlength="20" placeholder="' + esc(lg("아이디로 찾기", "Search by ID")) + '" value="' + esc(ADM.q) + '" autocomplete="off" aria-label="' + esc(lg("아이디로 찾기", "Search by ID")) + '"><button class="btn primary" data-a="adminSearch">' + esc(lg("찾기", "Search")) + "</button>" + (ADM.q ? '<button class="btn quiet" data-a="adminClear">' + esc(lg("전체", "All")) + "</button>" : "") + "</div>" +
+    '<p class="muted" style="margin:0 0 8px">' + esc(lg((ADM.q ? "'" + ADM.q + "' 검색 결과 " : "전체 ") + j.total + "명", (ADM.q ? "Results for '" + ADM.q + "': " : "All: ") + j.total)) + "</p>";
+  h += j.members.length ? '<div class="adm-w"><table class="adm-t"><thead><tr><th>' + esc(lg("아이디", "ID")) + "</th><th>" + esc(lg("가입일", "Joined")) + "</th><th>" + esc(lg("마지막 사용", "Last used")) + '</th><th class="adm-n">' + esc(lg("추천", "Recs")) + "</th></tr></thead><tbody>" +
+    j.members.map((u) => '<tr class="adm-r" tabindex="0" role="button" data-a="adminMember" data-id="' + esc(u.id) + '"><td><b>' + esc(u.id) + "</b>" + (u.role === "admin" ? ' <span class="tag c">' + esc(lg("관리자", "Admin")) + "</span>" : "") + "</td><td>" + esc(adminFmt(u.created)) + "</td><td>" + esc(adminFmt(u.lastUsed)) + '</td><td class="adm-n">' + u.recCount + "</td></tr>").join("") + "</tbody></table></div>"
+    : '<p class="muted">' + esc(lg("찾는 회원이 없어요.", "No matching members.")) + "</p>";
+  if (pages > 1) h += '<div class="btns" style="margin:0 0 14px"><button class="btn quiet" data-a="adminPage" data-d="-1"' + (j.page <= 1 ? " disabled" : "") + ">" + esc(lg("이전", "Prev")) + '</button><span class="muted" style="align-self:center">' + j.page + " / " + pages + '</span><button class="btn quiet" data-a="adminPage" data-d="1"' + (j.page >= pages ? " disabled" : "") + ">" + esc(lg("다음", "Next")) + "</button></div>";
+  h += '<p class="muted" style="margin:0 0 4px">' + esc(lg("회원을 누르면 그 회원의 추천 기록이 나와요.", "Tap a member to see their records.")) + "</p>";
+  box.innerHTML = h + (st.ok ? adminStats(st.json) : adminErr(st));
+}
+function adminTop(rows) { return rows.length ? rows.map((x) => esc(x.name) + " (" + x.count + ")").join(", ") : "-"; }
+function adminStats(s) {
+  let h = '<h2 class="sub">' + esc(lg("전체 통계", "Overall statistics")) + '</h2><p class="muted" style="margin:0 0 8px">' + esc(lg("추천 기록 " + s.totalRecords + "건 · 기록이 있는 회원 " + s.membersWithRecords + "명. 숫자는 그 오름이 들어간 추천 기록의 수예요.", s.totalRecords + " records from " + s.membersWithRecords + " members. Numbers count the records that include the oreum.")) + "</p>";
+  h += '<h3 style="margin:10px 0 4px;font-size:16px">' + esc(lg("많이 추천된 오름", "Most recommended oreums")) + '</h3><div class="adm-w"><table class="adm-t"><thead><tr><th>' + esc(lg("순위", "#")) + "</th><th>" + esc(lg("오름", "Oreum")) + '</th><th class="adm-n">' + esc(lg("횟수", "Count")) + "</th></tr></thead><tbody>" +
+    (s.top.length ? s.top.map((x, i) => "<tr><td>" + (i + 1) + "</td><td>" + esc(x.name) + '</td><td class="adm-n">' + x.count + "</td></tr>").join("") : '<tr><td colspan="3">' + esc(lg("아직 기록이 없어요.", "No records yet.")) + "</td></tr>") + "</tbody></table></div>";
+  const grp = (title, key, rows) => '<h3 style="margin:10px 0 4px;font-size:16px">' + esc(title) + '</h3><div class="adm-w"><table class="adm-t"><thead><tr><th>' + esc(key) + "</th><th>" + esc(lg("기록", "Records")) + "</th><th>" + esc(lg("많이 추천된 오름 (상위 3)", "Top 3 oreums")) + "</th></tr></thead><tbody>" +
+    (rows.length ? rows.map((x) => "<tr><td>" + esc(x.key) + '</td><td class="adm-n">' + x.records + "</td><td>" + adminTop(x.top) + "</td></tr>").join("") : '<tr><td colspan="3">' + esc(lg("아직 기록이 없어요.", "No records yet.")) + "</td></tr>") + "</tbody></table></div>";
+  return h + grp(lg("동행별로 많이 추천된 오름", "Top oreums by companion"), lg("동행", "With"), s.byWho) + grp(lg("이동수단별로 많이 추천된 오름", "Top oreums by transport"), lg("이동수단", "Transport"), s.byTransport) +
+    '<p class="muted" style="margin:0">' + esc(lg("이동수단은 오름 도우미 코스에만 있어요. 취향 추천에는 이동수단 질문이 없어요.", "Transport exists only for helper courses; the taste flow does not ask for it.")) + "</p>";
+}
+async function adminMemberLoad(box) {
+  const r = await authCall("GET", "/admin/members/" + encodeURIComponent(ADM.member) + "/history");
+  if (!document.getElementById("admin-body")) return;
+  const back = '<button class="back" data-a="adminBack" style="margin:6px 0">' + esc(lg("← 회원 목록", "← Members")) + "</button>";
+  if (r.status === 404) { box.innerHTML = back + adminBlock(lg("그 회원이 없어요.", "No such member.")); return; }
+  if (!r.ok || !Array.isArray(r.json.records)) { box.innerHTML = back + adminErr(r); return; }
+  const j = r.json;
+  box.innerHTML = back + '<h2 class="sub" style="margin-top:0">' + esc(j.id) + (j.role === "admin" ? ' <span class="tag c">' + esc(lg("관리자", "Admin")) + "</span>" : "") + '</h2><p class="muted" style="margin:0 0 10px">' + esc(lg("가입 " + adminFmt(j.created) + " · 마지막 사용 " + adminFmt(j.lastUsed) + " · 추천 " + j.records.length + "건", "Joined " + adminFmt(j.created) + " · last used " + adminFmt(j.lastUsed) + " · " + j.records.length + " records")) + "</p>" +
+    (j.records.length ? j.records.map((x) => '<article class="card" style="margin:0 0 10px"><p class="muted" style="margin:0">' + esc(adminFmt(x.at) + " · " + (x.source === "helper" ? lg("오름 도우미", "Helper") : lg("취향 추천", "Taste flow")) + " · " + (x.via === "ai" ? "AI" : lg("규칙", "Rule"))) + '</p><p style="margin:6px 0"><b>' + esc(lg("조건", "Conditions")) + "</b> " + esc(condLine(x.conditions)) + '</p><p style="margin:0"><b>' + esc(lg("추천된 오름", "Recommended")) + "</b> " + esc(x.items.map((it) => it.order + ". " + it.name).join("  ")) + "</p></article>").join("") : '<p class="muted">' + esc(lg("추천 기록이 없어요.", "No records.")) + "</p>") +
+    (j.role === "admin" ? "" : '<div class="btns"><button class="btn quiet" data-a="adminDel" data-id="' + esc(j.id) + '">' + esc(lg("이 계정 삭제", "Delete this account")) + "</button></div>");
+}
+/* 오름 데이터 관리 — 목록·추가·수정·삭제·'확인 필요' 모아 보기. 저장은 서버가 관리자인지 확인한 뒤에만 돼요. */
+const CHK_LABEL = { name: "이름", nameEn: "영문 이름", location: "위치", region: "지역", elevationM: "해발", heightM: "높이", walkMinutes: "오르는 시간", walkingTime: "걷는 시간 설명", difficulty: "난이도", companions: "동행", tags: "특징", rainOk: "비 오는 날", rainNote: "비 오는 날 설명", summary: "한 줄 소개", bestSeason: "좋은 계절", story: "이야기", description: "설명" };
+const OREUM_ERR = { need_text: "이름과 위치는 꼭 적어 주세요.", too_long: "너무 길게 적은 칸이 있어요.", bad_number: "숫자 칸에는 알맞은 숫자만 적어 주세요.", bad_choice: "고를 수 없는 값이 들어 있어요.", bad_text: "글자만 적을 수 있어요.", dup_name: "같은 이름의 오름이 이미 있어요.", not_found: "그 오름이 이미 없어요.", bad_request: "요청이 올바르지 않아요." };
+const chkTxt = (o) => (o.needsCheck || []).map((k) => CHK_LABEL[k] || k).join(", ");
+async function oreumListLoad(box) {
+  const r = await authCall("GET", "/admin/oreums");
+  if (!document.getElementById("admin-body")) return;
+  if (!r.ok || !Array.isArray(r.json.oreums)) { box.innerHTML = adminErr(r); return; }
+  ADM.meta = r.json; const all = r.json.oreums, nChk = all.filter((o) => (o.needsCheck || []).length).length;
+  const q = (ADM.oq || "").toLowerCase(), list = all.filter((o) => (!ADM.onlyCheck || (o.needsCheck || []).length) && (!q || String(o.name).toLowerCase().includes(q)));
+  let h = '<div class="btns" style="margin:6px 0"><button class="btn accent" data-a="oreumNew">' + esc(lg("오름 추가", "Add oreum")) + '</button></div><div class="adm-s"><input class="text" id="adm-oq" maxlength="30" placeholder="' + esc(lg("이름으로 찾기", "Search by name")) + '" value="' + esc(ADM.oq || "") + '" aria-label="' + esc(lg("이름으로 찾기", "Search by name")) + '" autocomplete="off"><button class="btn primary" data-a="oreumSearch">' + esc(lg("찾기", "Search")) + "</button></div>" +
+    '<div class="btns" style="margin:0 0 8px"><button class="btn ' + (ADM.onlyCheck ? "quiet" : "primary") + '" data-a="oreumFilter" data-v="0" aria-pressed="' + !ADM.onlyCheck + '">' + esc(lg("전체 " + all.length, "All " + all.length)) + '</button><button class="btn ' + (ADM.onlyCheck ? "primary" : "quiet") + '" data-a="oreumFilter" data-v="1" aria-pressed="' + !!ADM.onlyCheck + '">' + esc(lg("확인 필요 " + nChk, "Needs check " + nChk)) + "</button></div>";
+  if (ADM.onlyCheck) {
+    h += list.length ? list.map((o) => '<article class="card adm-r" style="margin:0 0 10px" tabindex="0" role="button" data-a="oreumEdit" data-id="' + o.id + '"><b>' + esc(o.name) + '</b> <span class="tag s">' + esc(lg("확인 필요", "Needs check")) + '</span><p style="margin:6px 0 0"><b>' + esc(lg("확인할 것", "To check")) + "</b> " + esc(chkTxt(o)) + '</p><p class="muted" style="margin:4px 0 0">' + esc(o.checkNote || lg("(메모 없음)", "(no note)")) + "</p></article>").join("") : '<p class="muted">' + esc(lg("확인 필요로 표시된 오름이 없어요.", "Nothing is marked as needing a check.")) + "</p>";
+  } else {
+    h += list.length ? '<div class="adm-w"><table class="adm-t"><thead><tr><th>#</th><th>' + esc(lg("이름", "Name")) + "</th><th>" + esc(lg("지역", "Area")) + '</th><th class="adm-n">' + esc(lg("분", "Min")) + "</th><th>" + esc(lg("난이도", "Level")) + "</th><th></th></tr></thead><tbody>" +
+      list.map((o) => '<tr class="adm-r" tabindex="0" role="button" data-a="oreumEdit" data-id="' + o.id + '"><td>' + o.id + "</td><td><b>" + esc(o.name) + "</b></td><td>" + esc(o.region || "-") + '</td><td class="adm-n">' + (o.walkMinutes == null ? "-" : o.walkMinutes) + "</td><td>" + esc(o.difficulty || "-") + "</td><td>" + ((o.needsCheck || []).length ? '<span class="tag s">' + esc(lg("확인", "Check")) + "</span>" : "") + "</td></tr>").join("") + "</tbody></table></div>" : '<p class="muted">' + esc(lg("찾는 오름이 없어요.", "No matching oreums.")) + "</p>";
+  }
+  box.innerHTML = h + '<p class="muted" style="margin:0">' + esc(lg("저장하면 서버의 oreums.json이 바뀌고(바뀌기 전 파일은 data/backup에 남아요), 이미 열려 있는 앱 화면에는 index.html을 다시 만든 뒤에 보여요.", "Saving changes oreums.json on the server (the old file is kept in data/backup). The app page shows it after index.html is rebuilt.")) + "</p>";
+}
+function ofield(id, label, v, o) { o = o || {}; return '<label class="muted" for="of-' + id + '" style="display:block;margin-top:10px">' + esc(label) + "</label>" + (o.area ? '<textarea class="text" id="of-' + id + '" rows="' + o.area + '" maxlength="' + (o.max || 300) + '">' + esc(v == null ? "" : v) + "</textarea>" : '<input class="text" id="of-' + id + '" maxlength="' + (o.max || 60) + '" value="' + esc(v == null ? "" : v) + '"' + (o.num ? ' inputmode="numeric"' : "") + ">"); }
+function ochecks(name, vals, sel, lab) { return '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px">' + vals.map((v) => '<label style="display:flex;gap:5px;align-items:center"><input type="checkbox" name="' + name + '" value="' + esc(v) + '"' + (sel.includes(v) ? " checked" : "") + ">" + esc(lab ? lab(v) : v) + "</label>").join("") + "</div>"; }
+function oreumFormShow(box) {
+  const m = ADM.meta; if (!m) { ADM.view = "oreums"; return adminLoad(); }
+  const isNew = ADM.edit === "new", o = isNew ? { region: "동", difficulty: "보통", companions: [], tags: [], needsCheck: [], rainOk: false } : m.oreums.find((x) => x.id === Number(ADM.edit));
+  if (!o) { ADM.view = "oreums"; return adminLoad(); }
+  const sel = (id, vals, cur) => '<select class="text" id="of-' + id + '">' + vals.map((v) => '<option' + (v === cur ? " selected" : "") + ">" + esc(v) + "</option>").join("") + "</select>";
+  box.innerHTML = '<button class="back" data-a="oreumBack" style="margin:6px 0">' + esc(lg("← 오름 목록", "← Oreum list")) + '</button><h2 class="sub" style="margin-top:0">' + esc(isNew ? lg("오름 추가", "Add oreum") : lg("오름 수정 · ", "Edit · ") + o.name) + "</h2>" +
+    ofield("name", lg("이름 (꼭)", "Name (required)"), o.name, { max: 30 }) + ofield("nameEn", lg("영문 이름", "English name"), o.nameEn) + ofield("location", lg("위치 (꼭)", "Location"), o.location) +
+    '<label class="muted" for="of-region" style="display:block;margin-top:10px">' + esc(lg("지역", "Area")) + "</label>" + sel("region", m.regions, o.region) +
+    ofield("elevationM", lg("해발(m, 모르면 비움)", "Elevation (m)"), o.elevationM, { num: 1, max: 4 }) + ofield("heightM", lg("높이(m, 모르면 비움)", "Height (m)"), o.heightM, { num: 1, max: 4 }) + ofield("walkMinutes", lg("오르는 시간(분, 모르면 비움)", "Walk (min)"), o.walkMinutes, { num: 1, max: 3 }) + ofield("walkingTime", lg("걷는 시간 설명", "Walk description"), o.walkingTime, { area: 2 }) +
+    '<label class="muted" for="of-difficulty" style="display:block;margin-top:10px">' + esc(lg("난이도", "Difficulty")) + "</label>" + sel("difficulty", m.difficulties, o.difficulty) +
+    '<p class="muted" style="margin:10px 0 0">' + esc(lg("함께 가기 좋은 사람", "Good with")) + "</p>" + ochecks("of-comp", m.companions, o.companions || []) +
+    ofield("tags", lg("특징 (쉼표로 구분, 8개까지)", "Tags (comma separated)"), (o.tags || []).join(", ")) +
+    '<label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="of-rainOk"' + (o.rainOk ? " checked" : "") + ">" + esc(lg("비 오는 날 가도 돼요", "OK on rainy days")) + "</label>" + ofield("rainNote", lg("비 오는 날 설명", "Rain note"), o.rainNote, { area: 2 }) +
+    ofield("summary", lg("한 줄 소개", "Summary"), o.summary, { area: 2 }) + ofield("bestSeason", lg("좋은 계절", "Best season"), o.bestSeason, { area: 2 }) + ofield("story", lg("이야기", "Story"), o.story, { area: 3, max: 600 }) + ofield("description", lg("설명", "Description"), o.description, { area: 3, max: 600 }) + ofield("notice", lg("알림", "Notice"), o.notice, { area: 2 }) +
+    '<p class="muted" style="margin:14px 0 0"><b>' + esc(lg("확인 필요로 표시할 항목", "Mark as needing a check")) + "</b></p>" + ochecks("of-chk", m.checkFields, o.needsCheck || [], (k) => CHK_LABEL[k] || k) + ofield("checkNote", lg("확인 필요 메모", "Check note"), o.checkNote, { area: 2 }) +
+    '<p id="of-err" class="muted" role="alert" style="color:#a33;margin:10px 0 0"></p><div class="btns" style="margin-top:8px"><button class="btn primary" data-a="oreumAsk">' + esc(isNew ? lg("추가하기", "Add") : lg("수정 저장", "Save changes")) + "</button>" + (isNew ? "" : '<button class="btn quiet" data-a="oreumDelAsk" data-id="' + o.id + '">' + esc(lg("이 오름 삭제", "Delete this oreum")) + "</button>") + "</div>";
+}
+function oreumCollect() {
+  const v = (id) => (document.getElementById("of-" + id) || {}).value || "", ck = (n) => [...document.querySelectorAll('input[name="' + n + '"]:checked')].map((x) => x.value);
+  return { name: v("name"), nameEn: v("nameEn"), location: v("location"), region: v("region"), elevationM: v("elevationM"), heightM: v("heightM"), walkMinutes: v("walkMinutes"), walkingTime: v("walkingTime"), difficulty: v("difficulty"), companions: ck("of-comp"), tags: v("tags").split(",").map((x) => x.trim()).filter(Boolean), rainOk: !!(document.getElementById("of-rainOk") || {}).checked, rainNote: v("rainNote"), summary: v("summary"), bestSeason: v("bestSeason"), story: v("story"), description: v("description"), notice: v("notice"), needsCheck: ck("of-chk"), checkNote: v("checkNote") };
+}
+async function oreumSave(isNew) {
+  const err = (m) => { const e = document.getElementById("of-err"); if (e) e.textContent = m; };
+  const b = ADM.draft; if (!b) return;
+  const r = isNew ? await authCall("POST", "/admin/oreums", b) : await authCall("PUT", "/admin/oreums/" + ADM.edit, b);
+  if (r.status === 401 || r.status === 403) { ADM.view = "oreums"; adminLoad(); return; }
+  if (!r.ok) { err(OREUM_ERR[r.json.error] || lg("저장하지 못했어요.", "Could not save.")); return; }
+  toast(isNew ? lg("추가했어요.", "Added.") : lg("저장했어요.", "Saved.")); ADM.view = "oreums"; ADM.draft = null; adminLoad();
+}
+function adminSearch() { const el = document.getElementById("adm-q"); ADM.q = el ? el.value.trim().toLowerCase() : ADM.q; ADM.page = 1; adminLoad(); }
 function scanSheet() {
   openSheet("<h2>" + esc(t("scan.title")) + '</h2><div class="viewfinder">' + esc(t("scan.camera")) + '</div><p class="muted" style="margin:0">' + esc(t("scan.demo")) + "</p>" +
     PRODUCTS.filter((p) => p.oreum).map((p) => '<button class="row-btn" data-a="scanPick" data-id="' + p.oreum + '"><span><b>' + esc(pName(p)) + "</b><small>" + esc(t("scan.jar")) + '</small></span><span aria-hidden="true">›</span></button>').join("") +
@@ -1458,7 +1713,7 @@ async function shareCopy() {
 /* ⑥ AI 추천 자리
    연결 설정은 config.js 한 곳, 고정 지시는 prompts/system-prompt.md 한 곳. 형식은 docs/AI연결구조.md.
    연결이 꺼져 있거나 답이 이상하면 위의 규칙 추천(prefPicks)을 그대로 보여 줘요. */
-const AI_DEFAULTS = { mode: "off", endpoint: "", timeoutMs: 15000 };
+const AI_DEFAULTS = { mode: "off", endpoint: "", chatEndpoint: "", authEndpoint: "", timeoutMs: 15000 };
 let AICFG = Object.assign({}, AI_DEFAULTS);
 let AI = { status: "idle", data: null, why: "" };    // idle | loading | done | fail  (저장하지 않아요)
 function loadAiConfig() {
@@ -1517,6 +1772,7 @@ async function aiAsk() {
   } catch (e) { next = { status: "fail", data: null, why: e && e.name === "AbortError" ? "timeout" : String((e && e.message) || e) }; }
   if (JSON.stringify(S.prefs.a) !== mine || !S.prefs.done) return;     // 그 사이 답을 바꿨다면 이 답은 버려요
   AI = next;
+  if (next.status === "done") recordPicks("ai");
   if (parseRoute().name === "prefs") render(true);
 }
 /* 추천 카드의 오름 그림. 그림 파일(o.image)이 있으면 보여 주고 'AI로 만든 이미지'를 작게 붙여요.
@@ -1567,6 +1823,104 @@ function aiBlock() {
     h += '<article class="card" style="margin-top:10px"><h3 style="font-size:17px;margin:0 0 4px">' + esc(lg("코스 설명", "About the route")) + '</h3><p style="margin:0">' + esc(AI.data.course) + "</p></article>";
   } else h += '<p class="muted" style="margin:0">' + esc(lg("원하면 AI에게도 물어볼 수 있어요. 답이 없으면 규칙 추천이 나와요.", "You can also ask the AI. If it does not answer, the rule-based picks stay.")) + "</p>" + btn(lg("AI에게 추천 받기", "Ask the AI for picks"), false);
   return h + "</section>";
+}
+/* ⑧ 오름 도우미 — 질문하면 답만 하는 챗봇
+   연결 주소는 config.js의 chatEndpoint, 고정 지시는 prompts/system-prompt.md(모드 B). 형식은 docs/AI연결구조.md.
+   앱은 질문과 이전 대화만 보내요. 오름 정보는 서버에 저장된 oreums.json만 쓰고, 대화는 저장하지 않아요. */
+const CHAT = { msgs: [], busy: false, draft: "" };
+const chatOn = () => /^https?:\/\//i.test(AICFG.chatEndpoint || "");
+const chatGreeting = () => lg("안녕하세요, 오름 도우미예요. 궁금한 오름을 물어보세요.", "Hello, I'm the Oreum Helper. Ask me about any oreum.");
+const chatSamples = () => lg(["새별오름은 오르는 데 몇 분 걸려요", "금오름은 난이도가 어때요", "가족과 가기 좋은 오름이 어디예요"], ["How long does Saebyeol Oreum take", "How hard is Geum Oreum", "Which oreums suit a family"]);
+function courseBubble(m, i) {
+  const c = m.course;
+  let h = '<div class="bub bot course"><p class="cc-sum">' + esc(lg("내 조건 · ", "Your plan · ") + c.summary) + "</p>";
+  c.stops.forEach((st, n) => {
+    const o = oreum(st.id), w = walkMin(o), chk = (o.needsCheck || []).indexOf("walkMinutes") >= 0, tg = [];
+    if (w < 999 && !chk) tg.push('<span class="tag s">' + esc(lg("오르는 시간 약 " + w + "분", "Walk about " + w + " min")) + "</span>");
+    if (o.difficulty) tg.push('<span class="tag c">' + esc(lg("난이도 " + o.difficulty, "Difficulty: " + (DIFF_EN[o.difficulty] || o.difficulty))) + "</span>");
+    h += '<div class="cc"><span class="cc-n" aria-label="' + esc(lg((n + 1) + "번째", "Stop " + (n + 1))) + '">' + (n + 1) + "</span><div><b>" + esc(oName(o)) + '</b><div class="meta">' + tg.join("") + "</div><p>" + esc(st.reason) + "</p></div></div>";
+  });
+  if (c.note) h += '<p class="cc-note muted">' + esc(c.note) + "</p>";
+  h += '<div class="cc-btns"><button class="btn ' + (m.chosen ? "" : "primary") + '" data-a="courseSet" data-i="' + i + '"' + (m.chosen ? " disabled" : "") + ">" + esc(m.chosen ? lg("정해졌어요", "Chosen") : lg("이 코스로 정하기", "Choose this course")) + '</button><button class="btn" data-a="courseChange"' + (CHAT.busy ? " disabled" : "") + ">" + esc(lg("조건 바꾸기", "Change plan")) + "</button></div></div>";
+  return h;
+}
+function chatBubble(m, i) {
+  if (m.course) return courseBubble(m, i);
+  if (m.pending) return '<div class="bub bot" role="status"><span class="think">' + esc(lg("생각하는 중…", "Thinking…")) + '<i></i><i></i><i></i></span></div>';
+  return '<div class="bub ' + (m.role === "user" ? "me" : "bot") + (m.err ? " err" : "") + '">' + esc(m.text) + "</div>";
+}
+function chatDom() {
+  const box = document.getElementById("chat-msgs"); if (!box) return;
+  box.innerHTML = chatBubble({ role: "bot", text: chatGreeting() }) + CHAT.msgs.map((m, i) => chatBubble(m, i)).join("");
+  const sm = document.getElementById("chat-samples"); if (sm) sm.hidden = CHAT.msgs.length > 0;
+  const b = document.getElementById("helper-send"); if (b) b.disabled = CHAT.busy || !chatOn();
+  const body = document.getElementById("chat-body"); if (body) body.scrollTop = body.scrollHeight;
+}
+// 오른쪽 아래 둥근 아이콘과 대화 패널은 화면(#screen) 밖에 한 번만 만들어요. 스크롤해도 그 자리에 있어요.
+const CHAT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>';
+function chatBuild() {
+  const fab = document.getElementById("chat-fab"), p = document.getElementById("chat-panel");
+  if (!fab || !p || p.dataset.lang === S.lang + chatOn()) return;
+  p.dataset.lang = S.lang + chatOn();
+  const open = !p.hidden;
+  fab.innerHTML = CHAT_ICON;
+  fab.setAttribute("aria-label", lg("오름 도우미 열기", "Open Oreum Helper"));
+  p.setAttribute("aria-label", lg("오름 도우미", "Oreum Helper"));
+  let h = '<div class="chat-head"><div><b>' + esc(lg("오름 도우미", "Oreum Helper")) + "</b><small>" + esc(lg("저장된 오름 정보로만 답해요", "Answers only from saved oreum data")) + '</small></div><button class="chat-x" data-a="chatToggle" aria-label="' + esc(lg("닫기", "Close")) + '">×</button></div>';
+  h += '<div class="chat-body" id="chat-body">';
+  if (!chatOn()) h += '<p class="card" role="alert" style="margin:0 0 8px">' + esc(lg("도우미 연결이 꺼져 있어요. config.js에 chatEndpoint를 적으면 켜져요.", "The helper connection is off. Set chatEndpoint in config.js to turn it on.")) + "</p>";
+  h += '<div class="chat-msgs" id="chat-msgs" role="log" aria-live="polite" aria-label="' + esc(lg("대화", "Conversation")) + '"></div>';
+  h += '<div class="samples" id="chat-samples">' + chatSamples().map((q) => '<button class="sample" data-a="helperAsk" data-q="' + esc(q) + '">' + esc(q) + "</button>").join("") + "</div></div>";
+  h += '<div class="chat-bar"><input id="helper-input" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="' + esc(lg("오름 도우미에게 보낼 질문", "Question for the helper")) + '" placeholder="' + esc(lg("궁금한 오름을 물어보세요", "Ask about an oreum")) + '" value="' + esc(CHAT.draft) + '"' + (chatOn() ? "" : " disabled") + '><button id="helper-send" data-a="helperSend">' + esc(lg("보내기", "Send")) + "</button></div>";
+  p.innerHTML = h; chatDom();
+}
+function chatToggle(force) {
+  const fab = document.getElementById("chat-fab"), p = document.getElementById("chat-panel"); if (!p) return;
+  const open = typeof force === "boolean" ? force : p.hidden;
+  p.hidden = !open; fab.setAttribute("aria-expanded", String(open));
+  fab.setAttribute("aria-label", open ? lg("오름 도우미 닫기", "Close Oreum Helper") : lg("오름 도우미 열기", "Open Oreum Helper"));
+  if (open) { chatDom(); const i = document.getElementById("helper-input"); if (i && !i.disabled) i.focus(); } else fab.focus();
+}// 답에 든 코스를 확인해요. 오름 번호는 oreums.json에 있는 것만, 글은 짧은 것만 받고, 하나라도 이상하면 카드 없이 글로 보여 줘요.
+function chatCourse(c) {
+  if (!c || !Array.isArray(c.stops) || c.stops.length < 1 || c.stops.length > 3) return null;
+  const ids = new Set(), stops = [];
+  for (const st of c.stops) {
+    if (!st || !oreum(st.id) || ids.has(Number(st.id)) || typeof st.reason !== "string" || !st.reason.trim() || st.reason.length > 90) return null;
+    ids.add(Number(st.id)); stops.push({ id: Number(st.id), reason: st.reason.trim() });
+  }
+  const cd = c.conditions || {}, part = (v) => (typeof v === "string" && v.trim() && v.length <= 20 ? v.trim() : "");
+  const summary = [part(cd.transport), part(cd.time), part(cd.who)].filter(Boolean).join(" · ");
+  if (!summary) return null;
+  return { summary, stops, note: typeof c.note === "string" && c.note.length <= 120 ? c.note.trim() : "", conditions: { transport: part(cd.transport), time: part(cd.time), who: part(cd.who) } };
+}
+async function helperSend(q) {
+  const input = document.getElementById("helper-input");
+  const text = String(q != null ? q : (input ? input.value : CHAT.draft)).trim();
+  if (!text || CHAT.busy || !chatOn()) return;
+  if (text.length > 200) { toast(lg("질문은 200자까지 보낼 수 있어요.", "Questions can be up to 200 characters.")); return; }
+  CHAT.draft = ""; if (input) input.value = "";
+  const history = CHAT.msgs.filter((m) => !m.pending && !m.err).slice(-6).map((m) => ({ role: m.role === "user" ? "user" : "assistant", text: m.text }));
+  const pend = { role: "bot", pending: true };
+  CHAT.msgs.push({ role: "user", text }, pend); CHAT.busy = true; chatDom();
+  let reply;
+  try {
+    const sp = await fetch("prompts/system-prompt.md", { cache: "no-store" });
+    if (!sp.ok) throw new Error("prompt " + sp.status);
+    const raw = await sp.text(), parts = raw.split(/^---\s*$/m), system = (parts.length >= 3 ? parts[1] : raw).trim();
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), Number(AICFG.timeoutMs) || 15000);
+    let r;
+    try { r = await fetch(AICFG.chatEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ version: 1, system, context: { lang: S.lang }, history, question: text }), signal: ctl.signal }); }
+    finally { clearTimeout(tm); }
+    if (!r.ok) throw new Error("http " + r.status);
+    const j = await r.json();
+    if (!j || typeof j.answer !== "string" || !j.answer.trim() || j.answer.length > 600) throw new Error(j && j.error ? "ai: " + j.error : "format");
+    reply = { text: j.answer.trim(), course: chatCourse(j.course) };
+  } catch (e) { reply = { text: lg("지금은 답하지 못했어요. 잠시 뒤에 다시 보내 주세요.", "I could not answer just now. Please try again in a moment."), err: true }; }
+  const i = CHAT.msgs.indexOf(pend);
+  if (i >= 0) CHAT.msgs[i] = { role: "bot", text: reply.text, err: reply.err, course: reply.course };
+  if (reply.course) recordRec({ source: "helper", via: "ai", conditions: reply.course.conditions, items: reply.course.stops.map((x) => ({ oreumId: x.id, reason: x.reason })), note: reply.course.note || null, lang: S.lang });
+  CHAT.busy = false;
+  chatDom();
 }
 function renderPrefs() {
   const P = S.prefs;
@@ -1629,12 +1983,15 @@ function render(keepScroll) {
     html = renderStory(id, r.scan); active = "walk";
   } else if (r.name === "walk") html = renderWalk();
   else if (r.name === "prefs") { html = renderPrefs(); active = "home"; }
+  else if (r.name === "admin") { html = renderAdmin(); active = "home"; }
   else if (r.name === "map") html = renderMap();
   else if (r.name === "buy") html = renderBuy();
   else { html = renderHome(); active = "home"; }
   $screen.innerHTML = html;
   renderTabs(active);
   $screen.scrollTop = keepScroll ? top : 0;
+  if (r.name === "admin") adminLoad();
+  chatBuild(); if (r.name === "helper") { location.replace("#/home"); chatToggle(true); }   // 예전 주소(#/helper)는 홈에서 대화창을 열어요
   // 켜진 필터 칩이 화면 밖에 있으면 보이는 곳으로 옮겨요.
   document.querySelectorAll(".chips").forEach((c) => { const a = c.querySelector('[aria-pressed="true"]'); if (a) c.scrollLeft = Math.max(0, a.offsetLeft - 40); });
 }
@@ -1649,7 +2006,7 @@ const A = {
   settings() { settingsSheet(); },
   scan() { scanSheet(); },
   closeSheet(d, el, e) { if (el.classList.contains("overlay") && (e.target !== el || el.dataset.dismiss === "false")) return; closeSheet(); },
-  lang(d) { S.lang = d.v; if (d.first) S.first = false; save(); closeSheet(); render(true); if (!d.first) settingsSheet(); },
+  lang(d) { S.lang = d.v; if (d.first) S.first = false; rememberLang(); save(); closeSheet(); render(true); if (!d.first) settingsSheet(); },
   weather(d) { S.weather = d.v; if (d.v === "rain") walkFilter = "rain"; else if (walkFilter === "rain") walkFilter = "all"; save(); const open = sheetRoot.firstChild; render(true); if (open) settingsSheet(); },
   reset() { S = JSON.parse(JSON.stringify(DEFAULTS)); S.first = false; save(); closeSheet(); NEAR = false; walkFilter = "all"; mapFilter = "all"; mapOpenOnly = false; go("#/home"); render(); toast(t("reset.done")); },
   confirm() { S.plan.confirmed = true; S.plan.later = false; save(); render(true); toast(t("home.planSet")); },
@@ -1684,12 +2041,55 @@ const A = {
     if (aiOn()) { aiAsk(); return; }                                   // AI가 켜져 있으면 AI에게 다시 물어봐요
     const r = prefPicks();
     if (r.pages < 2) { toast(lg("지금 조건에 맞는 오름은 이 세 곳이 전부예요. 취향을 바꿔 보세요.", "These three are all that fit right now. Try changing your taste.")); return; }
-    REROLL++; render(true); window.scrollTo(0, 0);
+    REROLL++; recordPicks("rule"); render(true); window.scrollTo(0, 0);
   },
   aiAsk() { aiAsk(); },
   shareCopy() { shareCopy(); },
-  aiDemo() { REROLL = 0; SHOW_CLOSEST = false; S.prefs.a = { who: "가족", walk: "40", time: "2", view: "바다 전망" }; S.prefs.step = PQ.length - 1; S.prefs.done = true; AI = { status: "idle", data: null, why: "" }; save(); go("#/prefs"); },
-  prefNext() { REROLL = 0; SHOW_CLOSEST = false; const P = S.prefs; if (!P.a[PQ[P.step].id]) return; if (P.step < PQ.length - 1) P.step++; else P.done = true; save(); render(); },
+  helperSend() { helperSend(); },
+  chatToggle() { chatToggle(); },
+  adminOpen() { closeSheet(); ADM = { view: "members", q: "", page: 1, member: "" }; go("#/admin"); },
+  adminSearch() { adminSearch(); },
+  adminTab(d) { ADM.view = d.v; adminLoad(); },
+  oreumSearch() { const el = document.getElementById("adm-oq"); ADM.oq = el ? el.value.trim() : ""; adminLoad(); },
+  oreumFilter(d) { ADM.onlyCheck = d.v === "1"; adminLoad(); },
+  oreumNew() { ADM.edit = "new"; ADM.view = "oreumForm"; adminLoad(); },
+  oreumEdit(d) { ADM.edit = d.id; ADM.view = "oreumForm"; adminLoad(); },
+  oreumBack() { ADM.view = "oreums"; adminLoad(); },
+  oreumAsk() {
+    const b = oreumCollect(), isNew = ADM.edit === "new", err = document.getElementById("of-err");
+    if (!b.name.trim() || !b.location.trim()) { err.textContent = OREUM_ERR.need_text; return; }
+    ADM.draft = b;
+    if (isNew) { oreumSave(true); return; }
+    openSheet("<h2>" + esc(lg("수정한 내용을 저장할까요?", "Save these changes?")) + '</h2><p style="margin:0"><b>' + esc(b.name) + "</b>" + esc(lg(" 오름의 정보가 서버의 oreums.json에 바로 바뀌어요. 바뀌기 전 파일은 backup 폴더에 남아요.", " will be updated in oreums.json on the server right away. The previous file is kept as a backup.")) + '</p><div class="btns"><button class="btn accent" data-a="oreumSaveGo">' + esc(lg("저장", "Save")) + '</button><button class="btn quiet" data-a="closeSheet">' + esc(lg("취소", "Cancel")) + "</button></div>", lg("수정 확인", "Confirm edit"));
+  },
+  oreumSaveGo() { closeSheet(); oreumSave(false); },
+  oreumDelAsk(d) { const o = (ADM.meta ? ADM.meta.oreums : []).find((x) => x.id === Number(d.id)); if (!o) return; openSheet("<h2>" + esc(lg("이 오름을 삭제할까요?", "Delete this oreum?")) + '</h2><p style="margin:0"><b>' + esc(o.name) + "</b>" + esc(lg(" 오름이 목록에서 지워져요. 바뀌기 전 파일은 backup 폴더에 남지만, 앱에서 되돌리는 버튼은 없어요.", " will be removed. The previous file stays in the backup folder, but the app has no undo button.")) + '</p><div class="btns"><button class="btn accent" data-a="oreumDelGo" data-id="' + o.id + '">' + esc(lg("삭제", "Delete")) + '</button><button class="btn quiet" data-a="closeSheet">' + esc(lg("취소", "Cancel")) + "</button></div>", lg("삭제 확인", "Confirm delete")); },
+  async oreumDelGo(d) { closeSheet(); const r = await authCall("DELETE", "/admin/oreums/" + encodeURIComponent(d.id)); toast(r.ok ? lg("삭제했어요.", "Deleted.") : lg("삭제하지 못했어요.", "Could not delete.")); ADM.view = "oreums"; adminLoad(); },
+  adminClear() { ADM.q = ""; ADM.page = 1; adminLoad(); },
+  adminPage(d) { ADM.page = Math.max(1, ADM.page + Number(d.d)); adminLoad(); },
+  adminMember(d) { ADM.view = "member"; ADM.member = d.id; adminLoad(); },
+  adminBack() { ADM.view = "members"; adminLoad(); },
+  adminDel(d) { openSheet("<h2>" + esc(lg("계정을 삭제할까요?", "Delete this account?")) + '</h2><p style="margin:0"><b>' + esc(d.id) + "</b>" + esc(lg(" 계정과 그 기록이 서버에서 지워져요. 되돌릴 수 없어요.", " and its records will be removed from the server. This cannot be undone.")) + '</p><div class="btns"><button class="btn accent" data-a="adminDelGo" data-id="' + esc(d.id) + '">' + esc(lg("삭제", "Delete")) + '</button><button class="btn quiet" data-a="closeSheet">' + esc(lg("취소", "Cancel")) + "</button></div>", lg("계정 삭제", "Delete account")); },
+  async adminDelGo(d) { closeSheet(); const r = await authCall("DELETE", "/admin/users/" + encodeURIComponent(d.id)); toast(r.ok ? lg("삭제했어요.", "Deleted.") : lg("삭제하지 못했어요.", "Could not delete.")); ADM.view = "members"; adminLoad(); },
+  authGuest() { AUTH.mode = "guest"; closeSheet(); render(); if (S.first) langSheet(); },
+  authForm(d) { authForm(d.v); },
+  authBack() { authGate(); },
+  loginOpen() { authForm("login"); },
+  async authSubmit(d, el) {
+    const id = (document.getElementById("auth-id").value || "").trim().toLowerCase(), pw = document.getElementById("auth-pw").value || "", err = document.getElementById("auth-err");
+    if (!id || !pw) { err.textContent = lg("아이디와 비밀번호를 모두 적어 주세요.", "Please enter both an ID and a password."); return; }
+    el.disabled = true; err.textContent = "";
+    const r = await authCall("POST", d.v === "signup" ? "/auth/signup" : "/auth/login", { id, password: pw });
+    if (r.ok && r.json.token) { AUTH.token = ""; loggedIn(r.json); return; }
+    el.disabled = false; document.getElementById("auth-pw").value = "";
+    err.textContent = AUTH_MSG()[r.json.error] || lg("처리하지 못했어요. 잠시 뒤에 다시 해 주세요.", "Something went wrong. Please try again.");
+  },
+  async logout() { await authCall("POST", "/auth/logout"); closeSheet(); leaveAccount(); },
+  courseSet(d) { const m = CHAT.msgs[Number(d.i)]; if (!m || !m.course) return; S.myCourse = { ids: m.course.stops.map((x) => x.id), summary: m.course.summary }; save(); m.chosen = true; chatDom(); toast(lg("이 코스로 정했어요. 홈에서 볼 수 있어요.", "Course saved. You can see it on Home.")); render(true); },
+  courseChange() { helperSend(lg("조건을 바꾸고 싶어요", "I want to change the plan")); },
+  helperAsk(d) { helperSend(d.q); },
+  aiDemo() { REROLL = 0; SHOW_CLOSEST = false; S.prefs.a = { who: "가족", walk: "40", time: "2", view: "바다 전망" }; S.prefs.step = PQ.length - 1; S.prefs.done = true; AI = { status: "idle", data: null, why: "" }; save(); recordPicks("rule"); go("#/prefs"); },
+  prefNext() { REROLL = 0; SHOW_CLOSEST = false; const P = S.prefs; if (!P.a[PQ[P.step].id]) return; if (P.step < PQ.length - 1) P.step++; else P.done = true; save(); render(); if (P.done) recordPicks("rule"); },
   prefBack() { REROLL = 0; SHOW_CLOSEST = false; const P = S.prefs; AI = { status: "idle", data: null, why: "" }; if (P.done) P.done = false; else if (P.step > 0) P.step--; save(); render(); },
   rainWalk() { walkFilter = "rain"; go("#/walk"); },
   label(d, el) { S.labels[d.id] = el.checked; save(); render(true); },
@@ -1723,7 +2123,9 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("change", (e) => { const el = e.target; if (el.tagName === "INPUT" && el.type === "checkbox" && el.dataset.a) A[el.dataset.a](el.dataset, el, e); });
 document.addEventListener("input", (e) => { const el = e.target; if (el.dataset && el.dataset.a === "shareName") { S.shareName = el.value; save(); const pre = document.getElementById("share-pre"); if (pre) pre.textContent = shareText(); return; } if (el.dataset && el.dataset.a === "addr") { S.addr = el.value; save(); if (FERR.addr && el.value.trim()) { delete FERR.addr; el.classList.remove("err-input"); el.removeAttribute("aria-invalid"); const m = document.getElementById("err-addr"); if (m) m.remove(); } } });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetRoot.firstChild && sheetRoot.firstChild.dataset.dismiss !== "false") closeSheet(); });
+document.addEventListener("input", (e) => { if (e.target && e.target.id === "helper-input") CHAT.draft = e.target.value; });
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.target && (e.target.id === "auth-id" || e.target.id === "auth-pw")) { e.preventDefault(); const b = document.getElementById("auth-go"); if (b && !b.disabled) b.click(); return; } if (e.key === "Enter" && !e.isComposing && e.target && e.target.id === "adm-q") { e.preventDefault(); adminSearch(); return; } if (e.key === "Enter" && !e.isComposing && e.target && e.target.id === "adm-oq") { e.preventDefault(); A.oreumSearch(); return; } if (e.key === "Enter" && e.target && e.target.classList && e.target.classList.contains("adm-r")) { e.preventDefault(); e.target.click(); return; } if (e.key === "Enter" && !e.isComposing && e.target && e.target.id === "helper-input") { e.preventDefault(); helperSend(); } });   // 한글 입력 중(조합 중) Enter는 보내지 않아요
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("chat-panel").hidden && !sheetRoot.firstChild) { chatToggle(false); return; } if (e.key === "Escape" && sheetRoot.firstChild && sheetRoot.firstChild.dataset.dismiss !== "false") closeSheet(); });
 window.addEventListener("hashchange", () => { FERR = {}; render(); });
 
 (async function start() {
@@ -1734,10 +2136,12 @@ window.addEventListener("hashchange", () => { FERR = {}; render(); });
     return;
   }
   const q =/[?&]lang=(ko|en)\b/.exec(location.search);     // 링크로 언어를 바로 정할 수 있어요: index.html?lang=en
-  if (q) { S.lang = q[1]; S.first = false; save(); }
+  if (q) { S.lang = q[1]; S.first = false; rememberLang(); save(); }
   if (!location.hash) location.hash = "#/home";
+  const restored = await restoreSession();
   render();
-  if (S.first) langSheet();
+  if (restored) { if (S.first) langSheet(); }
+  else authGate();          // 처음 화면: 로그인 없이 쓰기 / 로그인하고 쓰기 중에서 골라요
 })();
 </script>
 </body>

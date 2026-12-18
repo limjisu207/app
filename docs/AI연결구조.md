@@ -191,3 +191,10 @@ AI가 보낸 글은 **글자로만** 화면에 넣습니다(HTML로 해석하지
 - **요청은 `text/plain`으로 보냅니다.** 내용은 같은 JSON이고, Apps Script가 브라우저의 `application/json` 요청을 받지 못해서입니다.
 - **주소를 아는 사람은 누구나 호출할 수 있습니다.** 그래서 하루 호출 수 제한을 두었고, 키 사용량은 AI 서비스 사이트에서도 따로 확인·제한하세요.
 - **키를 바꾸거나 없애려면** 스크립트 속성에서 `AI_API_KEY`만 고치면 됩니다. 앱은 고칠 필요가 없습니다.
+
+## 오름 도우미(챗봇) 연결
+
+- 고정 지시: `prompts/chat-prompt.md`. 주소: `config.js`의 `chatEndpoint` (시험용은 `http://localhost:5501/chat`).
+- 요청(POST): `{"version":1,"system":"…","context":{"lang":"ko"},"history":[{"role":"user|assistant","text":"…"}],"question":"…"}`
+- 답: `{"answer":"…"}` (600자 이하) 또는 `{"error":"…"}`. 오름 정보는 요청에 싣지 않고, 답하는 쪽이 서버에 저장된 `oreums.json`만 읽어요.
+- 시험용 서버는 질문을 `ai-test/chat-inbox`에 두고 `ai-test/chat-outbox`의 답을 기다려요 (`/ai`와 폴더가 달라요).

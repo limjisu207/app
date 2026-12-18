@@ -10,7 +10,9 @@ $root = $PSScriptRoot
 $inbox = Join-Path $root "ai-test\inbox"
 $outbox = Join-Path $root "ai-test\outbox"
 $log = Join-Path $root "ai-test\log.txt"
-New-Item -ItemType Directory -Force -Path $inbox, $outbox | Out-Null
+$chatIn = Join-Path $root "ai-test\chat-inbox"
+$chatOut = Join-Path $root "ai-test\chat-outbox"
+New-Item -ItemType Directory -Force -Path $inbox, $outbox, $chatIn, $chatOut | Out-Null
 $utf8 = New-Object System.Text.UTF8Encoding $false
 
 $listener = New-Object System.Net.HttpListener
@@ -41,15 +43,18 @@ try {
         $n = @(Get-ChildItem $inbox -Filter *.json -ErrorAction SilentlyContinue).Count
         Send $res 200 ('{"ok":true,"pending":' + $n + '}')
       }
-      elseif ($req.HttpMethod -eq "POST" -and $path -eq "/ai") {
+      elseif ($req.HttpMethod -eq "POST" -and ($path -eq "/ai" -or $path -eq "/chat")) {
+        # /ai = 추천 AI, /chat = 오름 도우미 챗봇. 서로 섞이지 않게 폴더를 따로 써요.
+        $in = if ($path -eq "/chat") { $chatIn } else { $inbox }
+        $out = if ($path -eq "/chat") { $chatOut } else { $outbox }
         $sr = New-Object System.IO.StreamReader($req.InputStream, $utf8)
         $body = $sr.ReadToEnd(); $sr.Close()
         $id = Get-Date -Format "yyyyMMdd-HHmmss-fff"
-        $tmp = Join-Path $inbox "$id.tmp"; $final = Join-Path $inbox "$id.json"
+        $tmp = Join-Path $in "$id.tmp"; $final = Join-Path $in "$id.json"
         [IO.File]::WriteAllText($tmp, $body, $utf8)
         Move-Item $tmp $final            # 다 쓴 뒤에 .json 이 되게 해서, 반쯤 쓴 파일을 읽지 않게 해요
         $t0 = Get-Date; $answer = $null
-        $outFile = Join-Path $outbox "$id.json"
+        $outFile = Join-Path $out "$id.json"
         while (((Get-Date) - $t0).TotalSeconds -lt $WaitSec) {
           if (Test-Path $outFile) { Start-Sleep -Milliseconds 150; $answer = [IO.File]::ReadAllText($outFile, $utf8); break }
           Start-Sleep -Milliseconds 400
